@@ -185,7 +185,7 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .sc button{display:grid;grid-template-columns:52px minmax(0,1fr);text-align:left;gap:6px;border-color:transparent}
 .sc button[aria-current=true]{border-color:var(--note)}
 .sc i{font-style:normal;color:var(--note);font-variant-numeric:tabular-nums}
-@media(min-width:860px){.call .cols{grid-template-columns:430px minmax(0,1fr)}}
+
 /* offer */
 .buy{max-width:430px;margin:16px auto 0;display:grid;gap:9px}
 body{overflow-x:clip}
@@ -218,7 +218,7 @@ body{overflow-x:clip}
 
 <div class="ov" id="ov" hidden></div><audio id="vo" preload="auto" src="luna-vo.mp3"></audio><div class="ov" id="tapgo" hidden><h2>Luna's message is ready</h2><button class="wbtn" id="tapgob">Play</button></div></div><p class="plabel" data-c="plabel"></p>
 <div class="buy" id="buy" hidden><button class="cta buyb" data-c="buy"></button><p class="under" data-c="micro"></p></div></div>
-<aside class="side" aria-label="Prototype notes"><div class="ctl"><button id="play">Pause</button><button data-sp="1">1x</button><button data-sp="2">2x</button><button data-sp="4">4x</button></div>
+<aside class="side" aria-label="Prototype notes" hidden><div class="ctl"><button id="play">Pause</button><button data-sp="1">1x</button><button data-sp="2">2x</button><button data-sp="4">4x</button></div>
 <p id="nowt"></p><div class="sc" id="sc"></div></aside></div></section>
 <section class="offer g" id="v-offer" hidden><div class="in"><div class="ph"></div><div><h2 data-c="gh"></h2><ul class="bul" id="gets"></ul></div>
 <div class="faq" id="faq"></div><div class="buy" style="width:100%;margin-top:0"><button class="cta buyb" data-c="buy"></button><p class="under" data-c="micro"></p></div>
