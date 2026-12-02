@@ -151,6 +151,8 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .cap{position:absolute;z-index:4;left:12px;right:12px;bottom:46px;min-height:80px;display:grid;place-items:center;text-align:center;font:700 22px/1.22 Arial,sans-serif;color:#fff;text-shadow:0 2px 6px #000,0 0 2px #000}
 .tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:9px 12px;background:#170b1c;border-top:1px solid #f0d9a033}
 .mini{border:1px solid #f0d9a040;border-radius:8px;padding:6px 4px;text-align:center;font:500 13px/1.2 var(--disp);color:var(--soft)}
+.mini.flip{animation:mflip .6s ease}@keyframes mflip{0%{transform:rotateY(90deg)}100%{transform:none}}
+.mini.glow{box-shadow:0 0 0 1px #f0d9a0,0 0 26px #f0b45a99;border-color:#f0d9a0;transition:box-shadow .6s}
 .mini b{display:block;color:var(--gold-l);font:italic 600 13px/1.2 var(--disp)}
 .mini .bk{display:block;width:100%;max-width:58px;aspect-ratio:.59;border-radius:4px;margin:0 auto 4px;background:url("back.webp") center/100% 100%}
 .ntag{position:absolute;left:12px;bottom:12px;z-index:3;background:#0c0612b3;border:1px solid #f0d9a040;color:var(--cream);font:600 15px/1 var(--disp);padding:6px 11px;border-radius:999px}
@@ -213,7 +215,7 @@ body{overflow-x:clip}
 <section class="call g" id="v-call" hidden><div class="cols">
 <div><div class="frame" id="frame">
 <div class="vid"><img class="still" src="luna-loop-poster.webp" alt=""><div class="ntag">Luna</div><div id="capl"></div>
-<div class="lab" id="lab"></div><div class="clk" id="clk">0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap"></div></div>
+<div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap"></div></div>
 <div class="tray" id="tray" hidden></div>
 
 <div class="ov" id="ov" hidden></div><audio id="vo" preload="auto" src="luna-vo.mp3"></audio><div class="ov" id="tapgo" hidden><h2>Luna's message is ready</h2><button class="wbtn" id="tapgob">Play</button></div></div><p class="plabel" data-c="plabel"></p>
@@ -274,6 +276,10 @@ function capcard(e){const w=el('div','','capcard'),add=(t,c)=>w.append(el('div',
 function cutaway(e){const c=$('cut');c.replaceChildren();c.hidden=false;const tag=el('b','VIDEO CUTAWAY');
  if(/full spread/i.test(e.x)){const w=el('div','','capcard');w.style.cssText='position:static;transform:none;animation:none;width:auto;background:none;border:0;box-shadow:none';const s=el('div','','spread');cards.forEach(x=>s.append(pic(x)));w.append(s);c.append(tag,w)}
  else c.append(tag,fill(e.x))}
+function autoAct(a){const sp=Math.max(speed,1);
+ if(a==='tap'){opened=0;tray();setTimeout(()=>{opened=1;tray();flipFx(0)},700/sp);setTimeout(()=>{opened=2;tray();flipFx(1)},1900/sp)}
+ if(a==='focus'){const m=$('tray').children[2];if(m){m.classList.add('glow');setTimeout(()=>m.classList.remove('glow'),6000/sp)}}}
+function flipFx(i){const m=$('tray').children[i];if(m)m.classList.add('flip')}
 function closeOv(){$('ov').hidden=true;$('ov').replaceChildren();wait=null}
 function reset(){closeOv();$('cut').hidden=true;cutUntil=-1;capUntil=-1;$('capl').replaceChildren();$('cap').textContent=''}
 function seek(t){reset();elapsed=t;try{$('vo').currentTime=t}catch(x){};ei=evs.findIndex(e=>e.t>=t-.01);tray();start();draw()}
@@ -286,8 +292,8 @@ function start(){playing=!paused;last=performance.now();cancelAnimationFrame(raf
 function tick(n){const dt=(n-last)/1000*speed;last=n;if(playing&&!wait&&$('v-call').hidden===false){if(voOk()&&!$('vo').paused)elapsed=$('vo').currentTime;else if(!voOk())elapsed+=dt;while(!wait&&ei>=0&&ei<evs.length&&evs[ei].t<=elapsed){fire(evs[ei]);ei++}if(elapsed>VOEND){elapsed=VOEND;playing=false}draw()}raf=requestAnimationFrame(tick)}
 function fire(e){if(e.k==='say')$('cap').textContent=fill(e.x);
  else if(e.k==='card'){capcard(e);capUntil=e.t+(e.hold||6)}
- else if(e.k==='cut'){cutaway(e);cutUntil=e.t+6}
- else if(e.k==='act'){elapsed=e.t;wait=e.a;try{$('vo').pause()}catch(x){};$('cut').hidden=true;overlay(e.a)}}
+ else if(e.k==='cut'){/* video B-roll: lives in the produced video, nothing drawn on the page */}
+ else if(e.k==='act'){autoAct(e.a);return;$('cut').hidden=true;overlay(e.a)}}
 function draw(){$('clk').textContent=fmt(elapsed);if(elapsed>capUntil)$('capl').replaceChildren();si=0;SC.forEach((s,i)=>{if(elapsed>=s.start-.05)si=i});
  if(elapsed>cutUntil)$('cut').hidden=true;
  $('lab').textContent=wait?'PAUSED: viewer acts':'PREVIEW: final voice, video not made yet';
