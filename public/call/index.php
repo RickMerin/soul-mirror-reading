@@ -38,7 +38,8 @@ p{margin:0}
 /* landing: Luna's living portrait above, the table and deck below */
 .land{position:relative;background:var(--night);overflow:hidden}
 .scene{position:relative;height:clamp(290px,40vh,380px);overflow:hidden}
-.scene img{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,290px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.scene .lv{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,290px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.scene .loopv{opacity:0;transition:opacity .9s ease}.scene .intro{transition:opacity .9s ease}.scene.looping .loopv{opacity:1}.scene.looping .intro{opacity:0}
 .scene{background:radial-gradient(ellipse 70% 60% at 50% 30%,#3b1c3e,var(--night) 75%)}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#170b1c66,transparent 22%,transparent 42%,#170b1c99 82%,var(--night) 99%)}
 .brand{position:absolute;z-index:2;top:14px;left:0;right:0;text-align:center;font:italic 500 18px/1 var(--disp);color:var(--gold-l);text-shadow:0 1px 8px #000}
@@ -102,7 +103,7 @@ p{margin:0}
 ul.bul{list-style:none;margin:0;padding:0}
 ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-height:1.3}
 .foot{font-size:14px;color:#a993a3;text-align:center;padding:22px 0 4px}
-@media(min-width:860px){.land .scene,.land .table{margin-left:0;margin-right:0}.land{display:grid;grid-template-columns:50% 50%;grid-template-rows:auto 1fr;height:calc(100dvh - var(--bar,52px));min-height:640px;padding-left:0!important;padding-right:0!important}.land{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 55%,#3a1a3a 0,transparent 70%),var(--night)}.scene{position:absolute;left:0;top:0;bottom:0;width:62%;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%)}.scene img{left:auto;right:0;transform:none;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent 98%);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent 98%)}.fan{height:220px}.fan button{width:104px;height:177px;margin-left:-52px}.scene::after{background:linear-gradient(#170b1c55,transparent 18%,transparent 80%,#170b1c99)}.hd,.table{grid-column:2;position:relative;z-index:2}.table{background:none}.table::before{display:none}.brand{left:0;right:auto;width:44%}.hd{margin:54px 0 0;padding:0 48px 0 0;max-width:600px;justify-self:start}.hd .sub{max-width:none}.table{padding:0 48px 20px 0;margin-top:22px;max-width:600px;width:100%;justify-self:start}.pl{width:104px}.pl span{font-size:19px}.hd .sub{font-size:21px!important}.pl .sp{height:177px}.places{gap:22px}.foot{display:none}}
+@media(min-width:860px){.land .scene,.land .table{margin-left:0;margin-right:0}.land{display:grid;grid-template-columns:50% 50%;grid-template-rows:auto 1fr;height:calc(100dvh - var(--bar,52px));min-height:640px;padding-left:0!important;padding-right:0!important}.land{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 55%,#3a1a3a 0,transparent 70%),var(--night)}.scene{position:absolute;left:0;top:0;bottom:0;width:62%;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%)}.scene .lv{left:auto;right:0;transform:none;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent 98%);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 70%,transparent 98%)}.fan{height:220px}.fan button{width:104px;height:177px;margin-left:-52px}.scene::after{background:linear-gradient(#170b1c55,transparent 18%,transparent 80%,#170b1c99)}.hd,.table{grid-column:2;position:relative;z-index:2}.table{background:none}.table::before{display:none}.brand{left:0;right:auto;width:44%}.hd{margin:54px 0 0;padding:0 48px 0 0;max-width:600px;justify-self:start}.hd .sub{max-width:none}.table{padding:0 48px 20px 0;margin-top:22px;max-width:600px;width:100%;justify-self:start}.pl{width:104px}.pl span{font-size:19px}.hd .sub{font-size:21px!important}.pl .sp{height:177px}.places{gap:22px}.foot{display:none}}
 .tray img,.slot img{width:100%;max-width:58px;border-radius:4px;display:block;margin:0 auto 4px}
 .slot img{max-width:84px}
 .tapc{background:none;border:0;padding:0}
@@ -117,7 +118,7 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 :root{--bar:0px;--vh:calc((100dvh - var(--bar))/100);--ch:clamp(84px,calc(var(--vh)*18),153px);--sh:clamp(56px,calc(var(--vh)*11.5),100px)}
 .land{display:flex;flex-direction:column;height:calc(100dvh - var(--bar));min-height:0;padding-bottom:0}
 .land .scene{flex:1 1 0;min-height:90px;height:auto}
-.scene img{width:auto!important;height:calc(100% + var(--vh)*9);max-width:none}
+.scene .lv{width:auto!important;height:calc(100% + var(--vh)*9);max-width:none}
 .hd{flex:none;margin-top:calc(var(--vh)*-7.5)}
 .hd h1{font-size:clamp(22px,calc(var(--vh)*4.3),34px)}
 .hd .sub{font-size:clamp(13.5px,calc(var(--vh)*2.15),17.5px);margin-top:calc(var(--vh)*.9)}
@@ -193,7 +194,7 @@ body{overflow-x:clip}
 <div class="proto g" role="toolbar" aria-label="Prototype screens"><b>Preview</b>
 <button id="go-land">Landing</button><button id="go-conn">Connect</button><button id="go-call">Call</button><button id="go-offer">Offer</button></div>
 <main>
-<section class="land g" id="v-land"><div class="scene" id="scene"><img id="luna" src="luna-hero.webp" alt="Luna Ross at her reading table"></div>
+<section class="land g" id="v-land"><div class="scene" id="scene"><video id="lunaIntro" class="lv intro" muted playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-intro.mp4" aria-label="Luna Ross turns over three tarot cards"></video><video id="luna" class="lv loopv" muted loop playsinline preload="auto" src="luna-loop.mp4" aria-hidden="true"></video></div>
 <div class="hd"><h1><span data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
 <div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div></div></section>
 <footer class="lfoot g" id="lfoot"><p class="foot" style="display:block">Privacy &middot; Terms &middot; Contact &middot; Refunds</p></footer>
@@ -290,6 +291,8 @@ $('play').onclick=()=>{paused=!paused;start();draw()};
 document.querySelectorAll('[data-sp]').forEach(b=>{const f=()=>document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sp===speed));b.onclick=()=>{speed=+b.dataset.sp;f()};f()});
 function vid(){let v='';try{v=(window.clickmagick_cmc&&window.clickmagick_cmc.vid)||''}catch(x){}if(!v){try{const k=document.cookie.match(/(?:^|;\s*)cmc_vid=([^;]+)/);if(k)v=decodeURIComponent(k[1])}catch(x){}}if(!v){try{v=localStorage.getItem('_cmc_cmc_vid')||''}catch(x){}}return v}
 document.querySelectorAll('.buyb').forEach(b=>b.onclick=()=>{if(!LIVE){toast('Prototype only. On the real page this opens the ClickBank $37 checkout, item smr-1-wtsl.');return}const v=vid();location.href=v?CHECKOUT.replace('[cmc_vid]',encodeURIComponent(v)):CHECKOUT.replace('&vtid=[cmc_vid]','')});
+function startLoop(){const s=$('scene');if(s.classList.contains('looping'))return;const l=$('luna');l.currentTime=0;const p=l.play();if(p&&p.catch)p.catch(()=>{});s.classList.add('looping')}
+(function(){const i=$('lunaIntro');if(!i)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){startLoop();return}i.addEventListener('ended',startLoop);i.addEventListener('error',startLoop);setTimeout(()=>{if(i.paused&&i.currentTime===0)startLoop()},4000)})();
 const setBar=()=>document.documentElement.style.setProperty('--bar',(document.querySelector('.proto')?.offsetHeight||0)+'px');setBar();addEventListener('resize',setBar);
 newPick();show('land');
 </script>
