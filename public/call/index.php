@@ -214,8 +214,8 @@ body{overflow-x:clip}
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2 data-c="conn"></h2></section>
 <section class="call g" id="v-call" hidden><div class="cols">
 <div><div class="frame" id="frame">
-<div class="vid"><img class="still" src="luna-loop-poster.webp" alt=""><div class="ntag">Luna</div><div id="capl"></div>
-<div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap"></div></div>
+<div class="vid"><img class="still" src="luna-loop-poster.webp" alt=""><div class="ntag">Luna</div><div id="capl" hidden></div>
+<div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap" hidden></div></div>
 <div class="tray" id="tray" hidden></div>
 
 <div class="ov" id="ov" hidden></div><audio id="vo" preload="auto" src="luna-vo.mp3"></audio><div class="ov" id="tapgo" hidden><h2>Luna's message is ready</h2><button class="wbtn" id="tapgob">Play</button></div></div><p class="plabel" data-c="plabel"></p>
@@ -278,7 +278,7 @@ function cutaway(e){const c=$('cut');c.replaceChildren();c.hidden=false;const ta
  else c.append(tag,fill(e.x))}
 function autoAct(a){const sp=Math.max(speed,1);
  if(a==='tap'){opened=0;tray();setTimeout(()=>{opened=1;tray();flipFx(0)},700/sp);setTimeout(()=>{opened=2;tray();flipFx(1)},1900/sp)}
- if(a==='focus'){const m=$('tray').children[2];if(m){m.classList.add('glow');setTimeout(()=>m.classList.remove('glow'),6000/sp)}}}
+ }
 function flipFx(i){const m=$('tray').children[i];if(m)m.classList.add('flip')}
 function closeOv(){$('ov').hidden=true;$('ov').replaceChildren();wait=null}
 function reset(){closeOv();$('cut').hidden=true;cutUntil=-1;capUntil=-1;$('capl').replaceChildren();$('cap').textContent=''}
@@ -290,8 +290,7 @@ const voOk=()=>{const v=$('vo');return v&&v.readyState>=1&&isFinite(v.duration)}
 function playVO(){const v=$('vo');if(!v||paused||wait||$('v-call').hidden)return;v.playbackRate=speed;const p=v.play();if(p&&p.catch)p.catch(()=>{$('tapgo').hidden=false})}
 function start(){playing=!paused;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);playVO()}
 function tick(n){const dt=(n-last)/1000*speed;last=n;if(playing&&!wait&&$('v-call').hidden===false){if(voOk()&&!$('vo').paused)elapsed=$('vo').currentTime;else if(!voOk())elapsed+=dt;while(!wait&&ei>=0&&ei<evs.length&&evs[ei].t<=elapsed){fire(evs[ei]);ei++}if(elapsed>VOEND){elapsed=VOEND;playing=false}draw()}raf=requestAnimationFrame(tick)}
-function fire(e){if(e.k==='say')$('cap').textContent=fill(e.x);
- else if(e.k==='card'){capcard(e);capUntil=e.t+(e.hold||6)}
+function fire(e){if(e.k==='say'||e.k==='card'){/* TS 2026-12-02: nothing pops on screen during the message (no subtitles, no caption cards) */}
  else if(e.k==='cut'){/* video B-roll: lives in the produced video, nothing drawn on the page */}
  else if(e.k==='act'){autoAct(e.a);return;$('cut').hidden=true;overlay(e.a)}}
 function draw(){$('clk').textContent=fmt(elapsed);if(elapsed>capUntil)$('capl').replaceChildren();si=0;SC.forEach((s,i)=>{if(elapsed>=s.start-.05)si=i});
