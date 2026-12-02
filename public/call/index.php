@@ -38,7 +38,7 @@ p{margin:0}
 /* landing: Luna's living portrait above, the table and deck below */
 .land{position:relative;background:var(--night);overflow:hidden}
 .scene{position:relative;height:clamp(250px,37vh,330px);overflow:hidden}
-.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#170b1c66,transparent 22%,transparent 42%,#170b1ccc 76%,var(--night) 99%)}
 .brand{position:absolute;z-index:2;top:14px;left:0;right:0;text-align:center;font:italic 500 18px/1 var(--disp);color:var(--gold-l);text-shadow:0 1px 8px #000}
 .land .scene{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
@@ -106,8 +106,8 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .opts button{border:2px solid var(--wfl);background:var(--wf2);border-radius:4px;padding:13px;font:700 15px/1.3 Arial,sans-serif}
 .opts button[aria-pressed=true]{background:#fff;color:#14161b;border-color:#fff}
 /* connecting */
-.conn{position:relative;background:linear-gradient(#170b1cb8,#170b1cf2),url(../assets/luna-portrait.jpg) 50% 12%/cover;min-height:calc(100vh - 52px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center}
-.ring{width:132px;height:132px;border-radius:50%;background:url(../assets/luna-portrait.jpg) 50% 16%/190%;box-shadow:0 0 0 3px var(--gold-l),0 0 0 12px #f0d9a024;animation:pu 1.6s ease-in-out infinite}
+.conn{position:relative;background:linear-gradient(#170b1cb8,#170b1cf2),url(luna-hero.webp) 50% 12%/cover;min-height:calc(100vh - 52px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center}
+.ring{width:132px;height:132px;border-radius:50%;background:url(luna-hero.webp) 50% 16%/190%;box-shadow:0 0 0 3px var(--gold-l),0 0 0 12px #f0d9a024;animation:pu 1.6s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 0 3px var(--gold-l),0 0 0 26px #f0d9a012}}
 @keyframes sp{to{transform:rotate(1turn)}}
 .conn h2{font:italic 500 34px/1 var(--disp)}
@@ -117,7 +117,7 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .frame{position:relative;width:100%;max-width:430px;margin:0 auto;height:min(720px,82vh);min-height:560px;background:var(--wf);border:2px dashed var(--wfl);display:flex;flex-direction:column;overflow:hidden}
 .bar .n{white-space:nowrap}
 .vid{position:relative;flex:1;min-height:0;background:repeating-linear-gradient(45deg,#23262d 0 14px,#262a32 14px 28px)}
-.sil{position:absolute;inset:14% 18% 0;width:64%;height:86%}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .lab{position:absolute;left:10px;top:10px;font:400 11px/1.35 var(--mono);color:var(--note);background:#14161be0;padding:4px 7px;max-width:calc(100% - 90px)}
 .clk{position:absolute;right:10px;top:10px;font:700 12px/1.3 var(--mono);background:#14161be0;padding:4px 7px;font-variant-numeric:tabular-nums}
 .cut{position:absolute;inset:44px 12px 108px;border:2px dashed var(--note);background:#171b22f5;display:grid;place-content:center;padding:18px;text-align:center;font:400 13px/1.45 var(--mono);color:#b9e4fa;overflow:auto}
@@ -168,7 +168,7 @@ body{overflow-x:clip}
 <div class="proto g" role="toolbar" aria-label="Prototype screens"><b>Preview</b>
 <button id="go-land">Landing</button><button id="go-conn">Connect</button><button id="go-call">Call</button><button id="go-offer">Offer</button></div>
 <main>
-<section class="land g" id="v-land"><div class="scene" id="scene"><video id="luna" muted loop playsinline autoplay poster="../assets/luna-portrait.jpg" src="../assets/luna-motion.mp4" aria-label="Luna Ross at her reading table"></video><p class="brand">Soul Mirror Reading</p></div>
+<section class="land g" id="v-land"><div class="scene" id="scene"><img id="luna" src="luna-hero.webp" alt="Luna Ross at her reading table"><p class="brand">Soul Mirror Reading</p></div>
 <div class="hd"><h1><span data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
 <div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan deal" id="fan"></div>
 <p class="foot"><a href="/privacy-policy" style="color:inherit">Privacy</a> &middot; <a href="/terms-conditions" style="color:inherit">Terms</a> &middot; <a href="mailto:support@soulmirrorreading.com" style="color:inherit">Contact</a> &middot; <a href="/refund-return-policy" style="color:inherit">Refunds</a></p></div></section>
@@ -177,7 +177,7 @@ body{overflow-x:clip}
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2>Connecting...</h2><p class="under" data-c="conn"></p></section>
 <section class="call g" id="v-call" hidden><div class="cols">
 <div><div class="frame" id="frame">
-<div class="vid"><svg class="sil" viewBox="0 0 200 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="100" cy="85" r="52" fill="none" stroke="#707887" stroke-width="3" stroke-dasharray="7 6"/><path d="M8 280c0-84 38-128 92-128s92 44 92 128" fill="none" stroke="#707887" stroke-width="3" stroke-dasharray="7 6"/></svg>
+<div class="vid"><img class="still" src="luna-webcam.webp" alt="">
 <div class="lab" id="lab"></div><div class="clk" id="clk">0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap"></div></div>
 <div class="tray" id="tray" hidden></div>
 <div class="bar"><span class="n">Luna</span><span>[mic]</span><span>[cam]</span><span class="n" id="you">You</span></div>
@@ -236,7 +236,7 @@ function fire(e){if(e.k==='say')$('cap').textContent=fill(e.x);
  else if(e.k==='act'){elapsed=e.t;wait=e.a;$('cut').hidden=true;overlay(e.a)}}
 function draw(){$('clk').textContent=fmt(elapsed);si=0;SC.forEach((s,i)=>{if(elapsed>=s.start-.05)si=i});
  if(elapsed>cutUntil)$('cut').hidden=true;
- $('lab').textContent=wait?'VIDEO PAUSED, viewer acts':'LUNA VIDEO goes here (not produced yet)';
+ $('lab').textContent=wait?'VIDEO PAUSED, viewer acts':'STILL of Luna. Talking video not produced yet';
  [...$('sc').children].forEach((b,i)=>b.setAttribute('aria-current',i===si));
  const r=elapsed>=REVEAL&&opened===3;$('buy').hidden=!r;$('v-offer').hidden=!r;
  $('nowt').textContent=r?'Buy button is showing. It appears at 12:57, and never before her cards are turned.':'Buy button hidden until 12:57. Use 12x or tap a scene to skip ahead.';
