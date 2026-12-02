@@ -136,6 +136,8 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .ring{width:132px;height:132px;border-radius:50%;background:url(luna-hero.webp) 50% 16%/190%;box-shadow:0 0 0 3px var(--gold-l),0 0 0 12px #f0d9a024;animation:pu 1.6s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 0 3px var(--gold-l),0 0 0 26px #f0d9a012}}
 @keyframes sp{to{transform:rotate(1turn)}}
+.onl{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:16px;background:#0c0612;text-align:center;transition:opacity .8s}.onl.out{opacity:0;pointer-events:none}.onl i{width:44px;height:44px;border-radius:50%;border:3px solid #f0d9a033;border-top-color:var(--gold-l);animation:sp 1s linear infinite}.onl p{font:italic 500 24px/1.2 var(--disp);color:#f6ead2;margin:0}
+
 .conn h2{font:italic 500 34px/1 var(--disp)}
 /* wireframe call */
 .call{background:radial-gradient(ellipse 80% 50% at 50% 0,#2e1534,var(--night) 70%);color:var(--cream);padding-block:14px 26px}
@@ -214,7 +216,7 @@ body{overflow-x:clip}
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2 data-c="conn"></h2></section>
 <section class="call g" id="v-call" hidden><div class="cols">
 <div><div class="frame" id="frame">
-<div class="vid"><img class="still" src="luna-loop-poster.webp" alt=""><div class="ntag">Luna</div><div id="capl" hidden></div>
+<div class="vid"><img class="still" src="luna-loop-poster.webp" alt=""><div class="ntag">Luna</div><div class="onl" id="onl" hidden><i></i><p>Luna is coming online...</p></div><div id="capl" hidden></div>
 <div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap" hidden></div></div>
 <div class="tray" id="tray" hidden></div>
 
@@ -307,7 +309,7 @@ function overlay(a){const o=$('ov');o.hidden=false;o.replaceChildren();
  if(a==='choose'){const w=el('div','','opts'),b=el('button','Continue','wbtn');b.disabled=true;b.style.opacity=.4;C.types.forEach(x=>{const q=el('button',x);q.onclick=()=>{[...w.children].forEach(z=>z.setAttribute('aria-pressed',z===q));b.disabled=false;b.style.opacity=1};w.append(q)});b.onclick=go;o.append(el('h2',C.chooseT),w,b)}
  if(a==='focus'){const p=pic(cards[2]);p.style.cssText='width:120px;border-radius:8px;justify-self:center;box-shadow:0 0 40px #f0b45a88';const b=el('button','Continue','wbtn');b.onclick=go;o.append(el('h2',C.focus),p,el('p',cards[2]),b)}
  if(a==='hand'){const s=el('div','','slots');cards.forEach((c,i)=>{const d=el('div','','slot f');d.append(pic(c),el('b',H[i]),c);s.append(d)});const b=el('button','Continue','wbtn');b.onclick=go;o.append(el('h2',C.hand),s,b)}}
-function connect(){sample();show('conn');connT=setTimeout(()=>jump(0),2600)}
+function connect(){sample();show('conn');connT=setTimeout(()=>{const o=$('onl');o.classList.remove('out');o.hidden=false;opened=0;tray();show('call');connT=setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.hidden=true,800);jump(0)},3200)},2600)}
 $('det').onsubmit=async e=>{e.preventDefault();try{const v=$('vo');v.muted=true;const p=v.play();if(p&&p.then)p.then(()=>{v.pause();v.muted=false;v.currentTime=0}).catch(()=>{v.muted=false})}catch(x){};const n=$('fn').value.trim(),m=$('em').value.trim(),g=($('det').querySelector('[name=gd]:checked')||{}).value||'',er=$('lerr'),btn=$('det').querySelector('.cta');er.textContent='';
  if(!/^[\p{L}\p{M}][\p{L}\p{M}\s'.-]*$/u.test(n)){er.textContent='Your First Name Only Please (letters only)';return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Please enter a valid email address.';return}
