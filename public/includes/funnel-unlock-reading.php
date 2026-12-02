@@ -36,6 +36,8 @@ $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
 <html lang="en"<?= $funnelBase !== '' ? ' data-funnel-base="' . htmlspecialchars($funnelBase, ENT_QUOTES) . '"' : '' ?>>
 
 <head>
+  <meta name="google-adsense-account" content="ca-pub-7614509729474530">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7614509729474530" crossorigin="anonymous"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Unlock Your Reading — Soul Mirror</title>
@@ -146,11 +148,11 @@ $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
               <option value="Male">Male</option>
             </select>
           </div>
+          <div class="error-msg" id="errorMsg" role="alert" aria-live="assertive"></div>
           <button type="submit" class="submit-btn is-invalid" id="submitBtn" disabled>
             Send My Free 3 Cards &nbsp;→
           </button>
           <p class="form-privacy">By entering your email, you're joining our mailing list and agree to receive our daily newsletter. You can unsubscribe at any time. Your information is never shared.</p>
-          <div class="error-msg" id="errorMsg" role="alert" aria-live="assertive"></div>
         </form>
       </div>
     </div>

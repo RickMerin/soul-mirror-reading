@@ -7,8 +7,12 @@ require $projectRoot . '/vendor/autoload.php';
 \App\Config\AppConfig::load($projectRoot);
 
 
-$otoCheckoutUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1on1&vtid=[cmc_vid]';
-$downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1on1&vtid=[cmc_vid]';
+// The Inner Circle, LIFETIME one-time offer. Single item tic-2 ($47, one-time). No downsell, no rebill.
+// NOTE: no template=1on1 here on purpose. The 1on1 ClickBank order-form template still carries the OLD
+// subscription copy ("$37 today, then $19/month, Unlimited"), which contradicts the $47 one-time charge.
+// The default order form renders correctly (product + $47 + immediate access). If Rick builds a branded
+// lifetime order-form template with correct copy, re-add &template=<name> here.
+$otoCheckoutUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-2&vtid=[cmc_vid]';
 
 ?><!DOCTYPE html>
 <html lang="en">
@@ -16,9 +20,10 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
   <link rel="icon" type="image/svg+xml" href="https://soulmirrorreading.com/favicon.svg" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Upsell 3 (OTO3) - The Inner Circle, unlimited private 1-1 sessions membership (wealth-v2 cosmic system) -->
-  <!-- ic-1 ClickBank recurring item is LIVE/Active: $37 first month, then $19/month rebill -->
-  <!-- TODO: wire $otoCheckoutUrl / Thank-You-URL -> inner-circle.php access page -->
+  <!-- The Inner Circle, standalone LIFETIME offer sold to existing customers (wealth-v2 cosmic system) -->
+  <!-- tic-2 ClickBank item: $47 ONE-TIME, lifetime access, no rebill. Backend grants permanent access (access_until stays NULL). -->
+  <!-- 2026-07-24: converted from the $19/mo subscription to a single $47 lifetime offer; exit downsell removed. -->
+  <!-- Thank-You-URL -> inner-circle.php access page (live) -->
   <title>The Inner Circle, Your Own Private Line to Luna Ross</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -264,8 +269,8 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
           <img src="frontend/images/inner-circle/luna-avatar.webp" width="130" height="130" decoding="async" alt="Luna Ross" onerror="this.style.visibility='hidden'" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;box-shadow:0 0 0 6px rgba(212,175,55,0.12),0 10px 34px rgba(0,0,0,0.5);">
         </div>
         <span class="eyebrow">A Private Invitation From Luna</span>
-        <h1>Every Day, Something Tests You. And You Face It <em>Alone.</em></h1>
-        <p class="subhead hero-sub">A decision lands on you at 2am and there's no one to tell. From today, you reach for me instead. A private 1-1 session with me, any day you need it.</p>
+        <h1>You Have Your Reading. Now You Have <em>Me.</em></h1>
+        <p class="subhead hero-sub">Your reading named the pattern beneath your money, love, and direction. But it does not go quiet. It returns at 2am, in the choice you keep circling, on an ordinary Tuesday. From today, when it does, you reach for me.</p>
       </div>
     </section>
 
@@ -274,9 +279,9 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
       <div class="wrap">
         <img src="frontend/images/inner-circle/inner-circle-intro.webp?v=2" width="1800" height="1208" decoding="async" alt="The Inner Circle, Luna one message away" style="display:block;width:100%;height:auto;max-width:560px;margin:4px auto 30px;border-radius:14px;border:1px solid rgba(212,175,55,0.35);box-shadow:0 14px 44px rgba(0,0,0,0.5);">
         <h2>The Inner Circle</h2>
-        <p class="subhead">Unlimited private 1-1 sessions with Luna. Anytime, about anything.</p>
+        <p class="subhead">Me, one message away. Any day you need me.</p>
         <div class="body-copy" style="margin-top:26px;">
-          <p>Every time you reach out, it is a private session: just you and me, about your reading, your block, and the moment you are actually in. You message me, and within the hour I reply, personally, considered, and only ever about you. A single private session with a reader of my experience is worth <strong>$120</strong>. Inside The Inner Circle, you have them whenever you need one, with no limit.</p>
+          <p>You have had one reading from me. Now imagine having me on hand for everything that happens in between: the choice you cannot make, the card you pull and cannot read, the good thing you can already feel yourself bracing to lose. Every time you reach out, it is a private session. Just you and me, about your reading, your block, and the exact moment you are in. A single private reading with a reader of my experience is worth <strong>$120</strong>. Inside The Inner Circle, my door is open to you every day.</p>
         </div>
       </div>
     </section>
@@ -285,15 +290,16 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
     <section class="section section--tight" id="offer-early">
       <div class="wrap" style="max-width:540px;">
         <div class="offer-box" style="text-align:center;box-shadow:0 6px 20px #0004;border-color:#d4af3733;">
-          <h2 style="margin-bottom:14px;">Begin Your Membership</h2>
-          <p style="color:#e9e2f2;font-size:17px;line-height:1.6;max-width:430px;margin:0 auto 20px;">Unlimited private 1-1 sessions with Luna, <strong style="color:var(--gold-light);">each worth $120</strong>, yours whenever you need one.</p>
+          <h2 style="margin-bottom:14px;">Claim Your Lifetime Place</h2>
+          <p style="color:#e9e2f2;font-size:17px;line-height:1.6;max-width:430px;margin:0 auto 20px;">Private 1-1 sessions with Luna, <strong style="color:var(--gold-light);">each worth $120</strong>, yours whenever you need one.</p>
           <div class="price-row" style="justify-content:center;margin-bottom:2px;">
             <span class="price-old">$120 per session</span>
-            <span class="price-new"><span class="cur">$</span>37</span>
+            <span class="price-new"><span class="cur">$</span>47</span>
           </div>
-          <p class="price-note" style="margin:0 auto 22px;">for your first month, then <strong style="color:var(--gold-light);">$19/month</strong> for unlimited sessions. Cancel anytime in one click.</p>
+          <p class="price-note" style="margin:0 auto 22px;"><strong style="color:var(--gold-light);">one time.</strong> Luna is yours for life. No subscription, no monthly bill, ever.</p>
           <div style="text-align:center;margin:2px auto 18px;"><span style="display:inline-block;font-family:'Cinzel',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);border:1px solid #d4af3759;border-radius:50px;padding:7px 18px;">&#10003;&nbsp; 90-Day Money-Back Guarantee</span></div>
-          <a class="cta" href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Yes, I Want To Talk To Luna</a>
+          <a class="cta" href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Yes, Give Me Luna For Life</a>
+          <p class="cta-fine" style="max-width:460px;margin:14px auto 0;">Forty-seven dollars, one time. No subscription, nothing else to pay, ever. If it is not for you, my 90-day guarantee refunds every penny.</p>
         </div>
       </div>
     </section>
@@ -302,7 +308,7 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
     <section class="section">
       <div class="wrap">
         <h2>In Every Session, Ask Me <em>Anything.</em></h2>
-        <p class="lead">There is no limit and no meter. No question too small, none too big. Bring me as much as you want, as often as you want. Whatever you would normally carry alone, bring it to a session:</p>
+        <p class="lead">There is no meter, no awkward clock. No question too small, none too big. Bring me as much as you want, as often as you need. Whatever you would normally carry alone, bring it to a session:</p>
         <ul class="ask-list">
           <li>"Should I ask for the raise, or is that the old fear talking?"</li>
           <li>"Is this opportunity genuinely too much, or is that my Mirror Block?"</li>
@@ -334,8 +340,8 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
             <div class="mv__body"><p>Bring me whatever is on your mind. Type it like you would say it out loud. Nothing is too small.</p></div>
           </div>
           <div class="card mv">
-            <div class="mv__num">I Reply Within the Hour</div>
-            <div class="mv__body"><p>Considered, personal, and about you. A real session, never a vending-machine reply.</p></div>
+            <div class="mv__num">I Answer Right Away</div>
+            <div class="mv__body"><p>Considered, personal, and always about you. Not a search result, not a script. A real reply, the moment you need it.</p></div>
           </div>
         </div>
       </div>
@@ -367,7 +373,7 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
         <h2>The Next Time the Pattern Tests You, <em>Don't Face It Alone.</em></h2>
         <p style="color:var(--text-muted);font-size:18px;line-height:1.7;max-width:580px;margin:0 auto 22px;">The block will test you again. That is not a maybe. Next time, do not face it with the old voice. Sit down with me instead, any day you need me.</p>
         <hr class="gold-rule" style="margin:10px auto 22px;">
-        <p style="color:var(--text-muted);font-size:18px;line-height:1.7;max-width:580px;margin:0 auto;"><strong style="color:var(--gold-light);">And you risk nothing.</strong> Your membership is protected by my full 90-day money-back guarantee. If it is not for you, tell my team any time in the first 90 days and I will refund every payment, no questions asked, and you can cancel in one click anytime.</p>
+        <p style="color:var(--text-muted);font-size:18px;line-height:1.7;max-width:580px;margin:0 auto;"><strong style="color:var(--gold-light);">And you risk nothing.</strong> Your place is protected by my full 90-day money-back guarantee. If it is not for you, tell my team any time in the first 90 days and I will refund your $47 in full, no questions asked.</p>
       </div>
     </section>
 
@@ -376,42 +382,42 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
       <div class="wrap" style="max-width:620px;">
         <div class="offer-box" style="border-width:1.5px;box-shadow:0 18px 56px #0008,0 0 0 1px #d4af3726;">
           <h2 style="margin-bottom:10px;">The Inner Circle</h2>
-          <p style="color:#cfc7e6;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:24px;">Unlimited private 1-1 sessions with Luna, personalized to your reading.</p>
+          <p style="color:#cfc7e6;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:24px;">Private 1-1 sessions with Luna, in her voice and reading method, whenever you need her.</p>
 
           <ul class="vlist">
-            <li><span class="vs-name">Unlimited private 1-1 sessions with Luna, each worth <strong>$120</strong> on its own</span></li>
-            <li><span class="vs-name">A thoughtful, personal reply within the hour, every time</span></li>
+            <li><span class="vs-name">Private 1-1 sessions with Luna, each worth <strong>$120</strong> on its own</span></li>
+            <li><span class="vs-name">A thoughtful, personal reply right away, every time</span></li>
             <li><span class="vs-name">Guidance that knows your reading and your specific Mirror Block</span></li>
             <li><span class="vs-name">A private space on your phone, day and night, including the 2am moments</span></li>
-            <li><span class="vs-name">Bring me as much as you want, as often as you want, no limit</span></li>
+            <li><span class="vs-name">Bring me as much as you want, as often as you need, every day</span></li>
           </ul>
 
-          <p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.45;color:#fff;max-width:460px;margin:24px auto 0;">One private session with Luna is worth <strong style="color:var(--gold-light);">$120</strong>. Inside The Inner Circle, your sessions are <strong style="color:var(--gold-light);">unlimited</strong>.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.45;color:#fff;max-width:460px;margin:24px auto 0;">One private reading with Luna is worth <strong style="color:var(--gold-light);">$120</strong>. Today, for <strong style="color:var(--gold-light);">$47 once</strong>, my door is open to you every day, <strong style="color:var(--gold-light);">for life</strong>.</p>
 
           <div class="founding-panel">
             <span class="founding-head">✦ &nbsp; Founding Member Invitation &nbsp; ✦</span>
-            <p>Your <strong>first month is $37</strong>. After that it is <strong>$19/month for unlimited sessions</strong>, your founding rate locked for as long as you stay.</p>
+            <p>One payment of <strong>$47</strong> today, and Luna is <strong>yours for life</strong>. No subscription, no monthly bill, ever. This founding price is only open while The Inner Circle stays invitation-only; when it opens to the public, it will not be offered again.</p>
           </div>
 
           <div class="pricing">
             <span class="price-label">Founding Member Price</span>
             <div class="price-row">
               <span class="price-old">$120 per session</span>
-              <span class="price-new"><span class="cur">$</span>37</span>
+              <span class="price-new"><span class="cur">$</span>47</span>
             </div>
-            <p class="price-note">for your first month, then $19/month for unlimited sessions, your founding rate locked</p>
+            <p class="price-note">one time. Luna is yours for life, with no subscription and nothing else to pay</p>
           </div>
 
-          <p class="cta-fine" style="max-width:520px;margin:8px auto 18px;">A monthly membership. Your first month is $37, then you are billed $19/month for unlimited sessions.</p>
+          <p class="cta-fine" style="max-width:520px;margin:8px auto 18px;">A one-time payment. $47 today and Luna is yours for life. No subscription, no monthly bills, nothing else to pay, ever.</p>
           <div style="text-align:center;margin:2px auto 18px;"><span style="display:inline-block;font-family:'Cinzel',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);border:1px solid #d4af3759;border-radius:50px;padding:7px 18px;">&#10003;&nbsp; 90-Day Money-Back Guarantee</span></div>
 
-          <a class="cta" href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Yes, I Want To Talk To Luna</a>
-          <p style="text-align:center;margin-top:14px;font-size:12px;color:#9a93b3;letter-spacing:.04em;">&#128274; Secure checkout. Billing handled by ClickBank, the trusted retailer for this product.</p>
+          <a class="cta" href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Yes, Give Me Luna For Life</a>
+          <p style="text-align:center;margin-top:14px;font-size:12px;color:#9a93b3;letter-spacing:.04em;">&#128274; Secure checkout. Billing handled by ClickBank, the trusted retailer for this product. One-time payment.</p>
         </div>
       </div>
     </section>
 
-    <div class="sticky-cta" id="stickyCta"><a href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Keep Luna One Message Away &nbsp;&middot;&nbsp; $37</a></div>
+    <div class="sticky-cta" id="stickyCta"><a href="<?= htmlspecialchars($otoCheckoutUrl, ENT_QUOTES, 'UTF-8') ?>">Luna For Life &nbsp;&middot;&nbsp; $47</a></div>
   </main>
 
   <!-- FOOTER -->
@@ -419,10 +425,12 @@ $downsellPageUrl = 'https://rebornf.pay.clickbank.net/?cbitems=tic-1&template=1o
     <p>ClickBank is the retailer of products on this site. CLICKBANK&reg; is a registered trademark of Click Sales, Inc., a Delaware corporation located at 1444 S. Entertainment Ave., Suite 410 Boise, ID 83709, USA and used by permission. ClickBank's role as retailer does not constitute an endorsement, approval or review of these products or any claim, statement or opinion used in promotion of these products.</p>
     <p>For Product Support, please contact the vendor: <a href="mailto:support@soulmirrorreading.com">HERE</a>. For Order Support, please contact ClickBank: <a href="https://www.clkbank.com/" target="_blank" rel="noopener">HERE</a> or 1-800-390-6035</p>
     <p><a href="/privacy-policy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms-conditions">Terms &amp; Conditions</a> &nbsp;&middot;&nbsp; <a href="mailto:support@soulmirrorreading.com">Contact Us</a> &nbsp;&middot;&nbsp; <a href="/refund-return-policy">Refund &amp; Return Policy</a></p>
-    <p>The Inner Circle is an ongoing membership providing guidance and reflection. It is Luna's trained AI guide, not personal correspondence, and is not financial, medical, or professional advice. Results vary. You can cancel anytime.</p>
+    <p>The Inner Circle is lifetime access to Luna's trained AI guide, providing guidance and reflection. It is a one-time purchase, not personal correspondence, and is not financial, medical, or professional advice. Results vary.</p>
     <p>&copy; 2026 Soul Mirror Reading, A Luna Ross Brand. All Rights Reserved.</p>
   </footer>
 
   <script>(function(){var ec=document.getElementById('offer-early'),sc=document.getElementById('stickyCta');if(!ec||!sc)return;addEventListener('scroll',function(){sc.classList.toggle('show',ec.getBoundingClientRect().bottom<0)},{passive:true});})();</script>
+
+  <!-- (Exit-intent downsell removed 2026-07-24: single $47 lifetime offer, no downsell item.) -->
 </body>
 </html>

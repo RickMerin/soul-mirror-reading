@@ -4,7 +4,7 @@ $cssPath = __DIR__ . "/../assets/sales-v2-bundle.min.css";
 $cssVer = is_file($cssPath) ? filemtime($cssPath) : time();
 $jsPath = __DIR__ . "/../assets/sales-v2.min.js";
 $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
-$checkoutUrl = "https://rebornf.pay.clickbank.net/?cbitems=smr-1-l&template=order-4&cbfid=63566&exitoffer=exit-2&vtid=[cmc_vid]";
+$checkoutUrl = "https://rebornf.pay.clickbank.net/?cbitems=smr-1-l&template=OF4_V2&cbfid=63566&exitoffer=exit-4&vtid=[cmc_vid]";
 ?>
 <!-- love sales.php 2026-06-13: love-angle rebuild on the wealth-v2 design (shared CSS bundle); copy reframed to the Love Block as the root pattern; item smr-1-l. -->
 <!DOCTYPE html>
@@ -39,6 +39,15 @@ $checkoutUrl = "https://rebornf.pay.clickbank.net/?cbitems=smr-1-l&template=orde
 .tslpull{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#E8C97A;border-left:3px solid #C9A14A;padding:16px 22px;margin:26px 0;background:rgba(201,161,74,.08);border-radius:0 8px 8px 0;line-height:1.5;}
 .tslbridge{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#cbb88a;margin:8px 0 0;}
 body{background:#0b0718 !important;}
+/* before/after testimonial images */
+.ba-wrap{position:relative;max-width:60%;border-radius:12px;overflow:hidden;margin:0 auto 18px;border:1px solid rgba(212,175,55,.2);line-height:0;}
+.ba-img{width:100%;height:auto;display:block;}
+.ba-wrap::after{content:"";position:absolute;top:8%;bottom:8%;left:50%;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-.5px);}
+.ba-label{position:absolute;top:12px;font-family:'Cinzel',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:20px;font-weight:600;z-index:2;}
+.ba-before{left:12px;background:rgba(14,8,32,.62);color:#e9e4f5;border:1px solid rgba(255,255,255,.18);}
+.ba-after{right:12px;background:rgba(212,175,55,.92);color:#231343;border:1px solid rgba(255,255,255,.25);}
+.testi-attrib{display:flex;flex-direction:column;gap:3px;}
+@media(min-width:700px){.ba-wrap{max-width:86%;}}
 .dream-bg{filter:brightness(0.5) saturate(1.05) !important;}
 .luna-hero{display:block;width:62%;max-width:320px;margin:6px auto 14px;border-radius:14px;border:1px solid rgba(212,175,55,.55);box-shadow:0 16px 44px rgba(0,0,0,.55);overflow:hidden;background:#160c34;}
 .luna-cap{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#cdb98c;letter-spacing:.02em;margin:0 0 24px;}
@@ -459,7 +468,7 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
   <div class="wrap">
 
 
-<h1 class="vsl-headline">There Is <span style="color:var(--gold-light);">One Hidden Pattern</span> Beneath Everything You've Struggled With.</h1>
+<h1 class="vsl-headline"><span class="firstname">Friend</span>, It Was Never You. It Was Never the Ones You Loved. <span style="color:var(--gold-light);">It Is One Belief You Never Chose.</span></h1>
 
 
 
@@ -607,19 +616,19 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
      &#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552;&#9552; -->
 <section class="section" style="position:relative;">
   <div class="wrap">
-    <h2>This Is a <em>Diagnosis.</em> Not a Prediction.</h2>
+    <h2>Three Symptoms. One <em>Diagnosis.</em> It Has a Name.</h2>
 
 
 
-<p style="text-align:center; max-width:600px; margin:0 auto 18px;">Your three cards point to one belief sitting at the root of who you let close, and who you keep at arm's length. This is not only about your love life: the same belief is quietly shaping your money and your purpose too. Name it once, and all three start to move.</p>
+<p style="text-align:center; max-width:600px; margin:0 auto 18px;">Apart, each card is just interesting. Together, they name the one belief keeping love at arm's length, the same belief quietly shaping your money and purpose too. Name it once, and all three move.</p>
 
-    <p style="text-align:center; max-width:600px; margin:0 auto 36px;">This is not a horoscope. Like a doctor reading three symptoms together instead of one at a time, it reads the <strong style="color:var(--gold-light);">three cards you actually drew</strong>, your Love card first, then your Life and your Wealth, and the houses they landed in, as one connected system. That is what turns an interesting card into the exact reason the right love keeps almost arriving and then slipping away. Built from your cards. Never a script.</p>
+    <p style="text-align:center; max-width:600px; margin:0 auto 36px;">Not a horoscope. It reads the <strong style="color:var(--gold-light);">three cards you drew</strong> as one connected system: the exact reason the right love keeps almost arriving, then slipping away. Never a script.</p>
 
 
 
     <!-- Down arrow / decoding indicator -->
     <div style="text-align:center; margin:24px auto 8px;">
-      <div class="gs-connector-label" style="margin-bottom:8px;">Now The Pattern Has A Name</div>
+      <div class="gs-connector-label" style="margin-bottom:8px;">Now It Has a Name</div>
       <div style="color:var(--gold); font-size:24px; line-height:1;">&darr;</div>
     </div>
 
@@ -628,12 +637,29 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
       <div style="background: linear-gradient(180deg, rgba(45,27,105,0.65), rgba(30,13,64,0.92)); border: 1px solid var(--gold); border-radius: 14px; padding: 32px 28px; box-shadow: 0 16px 40px rgba(0,0,0,0.35); text-align: center;">
 
         <h4 data-mirror-block-name style="font-family:'Cormorant Garamond',serif; font-size:28px; color:#fff; font-weight:600; margin-bottom:14px; line-height:1.25;">The Love Meant For You Is Blocked</h4>
-        <p data-mirror-block-summary style="font-size:18px; color:rgba(255,255,255,0.85); line-height:1.7; margin:0 0 20px; font-style:italic;">The right love almost arrives. Then it quietly slips away, or you brace and hold it at a distance. The same wall, near-miss after near-miss, no matter who it is.</p>
-        <div style="border-top:1px solid rgba(212,175,55,0.25); padding-top:18px; font-size:18px; color:rgba(255,255,255,0.78); line-height:1.6;">Your Soul Mirror Reading shows you <strong style="color:var(--gold-light);">exactly how</strong> your Love Block is working, and the one practice that clears it. Not more dating apps, not another book, not loving harder. Just one quiet shift, so you stop recognizing the wrong people as familiar and stop bracing when the right one gets close. The love you have always been able to feel is meant for you can finally come <strong style="color:var(--gold-light);">closer</strong>, and you can let it stay.</div>
+        <p data-mirror-block-summary style="font-size:18px; color:rgba(255,255,255,0.85); line-height:1.7; margin:0 0 20px; font-style:italic;">The right love comes close, then quietly slips away, or you brace and hold it back. The same near-miss, no matter who it is. It was never you. It is this.</p>
+        <div style="border-top:1px solid rgba(212,175,55,0.25); padding-top:18px; font-size:18px; color:rgba(255,255,255,0.78); line-height:1.6;">Your reading shows you <strong style="color:var(--gold-light);">exactly how</strong> your Love Block works, and the one practice that clears it. Not more apps. Not another book. One quiet shift, and the love that kept slipping past finally has room to <strong style="color:var(--gold-light);">stay</strong>.</div>
       </div>
     </div>
 
 
+
+    <!-- Results (future-pace) -->
+    <div style="max-width:520px; margin:26px auto 0; text-align:center;">
+      <div style="font-family:'Cinzel',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:13px;">Once the Block Is Named</div>
+      <div style="display:grid; gap:9px; justify-items:center;">
+        <p style="margin:0; font-size:16px; color:rgba(255,255,255,0.9); line-height:1.5;"><span style="color:var(--gold-light); font-weight:700;">&#10003;</span> The closeness that used to make you brace starts to feel safe.</p>
+        <p style="margin:0; font-size:16px; color:rgba(255,255,255,0.9); line-height:1.5;"><span style="color:var(--gold-light); font-weight:700;">&#10003;</span> The near-misses stop repeating.</p>
+        <p style="margin:0; font-size:16px; color:rgba(255,255,255,0.9); line-height:1.5;"><span style="color:var(--gold-light); font-weight:700;">&#10003;</span> The love that kept slipping past finds room to stay.</p>
+      </div>
+      <p style="font-size:11.5px; color:rgba(255,255,255,0.45); font-style:italic; margin:11px auto 0; max-width:420px;">Results vary from person to person.</p>
+    </div>
+
+    <!-- Scarcity -->
+    <div style="max-width:540px; margin:22px auto 0; text-align:center; display:grid; gap:6px;">
+      <p style="margin:0; font-size:13.5px; font-weight:600; color:var(--gold-light); line-height:1.55;">&#9888;&#65039; Luna reads each spread by hand and takes only a limited number a day.</p>
+      <p style="margin:0; font-size:13.5px; font-weight:600; color:var(--gold-light); line-height:1.55;">Leave this page and your three cards reset. This exact spread is only here now.</p>
+    </div>
 
     <!-- CTA after diagnostic proof -->
     <div style="text-align:center; margin-top:40px;">
@@ -655,19 +681,22 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
 <section style="padding: 0 0 20px;">
   <div class="wrap">
     <div class="testi-card">
-      <div class="testi-avatar-row">
+      <div class="ba-wrap">
         <picture>
-          <source type="image/webp" srcset="https://soulmirrorreading.com/frontend/images/sales/rebecca-hartley.webp">
-          <img class="testi-avatar" src="https://soulmirrorreading.com/frontend/images/sales/rebecca-hartley.png" alt="Rebecca Hartley" decoding="async" loading="lazy">
-        </source></picture>
-        <div>
-          <div class="testi-name">Rebecca Hartley</div>
-          <div class="testi-meta">47 &middot; Graphic designer</div>
-        </div>
+          <source type="image/webp" srcset="/frontend/images/sales/testimonial-heather-ba.webp">
+          <img class="ba-img" src="/frontend/images/sales/testimonial-heather-ba.jpg" alt="Heather D. before and after her Soul Mirror Reading" width="1000" height="1000" decoding="async" loading="lazy">
+        </picture>
+        <span class="ba-label ba-before">Before</span>
+        <span class="ba-label ba-after">After</span>
       </div>
       <div class="testi-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
-      <p class="testi-body">"I almost closed the tab. After ten years of apps and readings that all said the same gentle thing, I expected more of the same. It was not. The Love Block Luna named was the exact reason I spent fifteen years over-giving and then quietly pulling back the moment anyone got close. Two weeks later the man I had been seeing asked to make things real. Normally I would have found a careful reason to disappear. I sat with what the reading showed me and let him in instead. He stayed the weekend, and for once I did not spend it waiting for it to end. I am not saying the cards did it. I am saying they finally let me see the wall I had been keeping love behind."</p>
+      <p class="testi-body">"I pulled back the second things felt real. My reading named the pattern exactly. I stopped bracing, and the man I almost pushed away is still here. We just passed a year."</p>
+      <div class="testi-attrib">
+        <span class="testi-name">Heather D.</span>
+        <span class="testi-meta">44 &middot; New York, US</span>
+      </div>
     </div>
+    <p style="text-align:center; max-width:580px; margin:16px auto 0; font-size:11.5px; color:rgba(255,255,255,0.45); font-style:italic; line-height:1.6;">Individual results vary and are not typical. Images are dramatizations. A Soul Mirror Reading is for insight and self-reflection. It is not relationship advice and does not guarantee any specific outcome.</p>
   </div>
 </section>
 
@@ -828,45 +857,47 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
     <h2>What 4,800 Readings <em>Have Looked Like</em></h2>
 
     <div class="testi-card">
-      <div class="testi-avatar-row">
-        <picture><source type="image/webp" srcset="https://soulmirrorreading.com/frontend/images/frontend/testimonial-diane-r.webp"><img class="testi-avatar" src="https://soulmirrorreading.com/frontend/images/frontend/testimonial-diane-r.png" alt="Diane R." width="56" height="56" decoding="async" loading="lazy"></picture>
-        <div>
-          <div class="testi-name">Diane R.</div>
-          <div class="testi-meta">54 &middot; Retired teacher</div>
-        </div>
+      <div class="ba-wrap">
+        <picture><source type="image/webp" srcset="/frontend/images/sales/testimonial-rachel-ba.webp"><img class="ba-img" src="/frontend/images/sales/testimonial-rachel-ba.jpg" alt="Rachel D. before and after her Soul Mirror Reading" width="1000" height="1000" decoding="async" loading="lazy"></picture>
+        <span class="ba-label ba-before">Before</span>
+        <span class="ba-label ba-after">After</span>
       </div>
       <div class="testi-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
-
-
-<p class="testi-body">"I have had tarot readings for twenty years and always felt one piece was missing. This gave me the piece. The Love Block Luna named was the same reason I kept choosing men who could never quite stay, and then blaming myself when they left. One belief, sitting under my love, my work, and my money all at once. Six weeks later I stopped reaching for the familiar ache, and the steady, ordinary man I had almost overlooked is the one still here. Closer than I have let anyone be in years."</p>
-
-
+      <p class="testi-body">"Every almost-relationship ended the same way. Naming the block was the first time any of it made sense. Six months on, I am with someone who stayed, and I am not waiting for it to fall apart."</p>
+      <div class="testi-attrib">
+        <span class="testi-name">Rachel D.</span>
+        <span class="testi-meta">51 &middot; Washington, US</span>
+      </div>
     </div>
 
     <div class="testi-card">
-      <div class="testi-avatar-row">
-        <picture><source type="image/webp" srcset="https://soulmirrorreading.com/frontend/images/frontend/testimonial-james-h.webp"><img class="testi-avatar" src="https://soulmirrorreading.com/frontend/images/frontend/testimonial-james-h.png" alt="James H." width="56" height="56" decoding="async" loading="lazy"></picture>
-        <div>
-          <div class="testi-name">James H.</div>
-          <div class="testi-meta">48 &middot; Business owner</div>
-        </div>
+      <div class="ba-wrap">
+        <picture><source type="image/webp" srcset="/frontend/images/sales/testimonial-madison-ba.webp"><img class="ba-img" src="/frontend/images/sales/testimonial-madison-ba.jpg" alt="Madison C. before and after her Soul Mirror Reading" width="1000" height="1000" decoding="async" loading="lazy"></picture>
+        <span class="ba-label ba-before">Before</span>
+        <span class="ba-label ba-after">After</span>
       </div>
       <div class="testi-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
-      <p class="testi-body">"I am a practical person and I only wanted to see what the cards said. The Love Block explanation stopped me cold. It named the exact thing I do every time someone gets close, I pull away first so I am never the one left behind. The very next person who mattered, I stayed in the conversation instead of going cold. We are still together. That one change has been worth more than I can put a price on."</p>
+      <p class="testi-body">"I blamed the men for years. It was never the men. I finally saw my part in it, and the relationship I am in now feels different, steady in a way I did not used to allow."</p>
+      <div class="testi-attrib">
+        <span class="testi-name">Madison C.</span>
+        <span class="testi-meta">39 &middot; Sydney, AU</span>
+      </div>
     </div>
 
     <div class="testi-card">
-      <div class="testi-avatar-row">
-        <picture><source type="image/webp" srcset="https://soulmirrorreading.com/frontend/images/frontend/testimonial-carolyn-m.webp"><img class="testi-avatar" src="https://soulmirrorreading.com/frontend/images/frontend/testimonial-carolyn-m.png" alt="Carolyn M." width="56" height="56" decoding="async" loading="lazy"></picture>
-        <div>
-          <div class="testi-name">Carolyn M.</div>
-          <div class="testi-meta">61 &middot; Holistic practitioner</div>
-        </div>
+      <div class="ba-wrap">
+        <picture><source type="image/webp" srcset="/frontend/images/sales/testimonial-harvey-ba.webp"><img class="ba-img" src="/frontend/images/sales/testimonial-harvey-ba.jpg" alt="Harvey Jr. before and after his Soul Mirror Reading" width="1000" height="1000" decoding="async" loading="lazy"></picture>
+        <span class="ba-label ba-before">Before</span>
+        <span class="ba-label ba-after">After</span>
       </div>
       <div class="testi-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
-      <p class="testi-body">"Three cards, one pattern. I have spent years in therapy trying to understand why love kept arriving and then thinning out, the same story in different faces. This showed me in twenty minutes. The belief it named was the reason I never felt safe enough to let the good ones stay. The clearing practice alone gave me back something I thought I had aged out of, the feeling that the right love could still find me, and that I would not push it away this time."</p>
+      <p class="testi-body">"I always found the exit before anyone else could. The reading showed me why I kept doing it. I stopped reaching for the door, and the woman I am with now is still here, closer than I let anyone get before."</p>
+      <div class="testi-attrib">
+        <span class="testi-name">Harvey Jr.</span>
+        <span class="testi-meta">47 &middot; London, UK</span>
+      </div>
     </div>
-    <p style="text-align:center; max-width:580px; margin:22px auto 0; font-size:11.5px; color:rgba(255,255,255,0.45); font-style:italic; line-height:1.6;">Individual results vary and are not typical. A Soul Mirror Reading is for insight and self-reflection. It is not relationship advice and does not guarantee any specific outcome.</p>
+    <p style="text-align:center; max-width:580px; margin:22px auto 0; font-size:11.5px; color:rgba(255,255,255,0.45); font-style:italic; line-height:1.6;">Individual results vary and are not typical. Images are dramatizations. A Soul Mirror Reading is for insight and self-reflection. It is not relationship advice and does not guarantee any specific outcome.</p>
 
     <!-- CTA after testimonials cluster -->
     <div style="text-align:center; margin-top:40px;">

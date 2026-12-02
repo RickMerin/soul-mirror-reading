@@ -20,6 +20,8 @@ $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="facebook-domain-verification" content="ebi1lrsltlywgx2tncrcbtrtmwuru4" />
+  <meta name="google-adsense-account" content="ca-pub-7614509729474530">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7614509729474530" crossorigin="anonymous"></script>
   <title>Soul Mirror Reading — Free 3-Card Tarot Reading</title>
   <link rel="icon" type="image/svg+xml" href="<?= htmlspecialchars($assetRoot, ENT_QUOTES) ?>favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,6 +319,7 @@ $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
 
   <footer class="site-footer wavy">
     <p class="site-footer-links">
+      <a href="/reading/">Articles &amp; Guides</a> &nbsp;·&nbsp;
       <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp;
       <a href="/terms-conditions">Terms &amp; Conditions</a> &nbsp;·&nbsp;
       <a href="mailto:support@soulmirrorreading.com">Contact Us</a> &nbsp;·&nbsp;
@@ -343,8 +346,8 @@ $jsVer = is_file($jsPath) ? filemtime($jsPath) : time();
     });
   </script>
 
-  <?php if (in_array(($funnelBase ?? ''), ['wealth-v2/', 'love/', 'love-v2/'], true)): ?>
-  <!-- wealth-v2 + love + love-v2: hide the page header (eyebrow + headline + subhead) once the visitor picks their first card -->
+  <?php if (in_array(($funnelBase ?? ''), ['', 'wealth/', 'wealth-v2/', 'wealth-direct/', 'love/', 'love-v2/'], true)): ?>
+  <!-- root + wealth + wealth-v2 + love + love-v2: hide the page header (eyebrow + headline + subhead) once the visitor picks their first card -->
   <script>
     (function () {
       var rt = document.getElementById('cardsRemainingText');
