@@ -20,6 +20,8 @@ final class ReadingProductSkus
         // items so live-chat sales attribute cleanly. Must deliver like any other front-end.
         'smr-1-w-lc',
         'smr-1-l-lc',
+        // /call/ (Luna message VSL funnel) front-end. Same $37 reading, own item for attribution.
+        'smr-call-1',
     ];
 
     /**
