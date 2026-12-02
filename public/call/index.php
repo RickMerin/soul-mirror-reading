@@ -102,7 +102,7 @@ p{margin:0}
 ul.bul{list-style:none;margin:0;padding:0}
 ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-height:1.3}
 .foot{font-size:14px;color:#a993a3;text-align:center;padding:22px 0 4px}
-@media(min-width:860px){.land .scene,.land .table{margin-left:0;margin-right:0}.land{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto 1fr;height:calc(100vh - 52px);min-height:760px;padding-left:0!important;padding-right:0!important}.land{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 55%,#3a1a3a 0,transparent 70%),var(--night)}.scene{position:absolute;left:0;top:0;bottom:0;width:64%;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%)}.scene img{left:0;transform:none;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}.fan{height:220px}.fan button{width:104px;height:177px;margin-left:-52px}.scene::after{background:linear-gradient(#170b1c55,transparent 18%,transparent 80%,#170b1c99)}.hd,.table{grid-column:2;position:relative;z-index:2}.table{background:none}.table::before{display:none}.brand{left:0;right:auto;width:44%}.hd{margin:54px auto 0;padding:0 24px}.hd .sub{max-width:none}.table{padding:0 24px 20px;margin-top:22px}.pl{width:104px}.pl span{font-size:19px}.hd .sub{font-size:21px!important}.pl .sp{height:177px}.places{gap:22px}.foot{display:none}}
+@media(min-width:860px){.land .scene,.land .table{margin-left:0;margin-right:0}.land{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto 1fr;height:calc(100dvh - var(--bar,52px));min-height:640px;padding-left:0!important;padding-right:0!important}.land{position:relative;background:radial-gradient(ellipse 60% 70% at 30% 55%,#3a1a3a 0,transparent 70%),var(--night)}.scene{position:absolute;left:0;top:0;bottom:0;width:64%;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 38%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.15) 80%,transparent 100%)}.scene img{left:0;transform:none;width:auto;height:100%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}.fan{height:220px}.fan button{width:104px;height:177px;margin-left:-52px}.scene::after{background:linear-gradient(#170b1c55,transparent 18%,transparent 80%,#170b1c99)}.hd,.table{grid-column:2;position:relative;z-index:2}.table{background:none}.table::before{display:none}.brand{left:0;right:auto;width:44%}.hd{margin:54px auto 0;padding:0 24px}.hd .sub{max-width:none}.table{padding:0 24px 20px;margin-top:22px}.pl{width:104px}.pl span{font-size:19px}.hd .sub{font-size:21px!important}.pl .sp{height:177px}.places{gap:22px}.foot{display:none}}
 .tray img,.slot img{width:100%;max-width:58px;border-radius:4px;display:block;margin:0 auto 4px}
 .slot img{max-width:84px}
 .tapc{background:none;border:0;padding:0}
@@ -112,6 +112,24 @@ ul.bul li{padding:13px 0;border-top:1px solid #2b153326;font-size:20px;line-heig
 .opts button{border:2px solid var(--wfl);background:var(--wf2);border-radius:4px;padding:13px;font:700 15px/1.3 Arial,sans-serif}
 .opts button[aria-pressed=true]{background:#fff;color:#14161b;border-color:#fff}
 @media(min-width:860px) and (max-height:820px){.hd{margin-top:22px!important}.table{margin-top:8px!important}.pl .sp{height:150px!important}.pl{width:88px!important}.fan{height:196px}}
+/* phone: the whole landing fits the real visible screen; sizes scale with its height */
+@media(max-width:859px){
+:root{--bar:0px;--vh:calc((100dvh - var(--bar))/100);--ch:clamp(84px,calc(var(--vh)*18),153px);--sh:clamp(56px,calc(var(--vh)*11.5),100px)}
+.land{display:flex;flex-direction:column;height:calc(100dvh - var(--bar));min-height:0;padding-bottom:0}
+.land .scene{flex:1 1 0;min-height:90px;height:auto}
+.scene img{width:auto!important;height:calc(100% + var(--vh)*9);max-width:none}
+.hd{flex:none;margin-top:calc(var(--vh)*-7.5)}
+.hd h1{font-size:clamp(22px,calc(var(--vh)*4.3),34px)}
+.hd .sub{font-size:clamp(13.5px,calc(var(--vh)*2.15),17.5px);margin-top:calc(var(--vh)*.9)}
+.land .table{flex:none;margin-top:calc(var(--vh)*.5);padding-bottom:calc(var(--vh)*1.2)}
+.prompt{font-size:clamp(17px,calc(var(--vh)*2.9),25px);padding:calc(var(--vh)*.8) 0 calc(var(--vh)*1.1)}
+.pl{width:calc(var(--sh)*.59)}.pl .sp{height:var(--sh)}.pl .sp i{font-size:clamp(14px,calc(var(--sh)*.18),19px)}
+.pl span{font-size:clamp(12px,calc(var(--vh)*1.8),16px);min-height:calc(var(--vh)*2.1)}
+.fan{height:calc(var(--ch) + var(--vh)*3)}
+.fan button{top:calc(var(--vh)*1)!important;width:calc(var(--ch)*.59);height:var(--ch);margin-left:calc(var(--ch)*-.295);transform-origin:50% calc(var(--ch)*3.6)}
+}
+.lfoot{background:var(--night)}
+@media(max-height:760px){.pop{padding-top:calc(var(--bar,0px) + 8px);padding-bottom:8px}.det{gap:7px;padding:14px 16px}.pc img{width:38px}.det h2{font-size:22px}.det label{gap:3px;font-size:15px}.det input{padding:10px 12px;font-size:18px}.gd{font-size:15px}.gd label{padding:7px}.det .under{font-size:13.5px;line-height:1.3}.det .cta{padding-top:12px;padding-bottom:12px}}
 /* connecting */
 .conn{position:relative;background:linear-gradient(#170b1cb8,#170b1cf2),url(luna-hero.webp) 50% 12%/cover;min-height:calc(100vh - 52px);display:grid;place-content:center;justify-items:center;gap:22px;text-align:center}
 .ring{width:132px;height:132px;border-radius:50%;background:url(luna-hero.webp) 50% 16%/190%;box-shadow:0 0 0 3px var(--gold-l),0 0 0 12px #f0d9a024;animation:pu 1.6s ease-in-out infinite}
@@ -177,8 +195,8 @@ body{overflow-x:clip}
 <main>
 <section class="land g" id="v-land"><div class="scene" id="scene"><img id="luna" src="luna-hero.webp" alt="Luna Ross at her reading table"></div>
 <div class="hd"><h1><span data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
-<div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div>
-<p class="foot"><a href="/privacy-policy" style="color:inherit">Privacy</a> &middot; <a href="/terms-conditions" style="color:inherit">Terms</a> &middot; <a href="mailto:support@soulmirrorreading.com" style="color:inherit">Contact</a> &middot; <a href="/refund-return-policy" style="color:inherit">Refunds</a></p></div></section>
+<div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div></div></section>
+<footer class="lfoot g" id="lfoot"><p class="foot" style="display:block">Privacy &middot; Terms &middot; Contact &middot; Refunds</p></footer>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><form class="det" id="det" novalidate><div class="pc" id="pc" aria-hidden="true"></div><h2 id="dh" tabindex="-1" data-c="dT"></h2><label>First name<input id="fn" autocomplete="given-name" maxlength="60"></label><label>Email<input id="em" type="email" autocomplete="email"></label><fieldset class="gd"><legend>Gender</legend><label><input type="radio" name="gd" value="Female">Female</label><label><input type="radio" name="gd" value="Male">Male</label></fieldset><p class="under" data-c="dWhy"></p><p class="lerr" id="lerr" role="alert"></p><button class="cta" data-c="dBtn"></button><p class="under" data-c="dUnder"></p></form>
 </div>
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2>Connecting...</h2><p class="under" data-c="conn"></p></section>
@@ -212,7 +230,7 @@ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 SC.forEach((s,i)=>{let sum=s.ev.reduce((a,e)=>a+e.d,0),k=(s.end-s.start)/sum,t=s.start;s.ev.forEach(e=>{e.t=t;t+=e.d*k;evs.push(Object.assign(e,{s:i}))});
  const b=document.createElement('button');b.innerHTML='<i></i><span></span>';b.firstChild.textContent=fmt(s.start);b.lastChild.textContent=s.title;b.onclick=()=>jump(i);$('sc').append(b)});
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.x);toast.x=setTimeout(()=>$('toast').hidden=true,4500)}
-function show(v){closePop();clearTimeout(connT);['land','conn','call'].forEach(k=>$('v-'+k).hidden=k!==v);$('v-offer').hidden=true;$('buy').hidden=true;
+function show(v){closePop();$('lfoot').hidden=v!=='land';clearTimeout(connT);['land','conn','call'].forEach(k=>$('v-'+k).hidden=k!==v);$('v-offer').hidden=true;$('buy').hidden=true;
  ['land','conn','call','offer'].forEach(k=>$('go-'+k).setAttribute('aria-current',k===v));if(v!=='call'){playing=false}scrollTo(0,0)}
 function pic(c){const i=document.createElement('img');i.src=img(c);i.alt='';return i}
 function tray(){$('tray').hidden=opened<3;$('tray').replaceChildren(...cards.map((c,i)=>{const d=document.createElement('div');d.className='mini';const b=document.createElement('b');b.textContent=H[i];d.append(pic(c),b,c);return d}));$('you').textContent=name||'You'}
@@ -272,6 +290,7 @@ $('play').onclick=()=>{paused=!paused;start();draw()};
 document.querySelectorAll('[data-sp]').forEach(b=>{const f=()=>document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sp===speed));b.onclick=()=>{speed=+b.dataset.sp;f()};f()});
 function vid(){let v='';try{v=(window.clickmagick_cmc&&window.clickmagick_cmc.vid)||''}catch(x){}if(!v){try{const k=document.cookie.match(/(?:^|;\s*)cmc_vid=([^;]+)/);if(k)v=decodeURIComponent(k[1])}catch(x){}}if(!v){try{v=localStorage.getItem('_cmc_cmc_vid')||''}catch(x){}}return v}
 document.querySelectorAll('.buyb').forEach(b=>b.onclick=()=>{if(!LIVE){toast('Prototype only. On the real page this opens the ClickBank $37 checkout, item smr-1-wtsl.');return}const v=vid();location.href=v?CHECKOUT.replace('[cmc_vid]',encodeURIComponent(v)):CHECKOUT.replace('&vtid=[cmc_vid]','')});
+const setBar=()=>document.documentElement.style.setProperty('--bar',(document.querySelector('.proto')?.offsetHeight||0)+'px');setBar();addEventListener('resize',setBar);
 newPick();show('land');
 </script>
 
