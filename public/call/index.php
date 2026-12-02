@@ -333,6 +333,7 @@ newPick();show('land');
 <script>(function(){var f=document.getElementById('offf'),o=document.getElementById('v-offer');
 function load(){if(f.dataset.on)return;f.dataset.on=1;var n='';try{n=name||''}catch(e){}f.src='offer.php'+(n?'?n='+encodeURIComponent(n):'')}
 new MutationObserver(function(){if(!o.hidden)load()}).observe(o,{attributes:true,attributeFilter:['hidden']});
+if(/[?&]review=1/.test(location.search)){try{sample();opened=2;tray();show('call');paused=true;elapsed=REVEAL+1;ei=evs.length;draw()}catch(e){}}
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;if(e.data.smr==='h'&&e.data.h>200)f.style.height=e.data.h+'px';if(e.data.smr==='buy'){var b=document.querySelector('#buy .buyb');if(b)b.click()}});})();</script>
 </body>
 </html>

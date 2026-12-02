@@ -564,7 +564,7 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
 </section>
 </main>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cta');if(!a)return;e.preventDefault();parent.postMessage({smr:'buy'},location.origin)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cta');if(!a)return;e.preventDefault();if(parent===window){location.href='https://rebornf.pay.clickbank.net/?cbitems=smr-1-wtsl&template=OF4_V2&cbfid=63520&exitoffer=exit-3';return}parent.postMessage({smr:'buy'},location.origin)});
 function h(){parent.postMessage({smr:'h',h:Math.ceil((function(m){return m.offsetTop+m.offsetHeight})(document.getElementById('main-content')))},location.origin)}
 new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);document.querySelectorAll('img').forEach(function(i){i.addEventListener('load',h)});h();
 </script>
