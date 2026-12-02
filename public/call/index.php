@@ -232,7 +232,7 @@ body{overflow-x:clip}
 <div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap" aria-hidden="true"></div></div>
 <div class="tray" id="tray" hidden></div>
 
-<div class="ov" id="ov" hidden></div><audio id="vo" preload="auto" src="luna-vo.mp3"></audio><div class="ov" id="tapgo" hidden><h2>Luna's message is ready</h2><button class="wbtn" id="tapgob">Play</button></div></div><p class="plabel" data-c="plabel"></p>
+<div class="ov" id="ov" hidden></div><audio id="vo" preload="auto" src="luna-vo.mp3"></audio><div class="ov" id="tapgo" hidden><h2>Luna's message is ready</h2><button class="wbtn" id="tapgob">Play</button></div></div>
 <div class="buy" id="buy" hidden><button class="cta buyb" data-c="buy"></button><p class="under" data-c="micro"></p></div></div>
 <aside class="side" aria-label="Prototype notes" hidden><div class="ctl"><button id="play">Pause</button><button data-sp="1">1x</button><button data-sp="2">2x</button><button data-sp="4">4x</button></div>
 <p id="nowt"></p><div class="sc" id="sc"></div></aside></div></section>
