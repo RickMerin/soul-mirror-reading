@@ -194,7 +194,7 @@ body{overflow-x:clip}
 <div class="proto g" role="toolbar" aria-label="Prototype screens"><b>Preview</b>
 <button id="go-land">Landing</button><button id="go-conn">Connect</button><button id="go-call">Call</button><button id="go-offer">Offer</button></div>
 <main>
-<section class="land g" id="v-land"><div class="scene" id="scene"><video id="lunaIntro" class="lv intro" muted playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-intro.mp4" aria-label="Luna Ross turns over three tarot cards"></video><video id="luna" class="lv loopv" muted loop playsinline preload="auto" src="luna-loop.mp4" aria-hidden="true"></video></div>
+<section class="land g" id="v-land"><div class="scene" id="scene"><video id="lunaIntro" class="lv intro" muted playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-intro.mp4" aria-label="Luna Ross turns over three tarot cards"></video><video id="luna" class="lv loopv" muted loop playsinline autoplay preload="auto" src="luna-loop.mp4" aria-hidden="true"></video></div>
 <div class="hd"><h1><span data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
 <div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div></div></section>
 <footer class="lfoot g" id="lfoot"><p class="foot" style="display:block">Privacy &middot; Terms &middot; Contact &middot; Refunds</p></footer>
