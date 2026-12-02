@@ -204,6 +204,7 @@ body{overflow-x:clip}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:480px;margin:0 auto;background:#fff;color:#14161b;padding:14px 16px;border-radius:8px;font:400 14px/1.4 Arial,sans-serif;z-index:20}
 @media(prefers-reduced-motion:reduce){.ring{animation-duration:4s}}
 .cap{font:700 19px/1.25 Arial,sans-serif;color:#fff}.cap{background:none}.cap{ text-shadow:0 2px 4px #000,0 0 3px #000,0 0 1px #000}@media(min-width:700px){.cap{font-size:22px;bottom:20px}}
+.vid{overflow:hidden}.vid .still{top:0;bottom:auto;height:113%;object-fit:cover;object-position:50% 0}
 </style>
 <div class="proto g" role="toolbar" aria-label="Prototype screens"><b>Preview</b>
 <button id="go-land">Landing</button><button id="go-conn">Connect</button><button id="go-call">Call</button><button id="go-offer">Offer</button></div>
