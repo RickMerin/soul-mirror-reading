@@ -85,9 +85,9 @@ p{margin:0}
 .pc img{width:52px;border-radius:5px;box-shadow:0 6px 16px #0009,0 0 0 1px #f0d9a0aa}
 .pc img:nth-child(1){transform:rotate(-5deg) translateY(3px)}.pc img:nth-child(3){transform:rotate(5deg) translateY(3px)}
 .det h2:focus{outline:none}
-.gd{border:0;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;font-size:17px;color:var(--soft)}
-.gd legend{float:left;padding:0 6px 0 0}
-.gd label{display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #f0d9a066;border-radius:10px;padding:9px;color:var(--cream);cursor:pointer}
+.gd{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;font-size:17px;color:var(--soft)}
+.gd legend{float:none;grid-column:1/-1;padding:0;margin:0 0 2px}
+.gd label{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:9px;min-width:0;border:1px solid #f0d9a066;border-radius:10px;padding:9px;color:var(--cream);cursor:pointer}
 .gd label:has(input:checked){background:#f0d9a024;border-color:var(--gold-l)}
 .gd input{accent-color:var(--gold);margin:0}
 .det .cta[disabled]{opacity:.6}
@@ -219,11 +219,12 @@ body{overflow-x:clip}
 .slow{position:absolute;z-index:5;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:#170b1ccc;color:var(--cream);font:500 14px/1 var(--body);white-space:nowrap}
 .slow i{width:12px;height:12px;border:2px solid var(--gold-l);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}video::-webkit-media-controls{display:none!important}
 </style>
 <div class="proto g" hidden role="toolbar" aria-label="Prototype screens"><b>Preview</b>
 <button id="go-land">Landing</button><button id="go-conn">Connect</button><button id="go-call">Call</button><button id="go-offer">Offer</button></div>
 <main>
-<section class="land g" id="v-land"><div class="scene" id="scene"><video id="lunaIntro" class="lv intro" muted playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-intro.mp4" aria-label="Luna Ross turns over three tarot cards"></video><video id="luna" class="lv loopv" muted loop playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-loop.mp4" aria-hidden="true"></video></div>
+<section class="land g" id="v-land"><div class="scene" id="scene"><video id="lunaIntro" class="lv intro" muted playsinline autoplay preload="auto" poster="luna-loop-poster.webp" src="luna-intro.mp4" aria-label="Luna Ross turns over three tarot cards"></video><img id="luna" class="lv loopv" src="luna-loop.webp" alt="" aria-hidden="true" decoding="async"></div>
 <div class="hd"><h1><span class="hk" data-c="h1k"></span><span class="hm" data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
 <div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div></div></section>
 <footer class="lfoot g" id="lfoot"><p class="foot" style="display:block">Privacy &middot; Terms &middot; Contact &middot; Refunds</p></footer>
@@ -350,8 +351,8 @@ $('tapgob').onclick=()=>{$('tapgo').hidden=true;paused=false;if($('vo').error)re
 document.querySelectorAll('[data-sp]').forEach(b=>{const f=()=>document.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sp===speed));b.onclick=()=>{speed=+b.dataset.sp;try{$('vo').playbackRate=speed}catch(x){};f()};f()});
 function vid(){let v='';try{v=(window.clickmagick_cmc&&window.clickmagick_cmc.vid)||''}catch(x){}if(!v){try{const k=document.cookie.match(/(?:^|;\s*)cmc_vid=([^;]+)/);if(k)v=decodeURIComponent(k[1])}catch(x){}}if(!v){try{v=localStorage.getItem('_cmc_cmc_vid')||''}catch(x){}}return v}
 document.querySelectorAll('.buyb').forEach(b=>b.onclick=()=>{if(!LIVE){toast('Prototype only. On the real page this opens the ClickBank $37 checkout, item smr-call-1.');return}const v=vid();location.href=v?CHECKOUT.replace('[cmc_vid]',encodeURIComponent(v)):CHECKOUT.replace('&vtid=[cmc_vid]','')});
-function startLoop(){const s=$('scene');if(s.classList.contains('looping'))return;const l=$('luna');l.currentTime=0;const p=l.play();if(p&&p.catch)p.catch(()=>{});s.classList.add('looping')}
-(function(){const i=$('lunaIntro');if(!i)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){startLoop();return}i.addEventListener('ended',startLoop);i.addEventListener('error',startLoop);setTimeout(()=>{if(i.paused&&i.currentTime===0)startLoop()},4000)})();
+function startLoop(){const s=$('scene');if(s.classList.contains('looping'))return;s.classList.add('looping')}
+(function(){const i=$('lunaIntro');if(!i)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){startLoop();return}i.addEventListener('ended',startLoop);i.addEventListener('error',startLoop);const p=i.play&&i.play();if(p&&p.catch)p.catch(startLoop);setTimeout(()=>{if(i.paused||i.currentTime===0)startLoop()},1500)})();
 const setBar=()=>document.documentElement.style.setProperty('--bar',(document.querySelector('.proto')?.offsetHeight||0)+'px');setBar();addEventListener('resize',setBar);
 newPick();show('land');
 </script>
