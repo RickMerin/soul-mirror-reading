@@ -35,4 +35,14 @@ final class ReadingProductSkusTest extends TestCase
             ['sku' => 'smr-1-l-lc'],
         ]));
     }
+
+    /**
+     * /call/ funnel front-end sells the same $37 reading under its own SKU; it must deliver.
+     */
+    public function testPurchaseIncludesMainReadingMatchesCallFrontEnd(): void
+    {
+        self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([
+            ['item' => 'SMR-CALL-1'],
+        ]));
+    }
 }
