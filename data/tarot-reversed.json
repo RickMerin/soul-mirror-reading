@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "idScheme": "frontend-fool-first",
+ "intro": "Any card can appear reversed, meaning upside down: in a future spread, or on a day when you pull one of your three cards and find it upside down. Reversed does not mean bad. In the Rider Waite Smith tradition, a reversal means the same energy is turned inward, delayed or blocked for a while. Below is what each of your three cards asks of you, in its own position, when it turns over, and one gentle thing to try.",
+ "cards": {
+  "1": {
+   "name": "The Fool",
+   "love": "The Fool reversed in love points to a fresh start you keep circling but never step into. Sometimes it shows as holding back for fear of looking foolish, other times as leaping without checking the ground. Either way, your openness has turned cautious or careless. Notice which one is yours this week, and take one small, honest step toward the person or feeling you have been avoiding.",
+   "life": "Reversed in your Life position, The Fool shows a new beginning stuck at the edge of the cliff. You may sense a fresh direction calling, yet you keep waiting for perfect conditions or a guarantee that never comes. The energy is there, just turned inward. Write down one thing you would try if no one were watching, then give it ten minutes today.",
+   "wealth": "The Fool reversed in your Wealth position speaks of either freezing at every new opportunity or rushing into one without a plan. The trusting, adventurous energy of this card has lost its balance. Ask yourself which pattern feels more familiar. Before your next money choice, pause for one full day and write out what you hope will happen and what you would do if it did not."
+  },
+  "2": {
+   "name": "The Magician",
+   "love": "The Magician reversed in love suggests your words and your actions have drifted apart, or that you feel unable to say what you truly want. The skill to connect is still yours; it has simply gone quiet. Some people find they are performing a version of themselves rather than showing up. Try saying one plain, true sentence about your feelings to someone you trust.",
+   "life": "In your Life position, The Magician reversed shows talent left on the table. You have the tools, the ideas and the ability, yet something keeps you from using them with intent. This card often appears when focus is scattered across too many things. Pick one project or wish, name it out loud, and do one practical thing toward it before the week ends.",
+   "wealth": "The Magician reversed in your Wealth position points to skills you undervalue or plans that never turn into action. It can also ask you to look at any temptation toward shortcuts that promise too much. The power of this card is real effort, clearly aimed. List three abilities you already have that others would pay for, and notice which one you keep dismissing."
+  },
+  "3": {
+   "name": "The High Priestess",
+   "love": "The High Priestess reversed in love suggests you are ignoring a quiet inner knowing, or keeping your true feelings so hidden that no one can reach them. Her intuition has turned into silence or second-guessing. Notice the moments your body tells you yes or no before your mind argues. Spend five quiet minutes each evening simply asking what you already know about this relationship.",
+   "life": "Reversed in your Life position, The High Priestess shows a disconnection from your own inner voice. You may be gathering opinions from everyone except yourself. The wisdom is still there behind the veil, waiting for stillness. Try a small daily practice of silence, a walk without your phone or a page of free writing, and notice what surfaces when the noise drops away.",
+   "wealth": "The High Priestess reversed in your Wealth position points to money decisions made against your gut, or important details left unexamined. Something may feel unclear because you have not yet looked at it closely. This card asks for quiet attention rather than action. Sit down with one statement or bill you have been avoiding and simply read it, without judging yourself."
+  },
+  "4": {
+   "name": "The Empress",
+   "love": "The Empress reversed in love shows care that has become one-sided. You may be nurturing everyone around you while your own need for tenderness goes unmet, or you may be holding love too tightly. Her abundance has turned into depletion. Notice where you give until you are empty. Do one kind thing for yourself today that you would happily do for someone you love.",
+   "life": "In your Life position, The Empress reversed points to creativity and growth that feel blocked or neglected. You might feel disconnected from your body, from beauty or from the simple pleasure of making something. This is often a call to slow down and receive. Spend time in nature, cook something slowly, or tend a plant, and see what begins to grow again.",
+   "wealth": "The Empress reversed in your Wealth position suggests a sense of lack, even when there is enough, or spending on others while denying yourself. The abundant energy of this card is present but not flowing back to you. Write down where your money and time went this month. Notice whether your own needs appear anywhere on that list at all."
+  },
+  "5": {
+   "name": "The Emperor",
+   "love": "The Emperor reversed in love points to control, rigidity or a struggle over who leads. Sometimes it shows as an overbearing partner, sometimes as your own walls built too high. The structure that should keep love safe has become a cage or has collapsed. Notice where you are holding on to being right. Try one conversation where you set a boundary calmly, without raising your guard.",
+   "life": "Reversed in your Life position, The Emperor shows trouble with structure and authority. You may feel ruled by rules that no longer fit, or lacking the discipline to build the life you want. His steady energy has tipped into too much or too little. Choose one simple routine, the same time each morning for one task, and keep it for seven days.",
+   "wealth": "The Emperor reversed in your Wealth position suggests financial structure that is either too rigid or missing altogether. You might avoid budgets completely, or cling so tightly to control that you cannot enjoy what you have. Look at one area of your money with fresh eyes. Set one clear, kind rule for yourself, written down, that you can actually keep."
+  },
+  "6": {
+   "name": "The Hierophant",
+   "love": "The Hierophant reversed in love points to tension between what you were taught a relationship should be and what you actually want. You may be following a script that does not fit you. This card reversed asks you to question tradition gently, not to reject everything. Write down one belief about love you inherited, and ask honestly whether it still serves you today.",
+   "life": "In your Life position, The Hierophant reversed shows a need to step outside the rules, institutions or expectations that shaped you. You may feel restless with conventional paths or hungry for your own spiritual understanding. Your inner authority is asking to be heard. Choose one small way this week to do something your way, rather than the way it has always been done.",
+   "wealth": "The Hierophant reversed in your Wealth position suggests money beliefs handed down from family or community that may be keeping you stuck. Phrases like money is not for people like us can run quietly in the background. Notice which money rules you follow without question. Pick one and test it lightly, with curiosity rather than guilt."
+  },
+  "7": {
+   "name": "The Lovers",
+   "love": "The Lovers reversed in love points to imbalance, mismatched values or a choice you keep postponing. It can also reflect a disconnection from your own heart, loving others more easily than yourself. The harmony of this card has turned into inner conflict. Ask yourself what you truly value in a partnership. Write three of those values down and notice where your current life matches or drifts.",
+   "life": "Reversed in your Life position, The Lovers shows a choice made from fear, habit or the wish to please, rather than from your values. You may feel divided, pulled between two paths. This card asks you to bring your head and heart into the same room. Before your next important decision, ask: which option feels like me?",
+   "wealth": "The Lovers reversed in your Wealth position suggests money choices out of step with what you care about, or tension with a partner over spending and saving. The alignment is missing, not the possibility. Look at one recent purchase or money habit. Ask honestly whether it reflected your values, and what would change if it did."
+  },
+  "8": {
+   "name": "The Chariot",
+   "love": "The Chariot reversed in love points to a relationship pulling in two directions, or you trying to steer everything alone. Your drive has turned into force or into drifting. The two sphinxes on the card need a guiding hand, not a whip. Notice where you push hardest. Try letting one small thing unfold on its own pace this week, and see what changes.",
+   "life": "In your Life position, The Chariot reversed shows momentum lost or direction unclear. You may be busy but not moving forward, or pushing so hard that you have stopped enjoying the ride. The willpower is still in you, just scattered. Write down one destination for the next three months, and let go of one activity that pulls you away from it.",
+   "wealth": "The Chariot reversed in your Wealth position suggests financial plans stalled by mixed goals or a lack of follow-through. You may start strong and lose steam, or chase too many directions at once. This card asks for focus rather than speed. Choose one money goal, write it clearly, and track one small action toward it each day this week."
+  },
+  "9": {
+   "name": "Strength",
+   "love": "Strength reversed in love points to self-doubt or emotions that feel bigger than you can hold. You may hide your feelings, or let them spill out in ways you regret. The gentle courage of this card has turned inward as harsh self-judgment. Notice how you speak to yourself after a hard moment. Try answering that voice the way you would comfort a dear friend.",
+   "life": "Reversed in your Life position, Strength shows inner power you have forgotten you have. You might feel tired, unsure, or quick to give up on yourself. The woman on the card calms the lion with patience, not force. Recall one hard thing you have already come through. Write it down, and let it remind you what you are capable of.",
+   "wealth": "Strength reversed in your Wealth position suggests money fear or impulse running the show, rather than calm confidence. You may avoid financial tasks because they make you anxious. This card asks for patience with yourself. Choose one small money task you have been dreading, and do it slowly, gently, without needing to finish everything at once."
+  },
+  "10": {
+   "name": "The Hermit",
+   "love": "The Hermit reversed in love points to isolation that has gone on too long, or a fear of being alone that keeps you in the wrong company. His wise solitude has become loneliness or avoidance. Notice whether you are withdrawing to heal or to hide. Reach out to one person this week, even with a short message, and let yourself be seen a little.",
+   "life": "In your Life position, The Hermit reversed shows a search for meaning that has turned into withdrawal, or a refusal to spend any time alone with your own thoughts. Either way, the lantern of inner wisdom is dimmed. Give yourself a short, intentional time of quiet each day, and also one time of real connection. Balance is the lesson.",
+   "wealth": "The Hermit reversed in your Wealth position suggests avoiding money matters by retreating from them, or feeling you must figure everything out alone. His guidance is about reflection, not isolation. Consider who you could talk to openly about money, a friend, a family member or a qualified professional. One honest conversation can bring light where there was only worry."
+  },
+  "11": {
+   "name": "Wheel of Fortune",
+   "love": "The Wheel of Fortune reversed in love points to a feeling that the same story keeps repeating, or resistance to a change that has already begun. Cycles are natural, but this card reversed asks where you might be stuck on the turn. Notice any pattern you see across past relationships. Name it plainly on paper, because naming a cycle is the first step out of it.",
+   "life": "Reversed in your Life position, the Wheel of Fortune shows a sense that life is happening to you rather than with you. You may feel unlucky or stalled. This card reminds you that wheels keep turning, and your response is the part you can steer. Write down one thing within your control right now, and give it your full attention for a day.",
+   "wealth": "The Wheel of Fortune reversed in your Wealth position suggests a repeating money pattern, or frustration with ups and downs that feel random. Rather than waiting for luck to shift, this card invites you to study the cycle. Look back at the last year and notice when money felt tight. Is there a season or habit that tends to repeat?"
+  },
+  "12": {
+   "name": "Justice",
+   "love": "Justice reversed in love points to imbalance, unfairness or a refusal to look honestly at your part. Sometimes it shows as giving far more than you receive, sometimes as blaming yourself for everything. The scales are tipped. Notice where things feel uneven. Try one honest, calm conversation about fairness, starting with what you need rather than what the other person did wrong.",
+   "life": "In your Life position, Justice reversed shows decisions avoided, truths not faced, or a sense that life has been unfair to you. The card asks for honesty more than judgment. Is there a choice you keep postponing because the outcome feels uncomfortable? Write down the facts as plainly as you can, and see what the clearest next step looks like.",
+   "wealth": "Justice reversed in your Wealth position suggests financial imbalance, unclear agreements, or avoiding a decision you know needs making. This card is not about outcomes; it is about clarity and fairness. Gather the facts on one money matter that feels muddled. If it involves contracts or formal disputes, a qualified professional is the right person to guide you."
+  },
+  "13": {
+   "name": "The Hanged Man",
+   "love": "The Hanged Man reversed in love points to a pause that has turned into being stuck, or sacrifices you keep making without any change in return. You may be waiting for the other person to shift while nothing moves. This card asks you to see the situation from a new angle. Ask yourself what you are waiting for, and what you would do if waiting stopped.",
+   "life": "Reversed in your Life position, The Hanged Man shows resistance to letting go, or a long stall dressed up as patience. The gift of this card is a new perspective, and it arrives when you stop forcing. Notice where you feel stuck and restless at the same time. Try one thing differently, even something small, to break the hold.",
+   "wealth": "The Hanged Man reversed in your Wealth position suggests indecision about money, or holding on to a plan that no longer works. You may be suspended, neither committing nor releasing. Look at one financial situation upside down: what if you assumed the opposite of your usual view? Sometimes the new angle shows a step you could not see before."
+  },
+  "14": {
+   "name": "Death",
+   "love": "Death reversed in love does not mean physical death; it speaks of an ending you are resisting. You may be holding on to a relationship, a hope or an old hurt that has already finished its chapter. Change is waiting for permission. Notice what you keep returning to out of habit. Write a short goodbye letter to it, and do not send it.",
+   "life": "In your Life position, Death reversed points to change you can feel coming but are holding back. This card is about endings that make room, not about loss of life. Fear of the unknown may be keeping you in a place you have outgrown. Name one thing you are ready to release, and take one small step to let it go.",
+   "wealth": "Death reversed in your Wealth position is about endings, not physical death. It suggests a money habit, job or way of thinking that has run its course, yet you keep it going. Change feels uncomfortable, so it stalls. Identify one financial pattern you know is finished. Choose a date this month to close or change it."
+  },
+  "15": {
+   "name": "Temperance",
+   "love": "Temperance reversed in love points to imbalance: too much giving, too much worry, too much distance, or swinging between extremes. The gentle blending of this card has turned into excess or impatience. Notice where you feel out of rhythm with a partner or with yourself. Try slowing one exchange down this week, listening fully before you respond.",
+   "life": "Reversed in your Life position, Temperance shows a life tilted too far in one direction, work over rest, others over self, or rushing over patience. The angel pours water between two cups to find the right mix. Look at your week and notice the extreme. Add one small thing that brings it back toward the middle.",
+   "wealth": "Temperance reversed in your Wealth position suggests spending and saving out of balance, perhaps cycles of strict restriction followed by overspending. This card asks for moderation and patience rather than dramatic moves. Choose one modest, steady money habit, a small weekly amount set aside or a pause before purchases, and keep it gently for a month."
+  },
+  "16": {
+   "name": "The Devil",
+   "love": "The Devil reversed in love points to an attachment or pattern that is loosening its grip. You may be starting to see a habit, a dependency or a fear that has held you in place. The chains on this card were always loose. Notice one small way you have kept yourself bound. Choose one moment this week to act from freedom instead.",
+   "life": "In your Life position, The Devil reversed shows the beginning of release from a habit or belief that has felt bigger than you. It may still pull at you, but you are becoming aware of it. Awareness is the turning point. Write down the pattern you most want to loosen, and one tiny thing you could do instead when it shows up.",
+   "wealth": "The Devil reversed in your Wealth position suggests a money habit or belief that is ready to be seen and loosened, such as spending to soothe or fearing there will never be enough. This card is not about outside forces; it is about patterns that hold on more loosely than they seem. Notice your trigger, and pause before acting on it once."
+  },
+  "17": {
+   "name": "The Tower",
+   "love": "The Tower reversed in love points to a truth you can feel shaking loose but are trying to hold back. You may be avoiding a necessary conversation, or bracing against change that would actually clear the air. This card reversed often means the shake-up is internal. Notice what you are protecting. Ask yourself what might feel lighter if that wall came down.",
+   "life": "Reversed in your Life position, The Tower shows a shake-up resisted or happening quietly on the inside. You may sense that something unstable needs to change, but fear of disruption keeps you propping it up. Often there is relief on the other side. Name one thing you keep holding together that no longer feels solid, and consider what you could gently let go.",
+   "wealth": "The Tower reversed in your Wealth position suggests a money situation you know is unstable but keep avoiding. Rather than waiting for things to shift on their own, this card invites gentle honesty now. Look at the one area of your finances you least want to examine. Simply seeing it clearly often brings a surprising sense of relief."
+  },
+  "18": {
+   "name": "The Star",
+   "love": "The Star reversed in love points to hope that has dimmed. You may have stopped believing that love can feel easy or that you deserve tenderness. The water of this card is still flowing, just not toward you. Notice the quiet thought that says why bother. Try one small act of faith this week, such as an open conversation or simply wearing something you love.",
+   "life": "In your Life position, The Star reversed shows a loss of faith in yourself or in your direction. You might feel tired, disconnected from inspiration, or unsure that things can improve. This card asks you to tend your own light. Each night this week, write one thing that went well, however small, and let hope rebuild slowly.",
+   "wealth": "The Star reversed in your Wealth position suggests discouragement about money, a sense that nothing you do makes a difference. The calm renewal of this card has been blocked by doubt. Notice how you talk about your finances. Replace one hopeless phrase with a neutral one, and take one gentle step that reminds you you can still act."
+  },
+  "19": {
+   "name": "The Moon",
+   "love": "The Moon reversed in love points to confusion beginning to clear, or worries you have been carrying that may be bigger in your mind than in reality. This card is about uncertainty and intuition, not deception. Notice which fears are facts and which are stories. Write down one worry, then write what you actually know. The gap between the two is often revealing.",
+   "life": "Reversed in your Life position, The Moon shows uncertainty lifting slowly, or old fears surfacing so they can be released. You may be second-guessing your intuition or feeling lost in fog. Be patient with yourself while things come into focus. Keep a short dream or feeling journal for one week, and notice which themes repeat.",
+   "wealth": "The Moon reversed in your Wealth position suggests financial uncertainty that is beginning to clear, or anxiety about money that clouds your view. Something may simply be unknown rather than wrong. Gather the facts you can, and set aside the ones you cannot know yet. Clarity often comes in stages, so move one step at a time."
+  },
+  "20": {
+   "name": "The Sun",
+   "love": "The Sun reversed in love points to joy that feels muted, or difficulty letting yourself be fully happy. You may hold back warmth or wait for something to go wrong. The light of this card is still there, just behind a cloud. Notice one moment of real warmth each day this week, and let yourself enjoy it without questioning it.",
+   "life": "In your Life position, The Sun reversed shows optimism dimmed or success not fully felt. You may be achieving things yet struggling to enjoy them, or doubting your right to shine. This card asks you to let some light back in. Spend time doing something that once made you feel playful and free, simply for the pleasure of it.",
+   "wealth": "The Sun reversed in your Wealth position suggests difficulty enjoying what you have, or downplaying your achievements. The warmth of this card is turned inward. Write a short list of what you have already built, earned or learned. Let yourself feel the satisfaction of it fully, rather than jumping straight to what still feels missing."
+  },
+  "21": {
+   "name": "Judgement",
+   "love": "Judgement reversed in love points to self-criticism or an old hurt you keep replaying. You may be judging yourself harshly for past choices, or refusing to hear a call to move forward. This card is about awakening and forgiveness. Notice which memory you return to most. Try writing it down, then writing what you learned from it, with kindness.",
+   "life": "Reversed in your Life position, Judgement shows a calling you sense but keep ignoring, often because of doubt or fear of being judged. The trumpet is sounding; you may be covering your ears. Ask yourself what you would do if you trusted your own judgement. Take one small step toward that calling, without waiting to feel completely ready.",
+   "wealth": "Judgement reversed in your Wealth position suggests repeating money lessons because you have not yet paused to reflect on them. Self-blame may be keeping you stuck. Look back gently at one financial choice you regret. Write down what it taught you. Lessons turned into wisdom lose their power to repeat."
+  },
+  "22": {
+   "name": "The World",
+   "love": "The World reversed in love points to a cycle that feels almost complete but not quite closed. You may be holding on to an unfinished chapter or hesitating at the threshold of something new. This card asks for completion. Notice what still needs to be said or released. Do one thing that brings a sense of closure, so a new chapter has room.",
+   "life": "In your Life position, The World reversed shows goals nearly reached but stalled, or a feeling of incompleteness despite your efforts. You might be skipping the final step or delaying the celebration. Look at one project that is almost done. Finish the last small piece, and take a moment to honour how far you have come.",
+   "wealth": "The World reversed in your Wealth position suggests financial goals left unfinished, or a reluctance to close one chapter before starting another. Loose ends can quietly drain energy. Choose one money matter that is nearly resolved, a paperwork task, a final payment, a decision, and bring it to completion. Notice the space it creates."
+  },
+  "23": {
+   "name": "Ace of Wands",
+   "love": "The Ace of Wands reversed in love points to a spark that is present but not catching. You may feel attraction yet hold back, or sense passion fading through routine and distraction. The fire is still there, just smothered. Notice what dampens your enthusiasm. Try one small, spontaneous gesture of warmth this week, and see whether the flame responds.",
+   "life": "Reversed in your Life position, the Ace of Wands shows a new idea or calling that keeps getting postponed. You may feel flat, uninspired or unsure where to start. The spark of creation is waiting for a little fuel. Write down three ideas that once excited you, choose one, and spend fifteen minutes on it today.",
+   "wealth": "The Ace of Wands reversed in your Wealth position suggests an opportunity or project that has not yet taken off, often because of hesitation or scattered energy. The drive is there, but it needs direction. Pick the one idea you return to most often. Write down the very first practical step, and take it this week."
+  },
+  "24": {
+   "name": "Two of Wands",
+   "love": "The Two of Wands reversed in love points to fear of stepping beyond what feels familiar. You may be holding the world in your hand yet staying safely on the castle wall. Playing small can protect the heart, but it also keeps it waiting. Notice one way you limit what you hope for. Let yourself imagine one bolder possibility.",
+   "life": "In your Life position, the Two of Wands reversed shows plans that stay plans. You may have a vision for the future but feel unsure, so you keep looking out at the horizon without moving. Fear of the unknown is the block. Choose one piece of your bigger plan, and set a date this month to begin it.",
+   "wealth": "The Two of Wands reversed in your Wealth position suggests financial planning that stalls at the thinking stage, or fear of moving beyond what is safe and known. The card asks you to look honestly at your hesitation. Write down one money plan you keep postponing, and list the single smallest step that would set it in motion."
+  },
+  "25": {
+   "name": "Three of Wands",
+   "love": "The Three of Wands reversed in love points to waiting for a ship that seems slow to arrive. You may feel disappointed that a relationship has not grown as you hoped, or reluctant to look further ahead. Patience has turned into frustration. Notice what you are expecting from the other person. Share one hope openly, rather than waiting for it to be guessed.",
+   "life": "Reversed in your Life position, the Three of Wands shows delays, or plans that feel limited by a narrow view. You may have stopped looking beyond your current horizon. This card asks you to widen your gaze. Spend time this week learning about one possibility you have never seriously considered, simply to stretch your sense of what could be.",
+   "wealth": "The Three of Wands reversed in your Wealth position suggests efforts that feel slow to show results, or plans that never quite expand. Frustration may tempt you to give up early. Look at what you started months ago. Notice any small progress you may have overlooked, and decide whether it needs more patience or a new direction."
+  },
+  "26": {
+   "name": "Four of Wands",
+   "love": "The Four of Wands reversed in love points to a sense of home or belonging that feels unsettled. There may be tension around commitment, or a feeling that your relationship is not being celebrated or seen. Joy is present but held back. Notice where you feel unwelcome or unsure. Create one small moment of celebration together, or with yourself.",
+   "life": "In your Life position, the Four of Wands reversed shows milestones passed without recognition, or a home life that does not feel like a true haven. You may be moving forward without pausing to appreciate what you have built. Choose one achievement from this year, however small, and mark it in a way that feels meaningful to you.",
+   "wealth": "The Four of Wands reversed in your Wealth position suggests stability that feels shaky, or a reluctance to celebrate progress. You may be waiting for everything to be perfect before feeling secure. Notice one foundation that is already in place, a habit, a skill, a support. Acknowledge it out loud, and let it steady you."
+  },
+  "27": {
+   "name": "Five of Wands",
+   "love": "The Five of Wands reversed in love points to conflict avoided or arguments that circle without resolution. You may be keeping the peace at the cost of honesty, or tired of the same small battles. Tension has turned inward. Notice which topics you steer away from. Choose one and raise it calmly, with the aim of understanding rather than winning.",
+   "life": "Reversed in your Life position, the Five of Wands shows inner conflict, or competition you are quietly exhausted by. You may be fighting yourself more than any outside challenge. This card asks where the struggle is truly coming from. Write down what you are trying to prove, and to whom. Sometimes simply naming it brings peace.",
+   "wealth": "The Five of Wands reversed in your Wealth position suggests avoiding financial tension or feeling worn down by competition and comparison. Struggles may be internal, such as conflicting goals pulling you in different directions. List what you want from your money. Notice any wishes that clash, and choose which one matters most right now."
+  },
+  "28": {
+   "name": "Six of Wands",
+   "love": "The Six of Wands reversed in love points to a need for recognition that is not being met, or self-doubt that keeps you from accepting appreciation. You may feel unseen, or downplay your worth. The victory of this card is turned inward. Notice how you respond to compliments. This week, try simply saying thank you and letting it land.",
+   "life": "In your Life position, the Six of Wands reversed shows success that feels hollow or unacknowledged, or fear of standing out. You may be waiting for others to validate your achievements. This card asks you to recognise yourself first. Write down three things you have done well, and read the list aloud to yourself.",
+   "wealth": "The Six of Wands reversed in your Wealth position suggests doubting your achievements or relying too much on outside approval for money decisions. Public recognition matters less than your own sense of progress. Look at one financial goal you reached. Let yourself feel it fully, rather than immediately comparing yourself with someone else."
+  },
+  "29": {
+   "name": "Seven of Wands",
+   "love": "The Seven of Wands reversed in love points to defensiveness or exhaustion from always protecting your heart. You may feel you must constantly justify yourself, or you may be giving up a stance that matters to you. The figure on the card holds ground; reversed, the stance wobbles. Notice where you feel on guard. Ask whether that guard is still needed.",
+   "life": "Reversed in your Life position, the Seven of Wands shows feeling overwhelmed by challenges or doubting your right to stand firm. You may be tired of defending your choices. This card asks you to decide which battles matter. Write down one value worth protecting, and let go of one argument that is no longer worth your energy.",
+   "wealth": "The Seven of Wands reversed in your Wealth position suggests feeling pressured, or worn out from defending financial choices to others. You may be second-guessing yourself under that pressure. Return to what you believe is wise for you. Write down your own reasons for one money decision, so you can stand by them calmly."
+  },
+  "30": {
+   "name": "Eight of Wands",
+   "love": "The Eight of Wands reversed in love points to delays, crossed messages or energy that rushes ahead without direction. Communication may feel stuck or misread. The speed of this card has tipped into waiting or into haste. Notice whether you are pushing or holding back. Try one slow, clear message that says exactly what you mean.",
+   "life": "In your Life position, the Eight of Wands reversed shows momentum stalled, or plans moving so fast you feel unsettled. Frustration with timing is common here. This card invites you to work with the pace rather than against it. Choose one task you can move forward today, and release the need to hurry the rest.",
+   "wealth": "The Eight of Wands reversed in your Wealth position suggests financial plans held up by delays, or impulsive moves made in a rush. Neither waiting nor racing feels right. Pause before any quick decision. Write down what you are rushing toward, and what you are waiting for, and notice where patience would serve you better."
+  },
+  "31": {
+   "name": "Nine of Wands",
+   "love": "The Nine of Wands reversed in love points to weariness from guarding your heart for too long. Past hurts may make you defensive, or you may feel close to giving up. The resilience of this card is tired, not gone. Notice where you expect to be hurt again. Let one person in a little further, at a pace that feels safe.",
+   "life": "Reversed in your Life position, the Nine of Wands shows exhaustion and a feeling that you cannot keep going. You may be pushing through without rest or support. This card asks you to tend your reserves. Choose one way to rest properly this week, and one person you could ask for help, even with something small.",
+   "wealth": "The Nine of Wands reversed in your Wealth position suggests financial fatigue or defensiveness from past setbacks. You may be bracing for the next problem rather than looking at what is working. Notice what you have already weathered. Give yourself credit for it, then choose one small, steady action rather than another anxious push."
+  },
+  "32": {
+   "name": "Ten of Wands",
+   "love": "The Ten of Wands reversed in love points to carrying more than your share in a relationship, or feeling the weight of others' needs on your back. You may be close to setting the load down, or refusing to. Notice which responsibilities are truly yours. Ask for help with one thing this week, and let the other person carry it.",
+   "life": "In your Life position, the Ten of Wands reversed shows burdens that have become too heavy, or a moment of finally setting some of them down. You may have taken on too much out of duty or habit. List everything you carry. Circle one task you could drop, delegate or simplify, and act on it.",
+   "wealth": "The Ten of Wands reversed in your Wealth position suggests financial responsibilities that feel overwhelming, or a habit of taking on others' money burdens. The card asks you to look at what is truly yours to carry. Choose one obligation to review honestly. Notice whether it still fits, or whether it is time to set some of it down."
+  },
+  "33": {
+   "name": "Page of Wands",
+   "love": "The Page of Wands reversed in love points to enthusiasm that flares and fades, or hesitation to express interest. You may feel shy, restless or unsure how to show attraction. The playful spark of this card is held back. Notice what stops you from being openly curious about someone. Try one light, honest message or gesture without overthinking it.",
+   "life": "Reversed in your Life position, the Page of Wands shows new ideas that never get past the first rush of excitement. You may start many things and finish few, or hold back for fear of looking silly. Choose one idea and give it a short, playful trial, a weekend or a single afternoon, just to see what happens.",
+   "wealth": "The Page of Wands reversed in your Wealth position suggests exciting money ideas that lack follow-through, or hesitation to explore something new. Enthusiasm needs a little structure to grow. Write down one idea you keep coming back to. Note one thing you would need to learn first, and spend thirty minutes learning it."
+  },
+  "34": {
+   "name": "Knight of Wands",
+   "love": "The Knight of Wands reversed in love points to impatience, mixed signals or passion that rushes in and burns out. You may feel swept along, or frustrated by someone who promises more than they show. The fiery energy has lost its direction. Notice the pace you prefer. Let yourself slow down and watch actions, not only words.",
+   "life": "In your Life position, the Knight of Wands reversed shows restlessness, scattered energy or plans abandoned midway. You may be chasing excitement rather than direction. This card asks you to channel the fire. Choose one goal you started with enthusiasm, and recommit to one consistent action toward it each day this week.",
+   "wealth": "The Knight of Wands reversed in your Wealth position suggests hasty money decisions or plans dropped as soon as they feel dull. Impulse may be steering more than intention. Before your next purchase or financial move, wait twenty-four hours. Notice whether the urge is still there, and whether it fits your longer goals."
+  },
+  "35": {
+   "name": "Queen of Wands",
+   "love": "The Queen of Wands reversed in love points to confidence that has turned into self-doubt, or warmth that has turned into jealousy or demand. You may feel less radiant than you truly are. Her sunflower still blooms; it simply needs light. Notice when you shrink in your relationships. Wear, say or do one thing that makes you feel like yourself.",
+   "life": "Reversed in your Life position, the Queen of Wands shows a bright, capable energy turned inward. You may be giving your fire to everyone else and leaving none for your own passions. Burnout or self-doubt can follow. Reserve one hour this week for something that is purely yours, and protect it as you would an important meeting.",
+   "wealth": "The Queen of Wands reversed in your Wealth position suggests undervaluing your talents or spending your energy in ways that leave you depleted. Confidence may waver when it comes to asking for what you are worth. Write down one skill you bring that others rely on. Practise saying its value out loud, plainly and without apology."
+  },
+  "36": {
+   "name": "King of Wands",
+   "love": "The King of Wands reversed in love points to leadership that has turned controlling, or high expectations that leave little room for others. You may feel impatient with a partner, or they with you. The vision of this card is strong but unbalanced. Notice when you take charge without asking. Try inviting the other person to lead one decision.",
+   "life": "In your Life position, the King of Wands reversed shows a bold vision that lacks follow-through, or a tendency to push too hard and burn out. You may expect a lot from yourself and feel frustrated by slow progress. Choose one goal, set a realistic step, and let yourself be satisfied when that step is done.",
+   "wealth": "The King of Wands reversed in your Wealth position suggests big financial plans that lack grounding, or decisions made from pride rather than wisdom. Ambition is not the problem; balance is. Look at one money plan with fresh eyes. Ask what a calm, patient leader would do, and consider asking a qualified person for perspective."
+  },
+  "37": {
+   "name": "Ace of Cups",
+   "love": "The Ace of Cups reversed in love points to feelings held back or love you struggle to receive. You may give freely but block tenderness coming toward you, or feel emotionally empty for a while. The cup still overflows; the flow is simply turned inward. Notice when you deflect kindness. This week, accept one gesture of care fully.",
+   "life": "Reversed in your Life position, the Ace of Cups shows emotional energy blocked or a new feeling you are not yet ready to welcome. You may be guarding your heart so carefully that joy cannot reach it. Spend a few minutes each day noticing what you feel, without fixing anything, and let the cup slowly fill again.",
+   "wealth": "The Ace of Cups reversed in your Wealth position suggests emotions tangled with money, such as guilt when spending on yourself or feeling unworthy of receiving. The flow of good feeling is blocked. Notice the emotion that arises when you receive a payment or a gift. Name it, and remind yourself that receiving is part of balance."
+  },
+  "38": {
+   "name": "Two of Cups",
+   "love": "The Two of Cups reversed in love points to imbalance, distance or a connection that has lost its easy flow. You may feel unheard, or notice that one person gives more than the other. The mutual respect of this card needs tending. Notice where the exchange feels uneven. Start one honest conversation about what each of you needs.",
+   "life": "In your Life position, the Two of Cups reversed shows a break in partnership or a disconnection from yourself. Friendships or collaborations may feel strained. This card asks you to restore balance, starting with your own heart. Think of one relationship that matters to you, and reach out with a sincere, simple message.",
+   "wealth": "The Two of Cups reversed in your Wealth position suggests tension in a financial partnership, or money talks that keep going wrong. Trust and clarity may need rebuilding. If you share finances or a working arrangement with someone, choose a calm moment to talk openly about expectations, and write down what you agree."
+  },
+  "39": {
+   "name": "Three of Cups",
+   "love": "The Three of Cups reversed in love points to feeling left out, or friendships and relationships pulling against each other. Sometimes it shows as too much socialising, sometimes as too much solitude. The joyful circle has a gap. Notice whether you feel included in your own life. Reach out to one friend who lifts you up.",
+   "life": "Reversed in your Life position, the Three of Cups shows isolation from community, or celebrations skipped because you feel too busy or too low. Connection is part of a full life. Choose one small way to gather with others this week, a coffee, a call, a shared meal, and let yourself enjoy it.",
+   "wealth": "The Three of Cups reversed in your Wealth position suggests spending to keep up socially, or feeling excluded from shared opportunities. Notice whether social pressure shapes your money choices. Look at one recent expense linked to others. Ask whether it reflected joy and connection, or a sense of obligation."
+  },
+  "40": {
+   "name": "Four of Cups",
+   "love": "The Four of Cups reversed in love points to waking up from emotional withdrawal. You may have been distant, uninterested or turning away from what was offered, and now begin to notice it. The new cup is still being held out. Look around with fresh eyes this week, and notice one kindness you might have missed.",
+   "life": "In your Life position, the Four of Cups reversed shows apathy beginning to lift, or a renewed willingness to engage. You may have felt stuck in boredom or dissatisfaction. Something new may already be within reach. Write down one opportunity you dismissed recently, and consider it again with an open mind.",
+   "wealth": "The Four of Cups reversed in your Wealth position suggests moving out of a period of indifference toward money or opportunity. You may begin to notice options you overlooked. Spend some quiet time reviewing what is already available to you, skills, contacts, small chances, and choose one to explore."
+  },
+  "41": {
+   "name": "Five of Cups",
+   "love": "The Five of Cups reversed in love points to grief beginning to ease, or a readiness to turn toward what remains. You may have been focused on what was lost, and now notice the two cups still standing. Healing takes its own time. Write down one thing in your heart that is still whole, and let it comfort you.",
+   "life": "Reversed in your Life position, the Five of Cups shows a turn from regret toward acceptance. You may be ready to forgive yourself or others, or to stop replaying a disappointment. This card invites gentle movement forward. Choose one small act that honours the past while stepping into the present.",
+   "wealth": "The Five of Cups reversed in your Wealth position suggests moving on from a financial disappointment or regret. You may be ready to stop dwelling on what went wrong and notice what is still in place. List what you still have, skills, support, resources, and choose one to build on gently."
+  },
+  "42": {
+   "name": "Six of Cups",
+   "love": "The Six of Cups reversed in love points to living too much in the past, or finally releasing an old memory that kept you from the present. Nostalgia can be sweet, but it can also hold you in place. Notice how often you compare today with yesterday. Choose one way to enjoy what is here now.",
+   "life": "In your Life position, the Six of Cups reversed shows a need to step out of old patterns from childhood or earlier years. You may be ready to grow beyond who you used to be. Write down one belief from your past that no longer fits, and one way you have already outgrown it.",
+   "wealth": "The Six of Cups reversed in your Wealth position suggests money habits shaped by your early years, or holding on to the way things used to be. Notice which financial ideas came from your family. Keep the ones that serve you, and gently question one that keeps you stuck in an older story."
+  },
+  "43": {
+   "name": "Seven of Cups",
+   "love": "The Seven of Cups reversed in love points to illusions fading and clarity arriving. You may have been dreaming of many possibilities, or idealising someone, and now begin to see more clearly. This can feel like disappointment, yet it is also relief. Notice what is real in your relationships. Choose to invest in what is true.",
+   "life": "Reversed in your Life position, the Seven of Cups shows the end of wishful thinking and the start of focus. You may feel ready to choose one path from many options. Write down the choices floating in your mind, cross out the ones that are only fantasy, and commit to one real next step.",
+   "wealth": "The Seven of Cups reversed in your Wealth position suggests clearing away unrealistic money dreams and getting practical. You may be ready to stop waiting for an easy answer. Look at your options honestly. Choose the one you can act on today, even if it is less glamorous than the rest."
+  },
+  "44": {
+   "name": "Eight of Cups",
+   "love": "The Eight of Cups reversed in love points to indecision about leaving or staying, or walking away too quickly. You may feel that something is missing, yet fear moving on. The figure on this card walks away; reversed, the step hesitates. Notice what you are searching for. Ask whether it can be found where you are.",
+   "life": "In your Life position, the Eight of Cups reversed shows uncertainty about whether to move on from a situation. You may be lingering out of fear, or drifting away without reflection. Take time to write what still fulfils you and what no longer does. Let the list guide your next small choice.",
+   "wealth": "The Eight of Cups reversed in your Wealth position suggests staying in a financial situation that no longer satisfies you, or leaving one too quickly. Clarity is the missing piece. Write down what you would gain and what you would lose by staying or going, and give yourself time to decide."
+  },
+  "45": {
+   "name": "Nine of Cups",
+   "love": "The Nine of Cups reversed in love points to dissatisfaction even when things look good on the surface, or wishes for love that you keep to yourself. You may feel happiness is always just out of reach. Notice what you truly long for. Say one heartfelt wish aloud, to yourself or to someone you trust.",
+   "life": "Reversed in your Life position, the Nine of Cups shows contentment blocked by comparison or by wanting more and more. You may have much to appreciate yet struggle to feel it. Each evening this week, write three things you are glad of, and notice how your sense of enough begins to shift.",
+   "wealth": "The Nine of Cups reversed in your Wealth position suggests material comforts that do not bring the satisfaction you hoped for, or indulgence as a substitute for deeper needs. Notice what you reach for when you feel low. Choose one simple pleasure that costs nothing, and enjoy it fully."
+  },
+  "46": {
+   "name": "Ten of Cups",
+   "love": "The Ten of Cups reversed in love points to tension between your ideal of family or partnership and the reality. You may feel disconnected at home, or disappointed that things do not match the picture. Notice which expectations weigh most. Share one honest feeling with someone close, and listen to theirs in return.",
+   "life": "In your Life position, the Ten of Cups reversed shows harmony disrupted or a sense that your happiness depends on everything being perfect. This card asks you to find peace within imperfection. Choose one small ritual of connection, a shared meal or a call, and let it be enough for now.",
+   "wealth": "The Ten of Cups reversed in your Wealth position suggests money tension within a family or household, or chasing a picture-perfect life at a cost. Notice where finances and family expectations collide. Have one calm conversation about shared values, focusing on what matters most to everyone involved."
+  },
+  "47": {
+   "name": "Page of Cups",
+   "love": "The Page of Cups reversed in love points to emotional immaturity, shyness or feelings you do not yet trust. You may hold back a tender message, or be sensitive to small hurts. The gentle dreamer of this card is hiding. Notice what you long to say. Write it down first, and see how it feels.",
+   "life": "Reversed in your Life position, the Page of Cups shows creative or intuitive messages ignored or dismissed. You may doubt your sensitivity, or feel blocked in expressing it. Give yourself permission to play, draw, write or daydream for a few minutes each day, without any goal at all.",
+   "wealth": "The Page of Cups reversed in your Wealth position suggests emotional spending or creative ideas left undeveloped. You may dismiss a gentle intuition about money. Notice the feelings that come before a purchase. Also note one creative idea you have shelved, and consider whether it deserves another look."
+  },
+  "48": {
+   "name": "Knight of Cups",
+   "love": "The Knight of Cups reversed in love points to romance that promises more than it delivers, or moods that change quickly. You may be idealising someone, or caught in your own daydreams. The charm of this card needs grounding. Notice whether words and actions match. Let steady behaviour guide your trust.",
+   "life": "In your Life position, the Knight of Cups reversed shows dreams that drift without action, or emotional choices that pull you off course. You may chase feelings rather than direction. Choose one heartfelt goal, and pair it with one practical step so the dream has legs to stand on.",
+   "wealth": "The Knight of Cups reversed in your Wealth position suggests offers that seem too appealing to be true, or decisions driven by emotion rather than facts. Before saying yes to any tempting opportunity, slow down. Write down what it promises and what you can verify, and notice the difference."
+  },
+  "49": {
+   "name": "Queen of Cups",
+   "love": "The Queen of Cups reversed in love points to giving so much emotional care that you lose yourself, or feeling overwhelmed by others' feelings. Your compassion is a gift, but it has turned outward without return. Notice when you absorb someone else's mood. Take one quiet moment to ask what you need.",
+   "life": "Reversed in your Life position, the Queen of Cups shows intuition clouded by emotional exhaustion or self-neglect. You may care deeply for everyone except yourself. This card asks for gentle boundaries. Choose one evening this week to rest, reflect and refill your own cup before anyone else's.",
+   "wealth": "The Queen of Cups reversed in your Wealth position suggests money decisions driven by guilt, rescue or emotional overwhelm. You may give financially beyond your means to keep others happy. Notice one place where caring has become over-giving, and consider one kind limit you could set."
+  },
+  "50": {
+   "name": "King of Cups",
+   "love": "The King of Cups reversed in love points to emotions held under tight control, or feelings that surface in unexpected ways. You may appear calm while churning inside. The steady heart of this card has turned guarded. Notice what you keep beneath the surface. Share one honest feeling in a calm, safe moment.",
+   "life": "In your Life position, the King of Cups reversed shows difficulty balancing feelings and responsibilities. You may suppress emotions to stay in control, or feel swept along by them. Try a short daily check-in: name what you feel, accept it, and choose one wise response.",
+   "wealth": "The King of Cups reversed in your Wealth position suggests money choices shaped by hidden emotions, or a tendency to stay calm on the outside while worrying privately. Name the feeling you carry about money. Then talk with someone steady, a friend or a qualified professional, about your next step."
+  },
+  "51": {
+   "name": "Ace of Swords",
+   "love": "The Ace of Swords reversed in love points to confused communication or a truth you have not yet found words for. You may be thinking in circles, or hearing what you fear rather than what was said. The clear blade of this card is clouded. Before your next important conversation, write down the one sentence you most need to say, and say only that.",
+   "life": "Reversed in your Life position, the Ace of Swords shows a breakthrough waiting behind mental fog. You may feel unsure what you think, or overwhelmed by too many opinions. This card asks for one clear thought. Spend ten minutes writing everything on your mind, then circle the single idea that feels most true to you.",
+   "wealth": "The Ace of Swords reversed in your Wealth position suggests money decisions made without full clarity, or plans blurred by worry and mixed information. The sharp focus of this card is not yet available. Gather the facts on one financial question. Write them down plainly, and let the clearest truth guide your next small step."
+  },
+  "52": {
+   "name": "Two of Swords",
+   "love": "The Two of Swords reversed in love points to a decision you have avoided for so long that it now feels heavy. You may be keeping the peace by not choosing, or feeling torn between two people or two paths. The blindfold is slipping. Notice what you already know. Write both options down and sit with the one that brings relief.",
+   "life": "In your Life position, the Two of Swords reversed shows stalemate breaking, or the stress of indecision becoming too much to ignore. Information you avoided may now be surfacing. Rather than waiting for certainty, list what you know and what you fear. Choose the step that honours your values, even if it is small.",
+   "wealth": "The Two of Swords reversed in your Wealth position suggests a financial decision postponed until it feels overwhelming. You may be torn between options and choosing neither. Set a gentle deadline for yourself. Gather what you need, and if the choice involves formal or complex matters, ask a qualified professional to help you see clearly."
+  },
+  "53": {
+   "name": "Three of Swords",
+   "love": "The Three of Swords reversed in love points to heartache beginning to heal, or old pain you have kept closed and not yet looked at. You may be releasing a hurt, or holding it tightly because letting go feels like forgetting. This card acknowledges grief. Write one sentence about what still hurts, and one about what you are ready to release.",
+   "life": "Reversed in your Life position, the Three of Swords shows recovery after disappointment, or sorrow kept so quiet that it lingers. Healing often begins when the pain is named. Allow yourself time to feel what happened without judging it. Share it with someone you trust, or write it down, and notice any lightness that follows.",
+   "wealth": "The Three of Swords reversed in your Wealth position suggests moving past a painful financial setback, or still carrying hurt from a money loss or betrayal. The grief is real and deserves acknowledgement. Notice how that old pain shapes your choices now. Write down one lesson it taught you, and let it soften rather than harden you."
+  },
+  "54": {
+   "name": "Four of Swords",
+   "love": "The Four of Swords reversed in love points to restlessness, or a need for rest you keep ignoring. You may be pushing through emotional exhaustion, or withdrawing for so long that connection feels hard to restart. The quiet retreat of this card is out of balance. Notice which you need more: rest or return. Give yourself that this week.",
+   "life": "In your Life position, the Four of Swords reversed shows burnout from refusing to pause, or a long rest that has turned into stagnation. Your mind and body may be asking for a reset. Schedule one true break this week with no tasks attached. If you have been resting a long time, choose one gentle way to re-engage.",
+   "wealth": "The Four of Swords reversed in your Wealth position suggests money worries that keep you from resting, or avoiding financial tasks for so long they have piled up. Neither extreme helps. Set aside one calm hour to review your situation, then give yourself permission to put it down and rest afterward."
+  },
+  "55": {
+   "name": "Five of Swords",
+   "love": "The Five of Swords reversed in love points to wanting to move past a conflict, or regret over words spoken in anger. You may be ready to stop needing to win, or tired of tension that never resolves. This card invites making peace. Consider one honest apology or one calm conversation that puts the relationship ahead of being right.",
+   "life": "Reversed in your Life position, the Five of Swords shows a readiness to leave old battles behind. You may recognise that some fights cost more than they gave. Write down one conflict you still carry. Ask what you would gain by setting it down, and choose one small step toward letting it go.",
+   "wealth": "The Five of Swords reversed in your Wealth position suggests wanting to resolve a money disagreement, or reflecting on gains that came at too high a cost. Fairness matters more than winning. If a financial dispute lingers, consider a calm conversation, or for formal matters, the guidance of a qualified professional. Peace is often worth more."
+  },
+  "56": {
+   "name": "Six of Swords",
+   "love": "The Six of Swords reversed in love points to difficulty moving on, or carrying old emotional baggage into new waters. You may feel ready to leave a painful situation yet keep looking back. The boat is still waiting. Notice what you keep packing for the journey. Choose one old hurt to leave on the shore.",
+   "life": "In your Life position, the Six of Swords reversed shows a transition that feels stuck, or resistance to leaving behind what is familiar. You may know a change is needed but keep delaying it. Write down what you hope to find on the other side. Then name one thing you must leave behind to get there.",
+   "wealth": "The Six of Swords reversed in your Wealth position suggests a financial transition that feels delayed or heavy, or unresolved money matters carried forward. Moving on calls for clearing what weighs you down. Identify one lingering financial issue. Take one small step this week to settle it, so the journey feels lighter."
+  },
+  "57": {
+   "name": "Seven of Swords",
+   "love": "The Seven of Swords reversed in love points to secrets coming into the light, or a need to be more honest with yourself. It is not about blaming another person; it asks where you might be avoiding the full truth. Notice anything you keep hidden to avoid conflict. Consider sharing one truth gently, in a safe moment.",
+   "life": "Reversed in your Life position, the Seven of Swords shows a pull to stop going it alone or sneaking around obstacles. You may be ready to face things directly instead of finding clever ways around them. Choose one situation you have been dodging. Address it openly and simply, and notice the relief that follows.",
+   "wealth": "The Seven of Swords reversed in your Wealth position suggests coming clean with yourself about money habits, or a readiness to stop avoiding a financial truth. You may be ready to face what you have kept out of sight. Look honestly at one area you have been hiding from, and write down exactly what is there."
+  },
+  "58": {
+   "name": "Eight of Swords",
+   "love": "The Eight of Swords reversed in love points to releasing beliefs that kept you feeling trapped. You may be starting to see that the bindings were looser than they seemed. Fear of being hurt may still whisper, but its hold is weakening. Notice one thought that keeps you stuck. Ask gently whether it is truly a fact.",
+   "life": "In your Life position, the Eight of Swords reversed shows freedom returning as you see your situation more clearly. The blindfold is loosening. Old self-limiting thoughts may lose their grip when you look at them directly. Write down one I cannot statement you often repeat, and rewrite it as a question instead.",
+   "wealth": "The Eight of Swords reversed in your Wealth position suggests breaking free from money beliefs that made you feel powerless. You may begin to see options you had overlooked. Notice the story you tell about why things cannot change. Write down one small action that proves that story is not the whole truth."
+  },
+  "59": {
+   "name": "Nine of Swords",
+   "love": "The Nine of Swords reversed in love points to worry beginning to ease, or anxious thoughts about a relationship that grow louder in the dark. You may be ready to let go of fears that were never fully true. Notice which worries visit you at night. Write them down before bed, and read them again in daylight.",
+   "life": "Reversed in your Life position, the Nine of Swords shows anxiety starting to lift, or a turning point in how you handle worry. You may realise many fears were stories rather than facts. Choose one calming practice for the evenings this week, gentle breathing, a short walk or a page of writing, and keep it simple.",
+   "wealth": "The Nine of Swords reversed in your Wealth position suggests financial worry beginning to loosen, or late-night money anxiety that feels bigger than the facts. Write down your exact concern, then the actual numbers. Seeing them side by side often reduces fear. For serious matters, a qualified professional can help you plan calmly."
+  },
+  "60": {
+   "name": "Ten of Swords",
+   "love": "The Ten of Swords reversed in love points to recovery after a painful ending. The worst has passed, and you may be slowly getting back on your feet. You might still feel tender, yet the dawn on this card is already rising. Notice one sign that you are healing. Let yourself acknowledge how far you have come.",
+   "life": "In your Life position, the Ten of Swords reversed shows a low point turning into a fresh start. You may be releasing a situation that felt like a dead end. This card speaks of survival and renewal. Write down one thing you learned from the hardest moment, and one hope you hold for the next chapter.",
+   "wealth": "The Ten of Swords reversed in your Wealth position suggests recovery from a financial low point, with the worst behind you. You may be ready to rebuild step by step. Rather than dwelling on what was lost, choose one small, steady action today that moves you toward stability, and let that be enough for now."
+  },
+  "61": {
+   "name": "Page of Swords",
+   "love": "The Page of Swords reversed in love points to sharp words, gossip or scattered communication causing misunderstanding. You may speak before thinking, or feel overly guarded and watchful. The curious energy of this card needs care. Before reacting this week, pause and ask one honest question instead of assuming you already know the answer.",
+   "life": "Reversed in your Life position, the Page of Swords shows ideas without follow-through, or restless curiosity that never settles. You may jump from plan to plan. Choose one subject you genuinely want to understand better, and spend a short, focused time on it each day this week without switching topics.",
+   "wealth": "The Page of Swords reversed in your Wealth position suggests acting on half-understood financial information, or talking about plans more than acting on them. Curiosity is good when it is grounded. Pick one money topic you feel unsure about, and learn its basics from a reliable source before making any move."
+  },
+  "62": {
+   "name": "Knight of Swords",
+   "love": "The Knight of Swords reversed in love points to rushing, harsh words or charging ahead without listening. You may feel impatient for answers, or on the receiving end of someone else's haste. The speed of this card has outrun its wisdom. Notice when you react too quickly. Try counting to ten before responding in a tense moment.",
+   "life": "In your Life position, the Knight of Swords reversed shows plans pursued too aggressively or abandoned as fast as they began. You may feel scattered and frustrated. This card asks for thoughtful action. Choose one goal and slow your approach, planning two careful steps rather than racing through ten.",
+   "wealth": "The Knight of Swords reversed in your Wealth position suggests impulsive financial moves, or pushing ahead without considering consequences. Rushing can cost more than waiting. Before any big money choice, sleep on it for a night. Write down the reasons for and against, and notice whether urgency is guiding you."
+  },
+  "63": {
+   "name": "Queen of Swords",
+   "love": "The Queen of Swords reversed in love points to coldness used as protection, or bitterness from past hurts shaping how you speak. You may be guarding your heart behind clear, sharp words. Her honesty is still valuable when softened with warmth. Notice when you cut yourself off. Try one honest sentence spoken kindly.",
+   "life": "Reversed in your Life position, the Queen of Swords shows clarity clouded by old pain or harsh self-judgment. You may expect too much of yourself, or struggle to trust your own perception. Write down one judgment you hold about yourself, and then write what a fair, wise friend would say instead.",
+   "wealth": "The Queen of Swords reversed in your Wealth position suggests money decisions coloured by past disappointment, or difficulty seeing your situation objectively. Notice whether old hurts make you overly cautious or harsh with yourself. Review one financial choice using facts alone, then add one kind thought to balance the picture."
+  },
+  "64": {
+   "name": "King of Swords",
+   "love": "The King of Swords reversed in love points to logic used as a wall, or control expressed through words. You may be thinking about the relationship instead of feeling it, or meeting someone who argues rather than listens. Notice when you reach for reasons to avoid emotion. Try sharing a feeling before an explanation.",
+   "life": "In your Life position, the King of Swords reversed shows clear thinking bent by rigidity or by fear of being wrong. You may hold on to rules that no longer fit. This card asks for fairness with flexibility. Revisit one firm opinion you hold, and consider what you might be missing.",
+   "wealth": "The King of Swords reversed in your Wealth position suggests financial choices made with cold logic that ignores your real needs, or advice accepted without question. Clear thinking is valuable when it includes your values. If a money matter feels complex, gather facts and consider guidance from a qualified, trustworthy professional."
+  },
+  "65": {
+   "name": "Ace of Pentacles",
+   "love": "The Ace of Pentacles reversed in love points to a new beginning that feels delayed, or a hesitation to build something steady with someone. You may want security yet hold back from investing your time and trust. The seed is still in the hand. Notice what keeps you from committing to small, practical acts of care. Choose one and offer it.",
+   "life": "Reversed in your Life position, the Ace of Pentacles shows a practical opportunity overlooked or a plan that lacks grounding. You may have ideas but no firm first step. This card asks you to plant something real. Pick one goal and break it into the smallest possible task. Complete that task before the week ends.",
+   "wealth": "The Ace of Pentacles reversed in your Wealth position suggests an opportunity not yet taken up, or plans that need firmer foundations before they can grow. Rather than waiting for the perfect moment, look at what you can do with what you have now. Write down one small, practical step, and take it this week."
+  },
+  "66": {
+   "name": "Two of Pentacles",
+   "love": "The Two of Pentacles reversed in love points to juggling too much, so the relationship gets whatever energy is left over. You may feel stretched thin, or notice priorities slipping. The playful balance of this card has wobbled. Look at your week honestly. Choose one thing to drop or delay, and give that time to connection instead.",
+   "life": "In your Life position, the Two of Pentacles reversed shows overwhelm from keeping too many plates spinning. You may be reacting to everything rather than choosing what matters. Write down all your current commitments. Circle the three most important, and let yourself release or simplify one of the rest.",
+   "wealth": "The Two of Pentacles reversed in your Wealth position suggests financial juggling that has become stressful, such as moving money around to keep up or losing track of what goes where. Sit down with one clear list of what comes in and what goes out. Simple visibility often reduces the strain a great deal."
+  },
+  "67": {
+   "name": "Three of Pentacles",
+   "love": "The Three of Pentacles reversed in love points to teamwork that is not working, or one person building the relationship alone. You may feel unappreciated for your effort, or unsure how to work together. Notice where cooperation breaks down. Suggest one shared project, however small, that you can plan and complete side by side.",
+   "life": "Reversed in your Life position, the Three of Pentacles shows skills undervalued or efforts not coordinated with others. You may be working hard without recognition, or avoiding collaboration. Think of one person whose input could improve your plans. Ask for their perspective this week, and listen with an open mind.",
+   "wealth": "The Three of Pentacles reversed in your Wealth position suggests financial plans held back by poor coordination, lack of skill development or not seeking advice. Building something lasting usually takes more than one pair of hands. Identify one skill you could strengthen, or one knowledgeable person you could learn from."
+  },
+  "68": {
+   "name": "Four of Pentacles",
+   "love": "The Four of Pentacles reversed in love points to holding on too tightly, or swinging the other way and giving too freely. You may guard your heart closely out of fear of loss. The grip of this card is loosening or slipping. Notice where you cling for safety. Practise letting one small thing be, without controlling it.",
+   "life": "In your Life position, the Four of Pentacles reversed shows a shift in how you relate to security and control. You may be ready to release a tight hold, or feel unsettled as old certainties loosen. Write down what you are afraid of losing. Then write what you might gain by holding it more lightly.",
+   "wealth": "The Four of Pentacles reversed in your Wealth position suggests a change in your relationship with money, either loosening a tight grip or spending more freely than feels wise. Neither extreme brings peace. Look at your recent habits and ask whether fear is guiding them. Choose one balanced, steady practice to keep this month."
+  },
+  "69": {
+   "name": "Five of Pentacles",
+   "love": "The Five of Pentacles reversed in love points to a hard season beginning to ease. You may have felt left out in the cold emotionally, and now notice help or warmth closer than it seemed. The lit window on this card is near. Notice who has offered support. Let yourself accept it, rather than struggling on alone.",
+   "life": "Reversed in your Life position, the Five of Pentacles shows recovery from a period of feeling excluded or unsupported. You may be finding your way back toward community or self-worth. Reach out to one person or group that could offer companionship or guidance this week. Asking for help is a strength, not a weakness.",
+   "wealth": "The Five of Pentacles reversed in your Wealth position speaks of moving out of a difficult financial feeling and noticing support that was nearer than you thought. It does not predict outcomes; it asks you to look for help you have overlooked. List the people, services and resources available to you, and choose one to contact."
+  },
+  "70": {
+   "name": "Six of Pentacles",
+   "love": "The Six of Pentacles reversed in love points to imbalance in giving and receiving. You may give endlessly without asking for anything, or feel that care comes with strings attached. Generosity has tipped out of balance. Notice which side you usually stand on. This week, practise either asking for something you need or receiving without repaying.",
+   "life": "In your Life position, the Six of Pentacles reversed shows uneven exchange, perhaps in friendships, work or family. You may feel taken for granted, or uneasy accepting help. Look at one relationship where the balance feels off. Consider one small change that would make the give and take feel fairer to you.",
+   "wealth": "The Six of Pentacles reversed in your Wealth position suggests generosity that drains you, or financial help that feels conditional. You may give beyond your means or feel uncomfortable receiving. Notice where your money flows out and whether it returns in any form. Set one kind limit that protects your own stability."
+  },
+  "71": {
+   "name": "Seven of Pentacles",
+   "love": "The Seven of Pentacles reversed in love points to impatience with slow growth, or effort invested in a relationship that does not seem to be bearing fruit. You may question whether it is worth continuing. This card asks for honest assessment. Notice what you have been tending. Ask yourself whether it needs more patience or a different approach.",
+   "life": "Reversed in your Life position, the Seven of Pentacles shows frustration with slow progress, or a sense of working hard without visible reward. You may feel tempted to give up. Step back and review what you have built so far. Decide whether to keep tending it, adjust your method, or redirect your energy elsewhere.",
+   "wealth": "The Seven of Pentacles reversed in your Wealth position suggests impatience with long-term efforts, or doubts about where you have been putting your time and money. Results may be slower than hoped. Rather than abandoning everything, review one plan honestly. Keep what is working, and change one thing that clearly is not."
+  },
+  "72": {
+   "name": "Eight of Pentacles",
+   "love": "The Eight of Pentacles reversed in love points to effort that has become routine, or so much focus on work that your relationship gets little attention. You may be perfecting everything except connection. Notice where your energy goes each day. Choose one evening to set work aside and give your full attention to someone you care about.",
+   "life": "In your Life position, the Eight of Pentacles reversed shows skill-building stalled by boredom, perfectionism or lack of direction. You may be working hard but not growing. Ask yourself what you actually want to master. Choose one skill and spend a short, focused session on it, with curiosity rather than pressure.",
+   "wealth": "The Eight of Pentacles reversed in your Wealth position suggests effort without progress, perhaps from repetitive work that no longer develops you, or perfectionism that delays action. Notice where you are stuck polishing instead of moving forward. Choose one task to finish this week, even if it feels less than perfect."
+  },
+  "73": {
+   "name": "Nine of Pentacles",
+   "love": "The Nine of Pentacles reversed in love points to independence that has turned into isolation, or relying on a partner for a sense of worth you could find in yourself. Self-sufficiency is a gift when balanced with closeness. Notice which way you lean. Enjoy one quiet pleasure alone this week, and share one with someone dear.",
+   "life": "Reversed in your Life position, the Nine of Pentacles shows self-worth tied too tightly to achievement, or difficulty enjoying what you have built. You may keep working without pausing to appreciate your garden. Spend time this week simply enjoying something you have created or earned, with no goal attached.",
+   "wealth": "The Nine of Pentacles reversed in your Wealth position suggests financial independence that feels shaky, or spending to prove your worth. You may be overextending to keep up appearances. Look at one expense linked to image or status. Ask whether it brings real comfort, or whether a quieter choice would serve you better."
+  },
+  "74": {
+   "name": "Ten of Pentacles",
+   "love": "The Ten of Pentacles reversed in love points to family expectations weighing on your relationship, or tension around long-term commitments and shared plans. You may feel caught between tradition and what you truly want. Notice whose voice you hear when you think about the future. Talk openly with your partner about what security means to each of you.",
+   "life": "In your Life position, the Ten of Pentacles reversed shows strain around family, legacy or the foundations you have built. Old patterns from your family line may be showing up. Write down one tradition you want to keep and one you are ready to let go. Your foundations can evolve as you do.",
+   "wealth": "The Ten of Pentacles reversed in your Wealth position suggests money tension within a family, or long-term plans that feel unstable. Inherited beliefs about wealth may be at play. This card does not predict outcomes. Review one shared or long-range financial matter calmly, and for formal or legal issues, seek a qualified professional."
+  },
+  "75": {
+   "name": "Page of Pentacles",
+   "love": "The Page of Pentacles reversed in love points to good intentions without follow-through, or hesitation to take practical steps toward commitment. You may dream of a steady relationship yet avoid the small actions that build it. Notice where words outpace deeds. Choose one practical, caring act this week and see it through.",
+   "life": "Reversed in your Life position, the Page of Pentacles shows learning or plans postponed by distraction or self-doubt. You may want to start something new yet keep putting it off. Pick one course, book or skill you have been meaning to explore. Spend twenty minutes on it today, simply to begin.",
+   "wealth": "The Page of Pentacles reversed in your Wealth position suggests financial plans that stay on paper, or a reluctance to learn the basics. Ambition without groundwork can feel frustrating. Choose one money skill to understand better, budgeting, saving or tracking, and take one beginner step toward it this week."
+  },
+  "76": {
+   "name": "Knight of Pentacles",
+   "love": "The Knight of Pentacles reversed in love points to routine that has become a rut, or commitment that feels slow to the point of stuck. You may feel bored or taken for granted. The steadiness of this card has lost its spark. Suggest one small change to your usual routine together, and notice how it shifts the mood.",
+   "life": "In your Life position, the Knight of Pentacles reversed shows progress stalled by over-caution or perfectionism, or the opposite, cutting corners. You may feel stuck in sameness. Look at one daily habit that no longer serves you. Replace it with one small, purposeful action that moves you forward.",
+   "wealth": "The Knight of Pentacles reversed in your Wealth position suggests financial progress slowed by excessive caution, or carelessness with routine responsibilities. Steady effort matters, but so does moving forward. Review one regular money habit. Ask whether it still fits your goals, and adjust one small part of it this week."
+  },
+  "77": {
+   "name": "Queen of Pentacles",
+   "love": "The Queen of Pentacles reversed in love points to caring for everyone's practical needs while your own go unnoticed. You may feel taken for granted, or so busy providing that tenderness gets lost. Her nurturing has turned outward only. Notice when you put yourself last. Ask for one practical kindness this week, and accept it.",
+   "life": "Reversed in your Life position, the Queen of Pentacles shows a life out of balance between work, home and self-care. You may be stretched thin, or feel disconnected from the simple comforts that restore you. Choose one nourishing habit, a good meal, time outdoors or rest, and give it a place in your week.",
+   "wealth": "The Queen of Pentacles reversed in your Wealth position suggests financial stress from over-providing for others, or neglecting your own security. Generosity is beautiful when it does not empty you. Look at where your resources go. Set aside one small amount, of time or money, that is just for your own wellbeing."
+  },
+  "78": {
+   "name": "King of Pentacles",
+   "love": "The King of Pentacles reversed in love points to security valued over warmth, or control expressed through money and practical matters. You may feel that providing is the same as connecting. Notice where stability has replaced intimacy. Offer one gesture this week that is purely emotional, not practical, and see how it is received.",
+   "life": "In your Life position, the King of Pentacles reversed shows success defined too narrowly, or stubbornness about the way things should be done. You may feel stuck despite outward stability. Ask what security truly means to you beyond material things. Write down one non-material goal and take one step toward it.",
+   "wealth": "The King of Pentacles reversed in your Wealth position suggests rigid financial habits, or measuring your worth by material success. You may hold tight control or feel insecure despite resources. This card does not predict outcomes. Review your money goals, and ask whether they reflect your values, not just a number."
+  }
+ }
+}
