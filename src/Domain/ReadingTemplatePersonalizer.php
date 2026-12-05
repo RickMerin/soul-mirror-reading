@@ -11,6 +11,9 @@ use App\Services\LocalTarotPredictionRepository;
  */
 final class ReadingTemplatePersonalizer
 {
+    /** @var array<string, mixed>|null */
+    private ?array $reversedCache = null;
+
     /** @var array<int, non-empty-string> */
     private const BLOCK_HEADING = [
         1 => 'The Not Yet Ready Block',
@@ -23,6 +26,7 @@ final class ReadingTemplatePersonalizer
         private readonly SoulMirrorCardImageUrlBuilder $cardImages,
         private readonly ?LocalTarotPredictionRepository $tarotReadings = null,
         private readonly ReadingBlockTypeVoiceAdapter $blockVoice = new ReadingBlockTypeVoiceAdapter(),
+        private readonly ?string $reversedJsonPath = null,
     ) {}
 
     /**
@@ -83,6 +87,13 @@ final class ReadingTemplatePersonalizer
             $buyer['lifeCardId'] ?? null,
         );
 
+        $html = $this->injectReversedCompanion(
+            $html,
+            $this->resolveCardId($buyer['wealthCardId'] ?? null),
+            $this->resolveCardId($buyer['loveCardId'] ?? null),
+            $this->resolveCardId($buyer['lifeCardId'] ?? null),
+        );
+
         $html = $this->injectTarotReadings(
             $html,
             $this->resolveCardId($buyer['loveCardId'] ?? null),
@@ -122,6 +133,18 @@ final class ReadingTemplatePersonalizer
         $html = str_replace(
             'The Not Yet Ready Block has survived this long',
             $heading . ' has survived this long',
+            $html,
+        );
+
+        // Contents page and the "cost" page still named Type One for every buyer (fixed 2026-12-05).
+        $html = str_replace(
+            '<span>Yours: ' . $typeOneHeading . '</span>',
+            '<span>Yours: ' . $heading . '</span>',
+            $html,
+        );
+        $html = str_replace(
+            'The Not Yet Ready Block survives on staying vague',
+            'Your block survives on staying vague',
             $html,
         );
 
@@ -204,6 +227,59 @@ final class ReadingTemplatePersonalizer
         }
 
         return substr($html, 0, $insertAt) . $insertion . substr($html, $insertAt);
+    }
+
+    /**
+     * Fills the Reversed Card Companion page ({{reversed_intro}}, {{wealth_reversed}},
+     * {{love_reversed}}, {{life_reversed}}) from data/tarot-reversed.json. The VSL sells this
+     * companion, so every buyer gets the reversed reading of their own three cards.
+     */
+    private function injectReversedCompanion(string $html, int $wealthId, int $loveId, int $lifeId): string
+    {
+        if (!str_contains($html, '{{wealth_reversed}}') && !str_contains($html, '{{reversed_intro}}')) {
+            return $html;
+        }
+
+        $data = $this->loadReversed();
+        $pick = static function (int $id, string $area) use ($data): string {
+            $text = $data['cards'][(string) $id][$area] ?? '';
+
+            return is_string($text) ? $text : '';
+        };
+        $para = static fn (string $text): string => $text === ''
+            ? ''
+            : '<p>' . htmlspecialchars(trim($text), ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>';
+
+        return str_replace(
+            ['{{reversed_intro}}', '{{wealth_reversed}}', '{{love_reversed}}', '{{life_reversed}}'],
+            [
+                $para(is_string($data['intro'] ?? null) ? $data['intro'] : ''),
+                $para($pick($wealthId, 'wealth')),
+                $para($pick($loveId, 'love')),
+                $para($pick($lifeId, 'life')),
+            ],
+            $html,
+        );
+    }
+
+    /** @return array<string, mixed> */
+    private function loadReversed(): array
+    {
+        if (is_array($this->reversedCache)) {
+            return $this->reversedCache;
+        }
+        $path = $this->reversedJsonPath ?? dirname(__DIR__, 2) . '/data/tarot-reversed.json';
+        $cache = [];
+        if (is_readable($path)) {
+            try {
+                $decoded = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+                $cache = is_array($decoded) ? $decoded : [];
+            } catch (\JsonException) {
+                $cache = [];
+            }
+        }
+
+        return $this->reversedCache = $cache;
     }
 
     private function formatReadingHtml(string $text): string
