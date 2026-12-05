@@ -1,6 +1,8 @@
 <?php declare(strict_types=1); header('Cache-Control: no-cache, must-revalidate');
 $n = preg_replace('/[^\p{L}\p{M}\s\'.-]/u', '', (string)($_GET['n'] ?? ''));
-$n = trim(mb_substr($n, 0, 40)); $n = $n !== '' ? htmlspecialchars($n, ENT_QUOTES) : 'Friend'; ?>
+$n = trim(mb_substr($n, 0, 40)); $n = $n !== '' ? htmlspecialchars($n, ENT_QUOTES) : 'Friend';
+$SL = ["the-fool", "the-magician", "the-high-priestess", "the-empress", "the-emperor", "the-heirophant", "the-lovers", "the-chariot", "strength", "the-hermit", "wheel-of-fortune", "justice", "the-hanged-man", "death", "temperance", "the-devil", "the-tower", "the-star", "the-moon", "the-sun", "judgement", "the-world", "ace-of-wands", "two-of-wands", "three-of-wands", "four-of-wands", "five-of-wands", "six-of-wands", "seven-of-wands", "eight-of-wands", "nine-of-wands", "ten-of-wands", "page-of-wands", "knight-of-wands", "queen-of-wands", "king-of-wands", "ace-of-cups", "two-of-cups", "three-of-cups", "four-of-cups", "five-of-cups", "six-of-cups", "seven-of-cups", "eight-of-cups", "nine-of-cups", "ten-of-cups", "page-of-cups", "knight-of-cups", "queen-of-cups", "king-of-cups", "ace-of-swords", "two-of-swords", "three-of-swords", "four-of-swords", "five-of-swords", "six-of-swords", "seven-of-swords", "eight-of-swords", "nine-of-swords", "ten-of-swords", "page-of-swords", "knight-of-swords", "queen-of-swords", "king-of-swords", "ace-of-pentacles", "two-of-pentacles", "three-of-pentacles", "four-of-pentacles", "five-of-pentacles", "six-of-pentacles", "seven-of-pentacles", "eight-of-pentacles", "nine-of-pentacles", "ten-of-pentacles", "page-of-pentacles", "knight-of-pentacles", "queen-of-pentacles", "king-of-pentacles"]; $NM = ["The Fool", "The Magician", "The High Priestess", "The Empress", "The Emperor", "The Hierophant", "The Lovers", "The Chariot", "Strength", "The Hermit", "Wheel of Fortune", "Justice", "The Hanged Man", "Death", "Temperance", "The Devil", "The Tower", "The Star", "The Moon", "The Sun", "Judgement", "The World", "Ace of Wands", "Two of Wands", "Three of Wands", "Four of Wands", "Five of Wands", "Six of Wands", "Seven of Wands", "Eight of Wands", "Nine of Wands", "Ten of Wands", "Page of Wands", "Knight of Wands", "Queen of Wands", "King of Wands", "Ace of Cups", "Two of Cups", "Three of Cups", "Four of Cups", "Five of Cups", "Six of Cups", "Seven of Cups", "Eight of Cups", "Nine of Cups", "Ten of Cups", "Page of Cups", "Knight of Cups", "Queen of Cups", "King of Cups", "Ace of Swords", "Two of Swords", "Three of Swords", "Four of Swords", "Five of Swords", "Six of Swords", "Seven of Swords", "Eight of Swords", "Nine of Swords", "Ten of Swords", "Page of Swords", "Knight of Swords", "Queen of Swords", "King of Swords", "Ace of Pentacles", "Two of Pentacles", "Three of Pentacles", "Four of Pentacles", "Five of Pentacles", "Six of Pentacles", "Seven of Pentacles", "Eight of Pentacles", "Nine of Pentacles", "Ten of Pentacles", "Page of Pentacles", "Knight of Pentacles", "Queen of Pentacles", "King of Pentacles"];
+$ids = array_slice(array_values(array_filter(array_map('intval', explode(',', (string)($_GET['c'] ?? ''))), function ($i) { return $i >= 1 && $i <= 78; })), 0, 3); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -408,10 +410,11 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
   .gs-window:not(.has-card)::after{ animation:none; opacity:0; }
 }
 </style>
-<style>html,body{overflow:hidden;min-height:0!important}main{padding-top:24px}</style>
+<style>html,body{overflow:hidden;min-height:0!important}main{padding-top:24px}.smr-spread{text-align:center;padding:4px 16px 18px}.smr-sp-h{font:600 15px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#D4AF37;margin:0 0 14px}.smr-sp-row{display:flex;justify-content:center;gap:14px}.smr-sp-row figure{margin:0;width:96px}.smr-sp-row img{width:96px;border-radius:8px;box-shadow:0 6px 22px #0006;display:block}.smr-sp-row figcaption{font:500 13px/1.3 'Cormorant Garamond',serif;margin-top:8px}.smr-sp-row b{display:block;font:600 11px/1.4 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37}</style>
 </head>
 <body>
 <main id="main-content">
+<?php if (count($ids) === 3): ?><section class="smr-spread"><p class="smr-sp-h">Your Spread</p><div class="smr-sp-row"><?php foreach ($ids as $k => $i): ?><figure><img src="../cards/<?= sprintf('%02d-%s.png', $i, $SL[$i - 1]) ?>" alt="<?= htmlspecialchars($NM[$i - 1], ENT_QUOTES) ?>"><figcaption><b><?= ['Love', 'Life', 'Wealth'][$k] ?></b><?= htmlspecialchars($NM[$i - 1], ENT_QUOTES) ?></figcaption></figure><?php endforeach; ?></div></section><?php endif; ?>
 <section class="section">
   <div class="wrap">
     <div class="vip-box">
@@ -430,7 +433,7 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
 
       <!-- CTA inside the VIP box -->
       <div style="text-align:center; margin-top:32px;">
-        <a href="#buy" class="cta">Get My Full Reading &rarr;</a>
+        <a href="#buy" class="cta">Reveal My Wealth Block &rarr;</a>
         <div class="cta-trust-row" style="margin-top:14px;">
           <span>&#128274; Secure Checkout</span>
           <span>&#9889; Delivered in 12-24 Hrs</span>
@@ -489,7 +492,7 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
 
     <!-- CTA after testimonials cluster -->
     <div style="text-align:center; margin-top:40px;">
-      <a href="#buy" class="cta">Get My Full Reading &rarr;</a>
+      <a href="#buy" class="cta">Reveal My Wealth Block &rarr;</a>
       <div class="cta-trust-row" style="margin-top:16px;">
         <span>&#128274; Secure Checkout</span>
         <span>&#9889; Delivered in 12-24 Hrs</span>
@@ -558,7 +561,7 @@ h1,h2,h3,h4,h5,.vsl-headline,.vsl-headline em,.tslpull{font-family:'Cormorant Ga
       <div style="font-family:'Cormorant Garamond',serif; font-size:48px; color:var(--gold-light); font-weight:600;">$37</div>
     </div>
 
-    <a href="#buy" class="cta">Get My Full Reading &rarr;</a>
+    <a href="#buy" class="cta">Reveal My Wealth Block &rarr;</a>
     <p style="margin-top:18px; font-size:13px; color:rgba(255,255,255,0.6);">One-time $37. No subscription, no rebill, ever. 90-day full refund. Secure checkout.</p>
   </div>
 </section>
