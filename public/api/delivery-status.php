@@ -37,6 +37,26 @@ if ($token === '' || !hash_equals(DELIVERY_STATUS_TOKEN_SHA256, hash('sha256', $
 set_time_limit(180);
 $out = [];
 
+// Owner QA: stream one stored reading PDF (?pdf=PURCHASE_ID).
+$pdfId = isset($_GET['pdf']) ? (int) $_GET['pdf'] : 0;
+if ($pdfId > 0) {
+    $cfg = AppConfig::load($projectRoot);
+    $db = DatabaseConnection::fromConfig($cfg);
+    $st = $db->prepare("SELECT s3_object_key FROM reading_deliveries WHERE purchase_id = ? AND status IN ('generated','emailed')");
+    $st->execute([$pdfId]);
+    $key = (string) $st->fetchColumn();
+    $path = $key !== '' ? (new S3ReadingStorage($cfg))->localPathFor($key) : null;
+    if ($path === null) {
+        http_response_code(404);
+        echo json_encode(['error' => 'No stored PDF for that purchase.']);
+        exit;
+    }
+    header('Content-Type: application/pdf');
+    header('Content-Length: ' . (string) filesize($path));
+    readfile($path);
+    exit;
+}
+
 $disabled = array_map('trim', explode(',', (string) ini_get('disable_functions')));
 $out['php'] = [
     'version' => PHP_VERSION,
