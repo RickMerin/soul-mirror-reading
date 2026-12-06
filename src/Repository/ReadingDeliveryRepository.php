@@ -181,4 +181,32 @@ final class ReadingDeliveryRepository
 
         return is_array($rows) ? $rows : [];
     }
+
+    /**
+     * Approved purchases created on or after $since with no completed delivery (no row, or a
+     * pending/failed row). Used by the render queue; eligibility is checked by the caller.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function findPurchasesNeedingDeliverySince(string $since, int $limit = 20): array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT p.id AS purchase_id, p.lead_id, p.clickbank_receipt, p.items_json,
+                    l.email, l.name, l.gender, l.cards_json, l.mirror_block_slug
+             FROM purchases p
+             INNER JOIN leads l ON l.id = p.lead_id
+             LEFT JOIN reading_deliveries d ON d.purchase_id = p.id
+             WHERE (d.id IS NULL OR d.status IN ('pending', 'failed'))
+               AND p.status IN ('approved', 'complete', 'completed', 'active')
+               AND p.created_at >= :since
+             ORDER BY p.created_at ASC
+             LIMIT :limit"
+        );
+        $stmt->bindValue(':since', $since);
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->execute();
+        $rows = $stmt->fetchAll();
+
+        return is_array($rows) ? $rows : [];
+    }
 }
