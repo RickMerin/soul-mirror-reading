@@ -30,6 +30,36 @@ final class ReadingBlockTypeVoiceAdapterTest extends TestCase
         self::assertStringContainsString('the second one.', $adapted);
     }
 
+    public function testKeepsOnlyBuyerVariantAndStripsMarkers(): void
+    {
+        $html = '<!--smr-variant:summary:1--><p>one</p><!--/smr-variant:summary:1-->'
+            . '<!--smr-variant:summary:3--><p>three</p><!--/smr-variant:summary:3-->';
+        $adapted = (new ReadingBlockTypeVoiceAdapter())->adapt($html, 'too-much');
+
+        self::assertSame('<p>three</p>', $adapted);
+    }
+
+    public function testPromotesBuyerTypePageAndRenumbers(): void
+    {
+        $page = static fn (int $n, int $num): string => '<!--smr-type-page:affirm:' . $n . '-->'
+            . '<div class="page"><!--smr-yours--><b>yours ' . $n . '</b><!--/smr-yours-->'
+            . '<!--smr-other--><i>other ' . $n . '</i><!--/smr-other-->'
+            . '<div class="pgnum">' . $num . '</div></div><!--/smr-type-page:affirm:' . $n . '-->';
+        $html = '<p>before</p>' . $page(1, 31) . $page(2, 32) . $page(3, 33) . $page(4, 34) . '<p>after</p>';
+
+        $adapted = (new ReadingBlockTypeVoiceAdapter())->adapt($html, 'cannot-receive-help');
+
+        self::assertSame(
+            '<p>before</p>'
+            . '<div class="page"><b>yours 4</b><div class="pgnum">31</div></div>'
+            . '<div class="page"><i>other 1</i><div class="pgnum">32</div></div>'
+            . '<div class="page"><i>other 2</i><div class="pgnum">33</div></div>'
+            . '<div class="page"><i>other 3</i><div class="pgnum">34</div></div>'
+            . '<p>after</p>',
+            $adapted,
+        );
+    }
+
     private function sampleHtml(): string
     {
         return '<div class="blurb">Yours is the first, named precisely and addressed to you.</div>'
