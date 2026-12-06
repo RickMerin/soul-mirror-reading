@@ -35,7 +35,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           mkdir -p queue out
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mirror --include-glob '*.html' /public_html/storage/render-queue ./queue; bye" || true
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ssl:check-hostname no; set ftp:ssl-protect-data true; set net:max-retries 2; mirror --include-glob '*.html' /public_html/storage/render-queue ./queue; bye" || true
           ls queue | grep -c '\.html$' || true
 
       - name: Render PDFs with Chrome
@@ -61,7 +61,7 @@ jobs:
           shopt -s nullglob
           files=(out/*.pdf)
           if [ ${#files[@]} -eq 0 ]; then echo "nothing to upload"; exit 0; fi
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mput -O /public_html/storage/render-done ${files[*]}; bye"
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ssl:check-hostname no; set ftp:ssl-protect-data true; set net:max-retries 2; mput -O /public_html/storage/render-done ${files[*]}; bye"
           echo "uploaded ${#files[@]}"
 
       - name: Deliver uploaded PDFs
