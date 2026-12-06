@@ -63,6 +63,24 @@ try {
         exit;
     }
 
+    if (!$storage->usesS3()) {
+        $path = $storage->localPathFor($s3Key);
+        if ($path === null) {
+            http_response_code(404);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['error' => 'Reading file unavailable.']);
+            exit;
+        }
+        $download = isset($_GET['download']);
+        header('Content-Type: application/pdf');
+        header('Content-Length: ' . (string) filesize($path));
+        header('Content-Disposition: ' . ($download ? 'attachment' : 'inline') . '; filename="Soul-Mirror-Reading.pdf"');
+        header('Cache-Control: private, no-store');
+        header('X-Robots-Tag: noindex');
+        readfile($path);
+        exit;
+    }
+
     $url = $storage->createPresignedDownloadUrl($s3Key, 900);
     header('Location: ' . $url, true, 302);
 } catch (Throwable) {
