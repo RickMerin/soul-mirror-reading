@@ -49,7 +49,9 @@ $out['php'] = [
 $config = AppConfig::load($projectRoot);
 $out['config'] = [
     'database' => $config->hasDatabaseConfig(),
-    's3' => (new S3ReadingStorage($config))->isConfigured(),
+    's3' => (new S3ReadingStorage($config))->usesS3(),
+    'pdf_storage_ready' => (new S3ReadingStorage($config))->isConfigured(),
+    'background_process' => \App\Services\ReadingDeliveryTrigger::canSpawnCliProcess(),
     'kit_api_key' => $config->kitApiKey !== '',
     'delivery_cron_key' => $config->deliveryCronKey !== '',
     'kit_tag_reading_delivered' => $config->kitTagNameReadingDelivered,
@@ -95,6 +97,8 @@ try {
         }
         unset($row['items_json']);
         $row['skus'] = $skus;
+        $row['item_keys'] = array_map(static fn ($it) => is_array($it) ? array_keys($it) : gettype($it), is_array($items) ? $items : []);
+        $row['main_reading'] = \App\Domain\ReadingProductSkus::purchaseIncludesMainReading(is_array($items) ? $items : []);
         $out['recent_purchases'][] = $row;
     }
     if ($hasDeliveries) {
