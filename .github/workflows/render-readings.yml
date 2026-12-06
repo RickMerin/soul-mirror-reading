@@ -1,0 +1,72 @@
+name: Render reading PDFs
+
+# The live host cannot render PDFs (no Chrome, exec() disabled) and the paid PDF API is
+# suspended. This job renders waiting buyers' readings with headless Chrome and hands the PDFs
+# back over FTPS. See src/Application/ReadingRenderQueue.php.
+# The repo is public: never print buyer data and never upload PDFs as artifacts.
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: render-readings
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: https://soulmirrorreading.com
+      UA: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+    steps:
+      - name: Queue waiting readings
+        run: curl -sS -m 180 -A "$UA" "$SITE/api/render-sync.php"; echo
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+
+      - name: Fetch queued HTML
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p queue out
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mirror --include-glob '*.html' /public_html/storage/render-queue ./queue; bye" || true
+          ls queue | grep -c '\.html$' || true
+
+      - name: Render PDFs with Chrome
+        run: |
+          shopt -s nullglob
+          for f in queue/*.html; do
+            id=$(basename "$f" .html)
+            [[ "$id" =~ ^[0-9]+$ ]] || continue
+            google-chrome --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+              --virtual-time-budget=30000 --run-all-compositor-stages-before-draw \
+              --print-to-pdf="$PWD/out/$id.pdf" "file://$PWD/$f" >/dev/null 2>&1 || true
+            size=$(stat -c %s "out/$id.pdf" 2>/dev/null || echo 0)
+            echo "purchase $id: $size bytes"
+            if [ "$size" -lt 50000 ]; then rm -f "out/$id.pdf"; fi
+          done
+
+      - name: Upload PDFs
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          shopt -s nullglob
+          files=(out/*.pdf)
+          if [ ${#files[@]} -eq 0 ]; then echo "nothing to upload"; exit 0; fi
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 2; mput -O /public_html/storage/render-done ${files[*]}; bye"
+          echo "uploaded ${#files[@]}"
+
+      - name: Deliver uploaded PDFs
+        run: curl -sS -m 180 -A "$UA" "$SITE/api/render-sync.php"; echo
+
+      - name: Remove local copies
+        if: always()
+        run: rm -rf queue out
