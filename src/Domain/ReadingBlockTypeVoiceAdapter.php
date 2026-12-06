@@ -8,13 +8,29 @@ namespace App\Domain;
  * Foregrounds the buyer's Mirror Block type in the HTML template.
  *
  * The master template is authored with Type One in second person ("you") and
- * Types Two–Four in third person. This adapter toggles labels and voice per type.
+ * Types Two to Four in third person. This adapter toggles labels and voice per type.
+ *
+ * Marker conventions in the template (all markers are stripped from the output):
+ * - <!--smr-variant:GROUP:N--> ... <!--/smr-variant:GROUP:N-->
+ *   Per-type copy. Only the buyer's variant N is kept (e.g. the page-one summary
+ *   and the seven Clearing Practice questions).
+ * - <!--smr-type-page:GROUP:N--> ... <!--/smr-type-page:GROUP:N-->
+ *   One full page per type (Part Five affirmations, Part Six rituals). The buyer's
+ *   page is moved to the front of the group and the page numbers are reassigned in
+ *   reading order. Inside each page, <!--smr-yours-->...<!--/smr-yours--> is kept only
+ *   on the buyer's page and <!--smr-other-->...<!--/smr-other--> only on the others.
  */
 final class ReadingBlockTypeVoiceAdapter
 {
     private const NOT_YOUR_TYPE_MARKER = 'Not your type · included for the full framework';
 
     private const PRIMARY_TYPE_ONE_KICKER = 'Your Mirror Block · Type One';
+
+    /** Per-type copy blocks where only the buyer's variant is kept. */
+    private const VARIANT_GROUPS = ['summary', 'clearing'];
+
+    /** Per-type page groups where the buyer's page is promoted to the front. */
+    private const TYPE_PAGE_GROUPS = ['affirm', 'ritual'];
 
     /** @var array<int, non-empty-string> */
     private const TYPE_KICKER = [
@@ -36,13 +52,103 @@ final class ReadingBlockTypeVoiceAdapter
     {
         $typeNumber = MirrorBlockCatalog::typeNumberForSlug($mirrorBlockSlug) ?? 1;
 
+        foreach (self::VARIANT_GROUPS as $group) {
+            $html = $this->selectTypeVariant($html, $group, $typeNumber);
+        }
+        foreach (self::TYPE_PAGE_GROUPS as $group) {
+            $html = $this->promoteBuyerTypePage($html, $group, $typeNumber);
+        }
+
         $html = $this->adaptPrimaryDeepSection($html, $typeNumber);
 
         foreach ([2, 3, 4] as $number) {
             $html = $this->adaptFrameworkTypeSection($html, $number, $typeNumber);
         }
 
-        return $this->adaptMirrorBlockMetaCopy($html, $typeNumber);
+        $html = $this->adaptMirrorBlockMetaCopy($html, $typeNumber);
+
+        return $this->stripMarkers($html);
+    }
+
+    /**
+     * Keeps only the buyer's copy of a per-type block.
+     */
+    private function selectTypeVariant(string $html, string $group, int $buyerTypeNumber): string
+    {
+        $pattern = '/<!--smr-variant:' . preg_quote($group, '/') . ':([1-4])-->(.*?)<!--\/smr-variant:'
+            . preg_quote($group, '/') . ':\1-->/s';
+
+        return (string) preg_replace_callback(
+            $pattern,
+            static fn (array $m): string => (int) $m[1] === $buyerTypeNumber ? $m[2] : '',
+            $html,
+        );
+    }
+
+    /**
+     * Moves the buyer's page of a per-type group to the front, labels it as theirs,
+     * labels the other pages "not your type" and keeps page numbers in reading order.
+     */
+    private function promoteBuyerTypePage(string $html, string $group, int $buyerTypeNumber): string
+    {
+        $quoted = preg_quote($group, '/');
+        $pattern = '/<!--smr-type-page:' . $quoted . ':([1-4])-->(.*?)<!--\/smr-type-page:' . $quoted . ':\1-->/s';
+        if (preg_match_all($pattern, $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE) < 2) {
+            return $html;
+        }
+
+        $pages = [];
+        $pageNumbers = [];
+        foreach ($matches as $m) {
+            $number = (int) $m[1][0];
+            $pageHtml = $this->keepVoiceBlock($m[2][0], $number === $buyerTypeNumber);
+            if (preg_match('/<div class="pgnum">([^<]*)<\/div>/', $m[2][0], $num) === 1) {
+                $pageNumbers[] = $num[1];
+            }
+            $pages[$number] = $pageHtml;
+        }
+
+        if (isset($pages[$buyerTypeNumber])) {
+            $buyerPage = $pages[$buyerTypeNumber];
+            unset($pages[$buyerTypeNumber]);
+            ksort($pages);
+            $pages = [$buyerTypeNumber => $buyerPage] + $pages;
+        }
+
+        $ordered = [];
+        $i = 0;
+        foreach ($pages as $pageHtml) {
+            if (isset($pageNumbers[$i])) {
+                $pageHtml = (string) preg_replace(
+                    '/<div class="pgnum">[^<]*<\/div>/',
+                    '<div class="pgnum">' . $pageNumbers[$i] . '</div>',
+                    $pageHtml,
+                    1,
+                );
+            }
+            $ordered[] = $pageHtml;
+            $i++;
+        }
+
+        $first = $matches[0][0][1];
+        $last = $matches[count($matches) - 1][0];
+        $end = $last[1] + strlen($last[0]);
+
+        return substr($html, 0, $first) . implode('', $ordered) . substr($html, $end);
+    }
+
+    private function keepVoiceBlock(string $pageHtml, bool $isBuyerType): string
+    {
+        $drop = $isBuyerType ? 'other' : 'yours';
+        $keep = $isBuyerType ? 'yours' : 'other';
+        $pageHtml = (string) preg_replace('/<!--smr-' . $drop . '-->.*?<!--\/smr-' . $drop . '-->/s', '', $pageHtml);
+
+        return str_replace(['<!--smr-' . $keep . '-->', '<!--/smr-' . $keep . '-->'], '', $pageHtml);
+    }
+
+    private function stripMarkers(string $html): string
+    {
+        return (string) preg_replace('/<!--\/?smr-[a-z-]+(?::[a-z0-9-]+)*-->/', '', $html);
     }
 
     private function adaptPrimaryDeepSection(string $html, int $buyerTypeNumber): string
