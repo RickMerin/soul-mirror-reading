@@ -260,9 +260,16 @@ final class ReadingOrchestrator
             $this->pipelineLog->line('kit: form_subscribe skipped (KIT_FORM_UID empty)');
         }
         // Applied one by one, in resolver order (call tag before the shared wealth tag).
+        // Each tag is tried on its own: a failure on the call tag must not skip the shared tag,
+        // which starts the free reading delivery automation.
         foreach ($leadTags as $leadTag) {
-            $this->kit->tagSubscriber($email, $leadTag, false);
-            $this->pipelineLog->line('kit: tag applied tag=' . $leadTag);
+            try {
+                $this->kit->tagSubscriber($email, $leadTag, false);
+                $this->pipelineLog->line('kit: tag applied tag=' . $leadTag);
+            } catch (Throwable $e) {
+                $this->pipelineLog->line('kit: tag fail (non-fatal) tag=' . $leadTag . ' ' . $this->shortSafeMessage($e));
+                error_log('ReadingOrchestrator Kit tag ' . $leadTag . ': ' . $e->getMessage());
+            }
         }
     }
 

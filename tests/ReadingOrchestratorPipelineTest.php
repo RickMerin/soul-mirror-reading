@@ -258,6 +258,63 @@ final class ReadingOrchestratorPipelineTest extends TestCase
     }
 
     /**
+     * A failing call-tag request must not stop the shared lead tag (free reading delivery depends on it).
+     */
+    public function testSharedLeadTagStillAppliedWhenCallTagFails(): void
+    {
+        $config = TestAppConfig::make(
+            tarotSource: 'api',
+            sunSource: 'api',
+            kitFormSubscribeVia: 'embed',
+            kitFormEmbedScript: 'https://example.kit.com/87bff9e0cc/index.js',
+            kitFormEmbedUid: '87bff9e0cc',
+        );
+        $kitTags = json_encode(['tags' => [
+            ['id' => 7, 'name' => 'soul-mirror-leads'],
+            ['id' => 9, 'name' => 'soul-mirror-call-leads'],
+        ]], JSON_THROW_ON_ERROR);
+        $responses = [
+            new Response(200, [], json_encode(['love' => 'L', 'career' => 'C', 'finance' => 'F'], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['prediction' => ['personal_life' => 'p']], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['custom_fields' => $this->allKitCustomFieldEntries()], JSON_THROW_ON_ERROR)),
+            new Response(200, [], '{"subscriber":{"id":1}}'),
+            new Response(200, [], $kitTags),
+            new Response(500, [], '{"errors":["boom"]}'),
+            new Response(200, [], $kitTags),
+            new Response(200, [], '{}'),
+        ];
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler($responses));
+        $stack->push(Middleware::history($history));
+        $client = new Client(['handler' => $stack]);
+
+        $orchestrator = new ReadingOrchestrator(
+            $config,
+            ReadingServiceFactory::tarotProvider($config, $client),
+            ReadingServiceFactory::sunSignProvider($config, $client),
+            new KitService($config, $client),
+            new SunSignResolver(),
+            new CardImageUrlBuilder(),
+            new MirrorBlockResolver(),
+            new PipelineLogger($config),
+            null,
+        );
+        $body = $this->validReadingBody();
+        $body['funnel'] = 'call/';
+        $result = $orchestrator->run($body);
+
+        $this->assertSame(200, $result->httpStatus);
+        $tagPosts = [];
+        foreach ($history as $entry) {
+            $req = $entry['request'];
+            if ($req->getMethod() === 'POST' && preg_match('#tags/\d+/subscribers$#', $req->getUri()->getPath(), $m) === 1) {
+                $tagPosts[] = $m[0];
+            }
+        }
+        $this->assertSame(['tags/9/subscribers', 'tags/7/subscribers'], $tagPosts);
+    }
+
+    /**
      * @return array<string, array{string, list<string>}>
      */
     public static function funnelLeadTagProvider(): array
