@@ -211,6 +211,7 @@ final class ClickBankBuyerRemovalServiceTest extends TestCase
             kitTagName: '',
             kitTagNameBuyer: '',
             kitTagNameLove: '',
+            kitTagNameCall: '',
             kitFormUid: '',
             kitFormEmbedScript: '',
             kitFormEmbedUid: '',

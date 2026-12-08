@@ -8,6 +8,7 @@ use App\Config\AppConfig;
 use App\Domain\CardImageUrlBuilder;
 use App\Domain\FormSubmission;
 use App\Domain\KitEmbedFieldMap;
+use App\Domain\LeadTagResolver;
 use App\Domain\MirrorBlockResolver;
 use App\Domain\SunSignResolver;
 use App\Logging\PipelineLogger;
@@ -53,12 +54,15 @@ final class ReadingOrchestrator
         $name = $form->name;
         $email = $form->email;
         $dob = $form->dob;
-        // Funnel the opt-in came from (sent by the browser as data-funnel-base, e.g. "love/").
-        // Love-funnel leads get their own tag so they enter the love nurture, not the wealth one.
+        // Funnel the opt-in came from (sent by the browser as data-funnel-base, e.g. "love/", "call/").
+        // The tag policy lives in the Domain layer (LeadTagResolver); this use case only feeds it config values.
+        // love -> love tag only; call -> call tag + shared wealth tag; anything else -> shared wealth tag.
         $funnel = strtolower(trim((string) ($body['funnel'] ?? '')));
-        $leadTag = str_starts_with($funnel, 'love')
-            ? $this->config->kitTagNameLove
-            : $this->config->kitTagName;
+        $leadTags = (new LeadTagResolver(
+            $this->config->kitTagName,
+            $this->config->kitTagNameLove,
+            $this->config->kitTagNameCall,
+        ))->tagsForFunnel($funnel);
         $gender = $form->gender;
         $card1Name = $form->card1Name;
         $card2Name = $form->card2Name;
@@ -170,7 +174,7 @@ final class ReadingOrchestrator
                 $this->pipelineLog->line('kit: warning one or more tarot reading slots are empty');
             }
             try {
-                $this->syncKitSubscriberWithReadings($subscriber, $email, $leadTag);
+                $this->syncKitSubscriberWithReadings($subscriber, $email, $leadTags);
                 if ($this->config->kitFormSubscribeVia === 'embed') {
                     $this->pipelineLog->line('kit: embed handoff (browser submits form with kitEmbedFields)');
                 }
@@ -236,8 +240,9 @@ final class ReadingOrchestrator
      *   sunTravel: string,
      *   sunLuck: string,
      * } $subscriber
+     * @param list<string> $leadTags Kit lead tag names, applied in order (see LeadTagResolver)
      */
-    private function syncKitSubscriberWithReadings(array $subscriber, string $email, string $leadTag): void
+    private function syncKitSubscriberWithReadings(array $subscriber, string $email, array $leadTags): void
     {
         $this->kit->ensureCustomFields();
         $this->pipelineLog->line('kit: custom_fields ensured');
@@ -254,8 +259,11 @@ final class ReadingOrchestrator
         } elseif ($this->config->kitFormSubscribeVia === 'api') {
             $this->pipelineLog->line('kit: form_subscribe skipped (KIT_FORM_UID empty)');
         }
-        $this->kit->tagSubscriber($email, $leadTag, false);
-        $this->pipelineLog->line('kit: tag applied tag=' . $leadTag);
+        // Applied one by one, in resolver order (call tag before the shared wealth tag).
+        foreach ($leadTags as $leadTag) {
+            $this->kit->tagSubscriber($email, $leadTag, false);
+            $this->pipelineLog->line('kit: tag applied tag=' . $leadTag);
+        }
     }
 
     private function shortSafeMessage(Throwable $e): string

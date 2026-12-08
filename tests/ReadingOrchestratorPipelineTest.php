@@ -15,7 +15,9 @@ use App\Services\KitService;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class ReadingOrchestratorPipelineTest extends TestCase
@@ -253,5 +255,87 @@ final class ReadingOrchestratorPipelineTest extends TestCase
         $this->assertNotSame('', trim($kitEmbedFields['fields[love_reading]'] ?? ''));
         $this->assertSame('aries', $kitEmbedFields['fields[sun_sign]'] ?? '');
         $this->assertNotSame('', trim($kitEmbedFields['fields[sun_personal_life]'] ?? ''));
+    }
+
+    /**
+     * @return array<string, array{string, list<string>}>
+     */
+    public static function funnelLeadTagProvider(): array
+    {
+        return [
+            'wealth funnel gets shared lead tag only' => ['wealth/', ['tags/7/subscribers']],
+            'love funnel gets love tag only' => ['love/', ['tags/8/subscribers']],
+            'call funnel gets call tag first, then shared lead tag' => ['call/', ['tags/9/subscribers', 'tags/7/subscribers']],
+        ];
+    }
+
+    /**
+     * Fakes Kit at the HTTP edge (Guzzle MockHandler + history), no live services.
+     *
+     * @param list<string> $expectedTagPaths Kit tag-subscribe endpoints in expected call order
+     */
+    #[DataProvider('funnelLeadTagProvider')]
+    public function testFunnelDecidesWhichKitLeadTagsAreApplied(string $funnel, array $expectedTagPaths): void
+    {
+        $logPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'soul_mirror_pipeline_funnel_' . uniqid('', true) . '.log';
+        $config = TestAppConfig::make(
+            tarotSource: 'api',
+            sunSource: 'api',
+            pipelineFileLog: true,
+            pipelineLogPath: $logPath,
+            kitFormSubscribeVia: 'embed',
+            kitFormEmbedScript: 'https://example.kit.com/87bff9e0cc/index.js',
+            kitFormEmbedUid: '87bff9e0cc',
+        );
+        $kitTags = json_encode(['tags' => [
+            ['id' => 7, 'name' => 'soul-mirror-leads'],
+            ['id' => 8, 'name' => 'soul-mirror-love-leads'],
+            ['id' => 9, 'name' => 'soul-mirror-call-leads'],
+        ]], JSON_THROW_ON_ERROR);
+        $responses = [
+            new Response(200, [], json_encode(['love' => 'L', 'career' => 'C', 'finance' => 'F'], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['prediction' => ['personal_life' => 'p']], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['custom_fields' => $this->allKitCustomFieldEntries()], JSON_THROW_ON_ERROR)),
+            new Response(200, [], '{"subscriber":{"id":1}}'),
+        ];
+        foreach ($expectedTagPaths as $_) {
+            $responses[] = new Response(200, [], $kitTags);
+            $responses[] = new Response(200, [], '{}');
+        }
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler($responses));
+        $stack->push(Middleware::history($history));
+        $client = new Client(['handler' => $stack]);
+
+        $orchestrator = new ReadingOrchestrator(
+            $config,
+            ReadingServiceFactory::tarotProvider($config, $client),
+            ReadingServiceFactory::sunSignProvider($config, $client),
+            new KitService($config, $client),
+            new SunSignResolver(),
+            new CardImageUrlBuilder(),
+            new MirrorBlockResolver(),
+            new PipelineLogger($config),
+            null,
+        );
+
+        $body = $this->validReadingBody();
+        $body['funnel'] = $funnel;
+        $result = $orchestrator->run($body);
+
+        $this->assertSame(200, $result->httpStatus);
+        $tagPosts = [];
+        foreach ($history as $entry) {
+            $req = $entry['request'];
+            $path = $req->getUri()->getPath();
+            if ($req->getMethod() === 'POST' && preg_match('#tags/\d+/subscribers$#', $path, $m) === 1) {
+                $tagPosts[] = $m[0];
+            }
+        }
+        $this->assertSame($expectedTagPaths, $tagPosts);
+
+        if (is_file($logPath)) {
+            unlink($logPath);
+        }
     }
 }
