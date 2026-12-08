@@ -38,6 +38,7 @@ final class TestAppConfig
             kitTagName: 'soul-mirror-leads',
             kitTagNameBuyer: 'soul-mirror-buyers',
             kitTagNameLove: 'soul-mirror-love-leads',
+            kitTagNameCall: 'soul-mirror-call-leads',
             kitFormUid: $kitFormUid,
             kitFormEmbedScript: $kitFormEmbedScript,
             kitFormEmbedUid: $kitFormEmbedUid,

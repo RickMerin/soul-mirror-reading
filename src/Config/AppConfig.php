@@ -29,6 +29,8 @@ final class AppConfig
         public readonly string $kitTagNameBuyer,
         /** Lead tag for LOVE-funnel opt-ins; keeps them out of the wealth nurture. */
         public readonly string $kitTagNameLove,
+        /** Lead tag for /call/ ($19 video funnel) opt-ins; applied together with {@see $kitTagName}. */
+        public readonly string $kitTagNameCall,
         /** Kit form UID used to subscribe unlock-reading leads to a form automation. */
         public readonly string $kitFormUid,
         /** Full `src` URL from Kit’s JavaScript embed snippet (never an API secret). */
@@ -120,6 +122,7 @@ final class AppConfig
         $kitTagName = $get('KIT_TAG_NAME') !== '' ? $get('KIT_TAG_NAME') : 'soul-mirror-leads';
         $kitTagNameBuyer = $get('KIT_TAG_NAME_BUYER') !== '' ? $get('KIT_TAG_NAME_BUYER') : $kitTagName;
         $kitTagNameLove = $get('KIT_TAG_NAME_LOVE') !== '' ? $get('KIT_TAG_NAME_LOVE') : 'soul-mirror-love-leads';
+        $kitTagNameCall = $get('KIT_TAG_NAME_CALL') !== '' ? $get('KIT_TAG_NAME_CALL') : 'soul-mirror-call-leads';
 
         $kitSubscribeRaw = strtolower(trim($get('KIT_FORM_SUBSCRIBE_VIA')));
         $kitFormSubscribeVia = in_array($kitSubscribeRaw, ['api', 'embed', 'none'], true)
@@ -163,6 +166,7 @@ final class AppConfig
             kitTagName: $kitTagName,
             kitTagNameBuyer: $kitTagNameBuyer,
             kitTagNameLove: $kitTagNameLove,
+            kitTagNameCall: $kitTagNameCall,
             kitFormUid: $kitFormUid,
             kitFormEmbedScript: $get('KIT_FORM_EMBED_SCRIPT'),
             kitFormEmbedUid: $get('KIT_FORM_EMBED_UID'),
