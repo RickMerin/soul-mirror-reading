@@ -88,7 +88,11 @@ final class ReadingRenderQueue
         $this->ensureDir($this->queueDir);
         $this->ensureDir($this->doneDir);
         $queued = [];
-        foreach ($this->deliveries->findPurchasesNeedingDeliverySince(self::QUEUE_SINCE, $limit) as $row) {
+        // Ask for more rows than we queue: a lead without three cards is skipped below and must not block others.
+        foreach ($this->deliveries->findPurchasesNeedingDeliverySince(self::QUEUE_SINCE, $limit * 5) as $row) {
+            if (count($queued) >= $limit) {
+                break;
+            }
             $purchaseId = (int) ($row['purchase_id'] ?? 0);
             $file = $this->queueDir . DIRECTORY_SEPARATOR . $purchaseId . '.html';
             if (is_file($file)) {

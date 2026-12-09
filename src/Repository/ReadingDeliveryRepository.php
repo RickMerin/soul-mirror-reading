@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Domain\ReadingProductSkus;
 use PDO;
 
 final class ReadingDeliveryRepository
 {
+    /** Rows scanned per call before filtering to main-reading orders. */
+    private const SCAN_LIMIT = 500;
+
     public function __construct(private readonly PDO $pdo) {}
 
     public function hasCompletedDelivery(int $purchaseId): bool
@@ -188,6 +192,15 @@ final class ReadingDeliveryRepository
      *
      * @return list<array<string, mixed>>
      */
+    /**
+     * Purchases that still need their reading PDF: main-reading orders only.
+     *
+     * Upsell, bump and rebill rows have no delivery row and never get one, so filtering them in
+     * PHP (after a wide SQL scan) keeps them from filling the LIMIT and starving real buyers.
+     * Fix 2026-12-10: the old LIMIT 10 was taken up by such rows and no buyer was queued after 2026-12-07.
+     *
+     * @return list<array<string, mixed>>
+     */
     public function findPurchasesNeedingDeliverySince(string $since, int $limit = 20): array
     {
         $stmt = $this->pdo->prepare(
@@ -200,13 +213,28 @@ final class ReadingDeliveryRepository
                AND p.status IN ('approved', 'complete', 'completed', 'active')
                AND p.created_at >= :since
              ORDER BY p.created_at ASC
-             LIMIT :limit"
+             LIMIT :scan"
         );
         $stmt->bindValue(':since', $since);
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':scan', self::SCAN_LIMIT, PDO::PARAM_INT);
         $stmt->execute();
         $rows = $stmt->fetchAll();
+        if (!is_array($rows)) {
+            return [];
+        }
 
-        return is_array($rows) ? $rows : [];
+        $out = [];
+        foreach ($rows as $row) {
+            $items = json_decode((string) ($row['items_json'] ?? ''), true);
+            if (!is_array($items) || !ReadingProductSkus::purchaseIncludesMainReading($items)) {
+                continue;
+            }
+            $out[] = $row;
+            if (count($out) >= $limit) {
+                break;
+            }
+        }
+
+        return $out;
     }
 }
