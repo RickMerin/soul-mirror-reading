@@ -31,13 +31,17 @@ final class KitEmbedFieldMap
      *   sunEmotions: string,
      *   sunTravel: string,
      *   sunLuck: string,
+     *   soulCard?: string,
+     *   soulCardNumber?: string,
+     *   soulCardTheme?: string,
+     *   focus?: string,
      * } $subscriber
      *
      * @return array<string, string>
      */
     public static function fromSubscriber(array $subscriber): array
     {
-        return [
+        $fields = [
             'email_address' => $subscriber['email'],
             'fields[first_name]' => $subscriber['name'],
             'fields[date_of_birth]' => KitEmbedDobFormatter::apiToKitEmbed($subscriber['dob']),
@@ -58,6 +62,16 @@ final class KitEmbedFieldMap
             'fields[sun_emotions]' => $subscriber['sunEmotions'],
             'fields[sun_travel]' => $subscriber['sunTravel'],
             'fields[sun_luck]' => $subscriber['sunLuck'],
+            'fields[soul_card]' => $subscriber['soulCard'] ?? '',
+            'fields[soul_card_number]' => $subscriber['soulCardNumber'] ?? '',
+            'fields[soul_card_theme]' => $subscriber['soulCardTheme'] ?? '',
         ];
+        // Focus only exists on some funnels: omit when empty so an embed submit never wipes a stored focus.
+        $focus = $subscriber['focus'] ?? '';
+        if ($focus !== '') {
+            $fields['fields[focus]'] = $focus;
+        }
+
+        return $fields;
     }
 }

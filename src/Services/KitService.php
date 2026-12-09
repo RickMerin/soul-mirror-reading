@@ -39,6 +39,10 @@ final class KitService
         ['label' => 'Sun Travel', 'key' => 'sun_travel'],
         ['label' => 'Sun Luck', 'key' => 'sun_luck'],
         ['label' => 'Reading Member URL', 'key' => 'reading_member_url'],
+        ['label' => 'Soul Card', 'key' => 'soul_card'],
+        ['label' => 'Soul Card Number', 'key' => 'soul_card_number'],
+        ['label' => 'Soul Card Theme', 'key' => 'soul_card_theme'],
+        ['label' => 'Focus', 'key' => 'focus'],
     ];
 
     public function __construct(
@@ -88,6 +92,10 @@ final class KitService
      *   sunEmotions: string,
      *   sunTravel: string,
      *   sunLuck: string,
+     *   soulCard?: string,
+     *   soulCardNumber?: string,
+     *   soulCardTheme?: string,
+     *   focus?: string,
      * } $data
      */
     public function upsertSubscriber(array $data): void
@@ -114,8 +122,17 @@ final class KitService
                 'sun_emotions' => $data['sunEmotions'],
                 'sun_travel' => $data['sunTravel'],
                 'sun_luck' => $data['sunLuck'],
+                'soul_card' => $data['soulCard'] ?? '',
+                'soul_card_number' => $data['soulCardNumber'] ?? '',
+                'soul_card_theme' => $data['soulCardTheme'] ?? '',
             ],
         ];
+        // Focus is only asked on some funnels (/call/). Omit the key when empty so an opt-in
+        // from another funnel never wipes a focus the subscriber already chose.
+        $focus = $data['focus'] ?? '';
+        if ($focus !== '') {
+            $body['fields']['focus'] = $focus;
+        }
         $this->request('POST', 'subscribers', $body);
     }
 

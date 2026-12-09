@@ -10,6 +10,7 @@ use App\Domain\FormSubmission;
 use App\Domain\KitEmbedFieldMap;
 use App\Domain\LeadTagResolver;
 use App\Domain\MirrorBlockResolver;
+use App\Domain\SoulCard;
 use App\Domain\SunSignResolver;
 use App\Logging\PipelineLogger;
 use App\Repository\LeadRepository;
@@ -92,6 +93,9 @@ final class ReadingOrchestrator
             ['id' => $c3, 'name' => $card3Name],
         ];
         $mirrorBlockSlug = $this->mirrorBlocks->resolveFromCardIds([$c1, $c2, $c3]);
+        // Domain rule: Soul Card = card numbers summed and reduced to 0..21 (same as /call/ page soulOf()).
+        // Card ids are already validated 1..78 by FormSubmission, so this cannot throw here.
+        $soulCard = SoulCard::fromCardIds($c1, $c2, $c3);
         $leadUuid = null;
         if ($this->leadRepository !== null) {
             try {
@@ -165,6 +169,10 @@ final class ReadingOrchestrator
             'sunEmotions' => $sunPrediction['emotions'] ?? '',
             'sunTravel' => $sunPrediction['travel'] ?? '',
             'sunLuck' => $sunPrediction['luck'] ?? '',
+            'soulCard' => $soulCard->name,
+            'soulCardNumber' => (string) $soulCard->number,
+            'soulCardTheme' => $soulCard->theme,
+            'focus' => $form->focus,
         ];
 
         if ($this->config->kitFormSubscribeVia === 'none') {
@@ -239,13 +247,24 @@ final class ReadingOrchestrator
      *   sunEmotions: string,
      *   sunTravel: string,
      *   sunLuck: string,
+     *   soulCard: string,
+     *   soulCardNumber: string,
+     *   soulCardTheme: string,
+     *   focus: string,
      * } $subscriber
      * @param list<string> $leadTags Kit lead tag names, applied in order (see LeadTagResolver)
      */
     private function syncKitSubscriberWithReadings(array $subscriber, string $email, array $leadTags): void
     {
-        $this->kit->ensureCustomFields();
-        $this->pipelineLog->line('kit: custom_fields ensured');
+        // Non-fatal: a custom-field check/create hiccup must not stop the upsert and the lead tags
+        // (the shared tag starts the free reading delivery). Kit ignores unknown field keys.
+        try {
+            $this->kit->ensureCustomFields();
+            $this->pipelineLog->line('kit: custom_fields ensured');
+        } catch (Throwable $e) {
+            $this->pipelineLog->line('kit: custom_fields fail (non-fatal, continuing) ' . $e::class . ' ' . $this->shortSafeMessage($e));
+            error_log('ReadingOrchestrator Kit ensureCustomFields (non-fatal): ' . $e->getMessage());
+        }
         $this->kit->upsertSubscriber($subscriber);
         $this->pipelineLog->line('kit: subscriber upsert ok (readings on custom fields)');
         if ($this->config->kitFormSubscribeVia === 'api' && $this->config->kitFormUid !== '') {

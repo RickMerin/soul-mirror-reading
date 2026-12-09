@@ -154,4 +154,42 @@ final class FormSubmissionTest extends TestCase
 
         $this->assertNull(FormSubmission::tryCreate($body));
     }
+
+    public function testFocusDefaultsToEmptyWhenMissing(): void
+    {
+        $form = FormSubmission::tryCreate($this->validBody());
+        $this->assertNotNull($form);
+        $this->assertSame('', $form->focus);
+    }
+
+    public function testFocusIsTrimmedAndLowercased(): void
+    {
+        $body = $this->validBody();
+        $body['focus'] = '  Money ';
+        $form = FormSubmission::tryCreate($body);
+        $this->assertNotNull($form);
+        $this->assertSame('money', $form->focus);
+    }
+
+    public function testEveryAllowedFocusIsKept(): void
+    {
+        foreach (['money', 'debt', 'luck', 'love', 'peace', 'purpose'] as $key) {
+            $body = $this->validBody();
+            $body['focus'] = $key;
+            $form = FormSubmission::tryCreate($body);
+            $this->assertNotNull($form);
+            $this->assertSame($key, $form->focus);
+        }
+    }
+
+    public function testUnknownFocusBecomesEmptyAndFormStaysValid(): void
+    {
+        foreach (['health', '<script>', '', 123, ['money']] as $bad) {
+            $body = $this->validBody();
+            $body['focus'] = $bad;
+            $form = FormSubmission::tryCreate($body);
+            $this->assertNotNull($form);
+            $this->assertSame('', $form->focus);
+        }
+    }
 }

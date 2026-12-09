@@ -14,6 +14,8 @@ final class FormSubmission
     private const MAX_CARD_NAME_LENGTH = 120;
     private const MIN_CARD_ID = 1;
     private const MAX_CARD_ID = 78;
+    /** Focus keys offered on /call/ ("What do you want to change first?"). Anything else is dropped to ''. */
+    private const FOCUS_ALLOWLIST = ['money', 'debt', 'luck', 'love', 'peace', 'purpose'];
 
     private function __construct(
         public readonly string $name,
@@ -26,6 +28,7 @@ final class FormSubmission
         public readonly string $card1Name,
         public readonly string $card2Name,
         public readonly string $card3Name,
+        public readonly string $focus = '',
     ) {}
 
     /**
@@ -59,7 +62,18 @@ final class FormSubmission
             $card1Name,
             $card2Name,
             $card3Name,
+            self::validatedFocus(self::stringField($body, 'focus')),
         );
+    }
+
+    /**
+     * Optional focus: never makes the form invalid; unknown values become ''.
+     */
+    private static function validatedFocus(string $value): string
+    {
+        $key = strtolower($value);
+
+        return in_array($key, self::FOCUS_ALLOWLIST, true) ? $key : '';
     }
 
     /**
