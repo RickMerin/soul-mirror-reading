@@ -29,6 +29,14 @@ h3{text-align:center;font:600 14px/1.3 Cinzel,serif;letter-spacing:.06em;color:#
 .rv{display:flex;gap:10px;border:1px solid #eee3c8;border-radius:10px;background:#fff;padding:10px 12px;margin:0 0 8px}.rv i{flex:none;width:34px;height:34px;border-radius:50%;background:#2D1B69;color:#f0d9a0;display:grid;place-content:center;font:600 15px/1 Cinzel,serif;font-style:normal}.rv p{margin:0}.st{color:#d4af37;font-size:12px;letter-spacing:2px}.q{font-style:italic;font-size:13.5px}.nm{font-size:11.5px;color:#5b4a6b;margin-top:2px!important}
 .note{font-size:10.5px;line-height:1.45;color:#7a6a88;margin:8px 0 0}
 .cd{display:block;margin-top:5px;font-size:15px;font-weight:600;color:#7a2a1f;letter-spacing:.01em}.cd b{font-variant-numeric:tabular-nums}
+/* headline arrows blink + nudge down to pull the eye to the offer (TS 2026-12-09) */
+.card h2 .ch{display:inline-block;animation:chb 1.1s ease-in-out infinite}
+@keyframes chb{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.2;transform:translateY(6px)}}
+/* buy buttons wiggle briefly every 3.5s (TS 2026-12-09); still between wiggles so the text stays easy to read and tap */
+.cta{animation:ctw 3.5s ease-in-out infinite}
+.cta:hover,.cta:active{animation:none}
+@keyframes ctw{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(-1.5deg)}90%{transform:rotate(1.5deg)}93%{transform:rotate(-1deg)}96%{transform:rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.card h2 .ch,.cta{animation:none}}
 .sig{text-align:center;font:400 44px/1 'Great Vibes',cursive;color:#2a1d3a;margin:14px 0 2px}</style>
 </head>
 <body>
