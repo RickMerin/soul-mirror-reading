@@ -249,7 +249,7 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 </div>
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2 data-c="conn"></h2></section>
 <section class="call g" id="v-call" hidden><div class="cols">
-<div><h2 class="pmh"><span id="pmn">Your</span> Private Message</h2><div class="frame" id="frame">
+<div><div class="frame" id="frame">
 <div class="vid"><img class="still" src="luna-call-v8-poster.webp" alt=""><video class="still" id="vo" playsinline webkit-playsinline preload="none" poster="luna-call-v8-poster.webp" src="luna-call-v8.mp4"></video><div class="slow" id="slow" hidden><i></i>Connection is slow, one moment...</div><div class="onl" id="onl" hidden><i></i><p>Opening your message from Luna...</p></div><div id="capl" hidden></div>
 <div class="lab" id="lab" hidden></div><div class="clk" id="clk" hidden>0:00</div><div class="cut" id="cut" hidden></div><div class="cap" id="cap" aria-hidden="true"></div></div>
 <div class="tray" id="tray" hidden></div>
