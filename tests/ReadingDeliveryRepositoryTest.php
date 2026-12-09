@@ -43,6 +43,50 @@ final class ReadingDeliveryRepositoryTest extends TestCase
         self::assertSame('readings/test.pdf', $row['s3_object_key'] ?? null);
     }
 
+    public function testNeedingDeliverySkipsUpsellRowsSoTheyCannotStarveBuyers(): void
+    {
+        $pdo = $this->createDatabase();
+        $leads = new LeadRepository($pdo);
+        $purchases = new PurchaseRepository($pdo);
+        $deliveries = new ReadingDeliveryRepository($pdo);
+
+        $leadId = $leads->findOrCreateMinimalByEmail('upsell@example.com', 'Upsell');
+        for ($i = 1; $i <= 12; $i++) {
+            $purchases->upsertByReceipt($leadId, 'CB-UP-' . $i, 'SALE', 'approved', 'USD', 27.00, [['sku' => 'mm-1-ds']], []);
+        }
+        $buyerId = $leads->findOrCreateMinimalByEmail('buyer@example.com', 'Buyer');
+        $purchases->upsertByReceipt($buyerId, 'CB-FE-1', 'SALE', 'approved', 'USD', 19.00, [['sku' => 'smr-call-1']], []);
+        $pdo->exec("UPDATE purchases SET created_at = '2026-12-08 10:00:00'");
+        $pdo->exec("UPDATE purchases SET created_at = '2026-12-09 10:00:00' WHERE clickbank_receipt = 'CB-FE-1'");
+
+        $rows = $deliveries->findPurchasesNeedingDeliverySince('2026-12-05 00:00:00', 10);
+
+        self::assertCount(1, $rows);
+        self::assertSame('CB-FE-1', $rows[0]['clickbank_receipt']);
+    }
+
+    public function testNeedingDeliveryRespectsLimitAndDeliveredRows(): void
+    {
+        $pdo = $this->createDatabase();
+        $leads = new LeadRepository($pdo);
+        $purchases = new PurchaseRepository($pdo);
+        $deliveries = new ReadingDeliveryRepository($pdo);
+
+        $leadId = $leads->findOrCreateMinimalByEmail('b@example.com', 'B');
+        foreach (['A', 'B', 'C'] as $r) {
+            $purchases->upsertByReceipt($leadId, 'CB-' . $r, 'SALE', 'approved', 'USD', 37.00, [['sku' => 'smr-1-wtsl']], []);
+        }
+        $pdo->exec("UPDATE purchases SET created_at = '2026-12-08 10:00:00'");
+        $firstId = (int) $pdo->query("SELECT id FROM purchases WHERE clickbank_receipt = 'CB-A'")->fetchColumn();
+        $deliveries->createPending($firstId, $leadId, 'readings/a.pdf');
+        $deliveries->markGenerated($firstId);
+
+        $rows = $deliveries->findPurchasesNeedingDeliverySince('2026-12-05 00:00:00', 1);
+
+        self::assertCount(1, $rows);
+        self::assertSame('CB-B', $rows[0]['clickbank_receipt']);
+    }
+
     private function createDatabase(): PDO
     {
         $pdo = new PDO('sqlite::memory:');
