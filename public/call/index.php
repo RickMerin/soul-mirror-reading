@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-7614509729474530">
 <style>[hidden]{display:none!important}</style>
+<script>/* Kit email links carry #fn=..&em=.. (or ?fn=..&em=..). Read them, keep them in sessionStorage, and strip them from the address bar here, before Clarity and ClickMagick record the URL. Split by hand (not URLSearchParams) so a + in an email survives. */
+(function(){try{var L=location,o={},keep=function(q){return q.split('&').filter(function(p){var k=p.split('=')[0];if(k==='fn'||k==='em'){var v=p.slice(k.length+1);try{v=decodeURIComponent(k==='em'?v.replace(/\+/g,'%2B'):v.replace(/\+/g,' '))}catch(e){}v=v.trim();if(k==='em')v=v.split(/[?#\s]/)[0];if(v&&!/[{}<>]/.test(v))o[k]=v;return false}return p!==''&&p.indexOf('=')>0}).join('&')},h=keep(L.hash.slice(1)),q=keep(L.search.slice(1));if(!o.fn&&!o.em&&L.hash.indexOf('em=')<0&&L.search.indexOf('em=')<0&&L.hash.indexOf('fn=')<0&&L.search.indexOf('fn=')<0)return;if(o.fn||o.em)sessionStorage.setItem('smrPre',JSON.stringify(o));history.replaceState(history.state,'',L.pathname+(q?'?'+q:'')+(h?'#'+h:''))}catch(e){}})();</script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","wq82rtc2gf");</script>
 <script>window.clickmagick_cmc={uid:'92654',hid:'1214314307',cmc_project:'Soul Mirror Reading',vid_info:'on',utm_source:'organic',cmc_ref:'call'}</script>
 <script async src="//cdn.clkmc.com/cmc.js"></script>
@@ -100,6 +102,7 @@ p{margin:0}
 .under{font-size:16px;line-height:1.35;color:var(--soft);text-align:center}
 .lerr{color:#ffc0b0;text-align:center;font-size:17px}
 .lerr:empty{display:none}
+.pre{margin:0;text-align:center;font-size:17px;line-height:1.4;color:var(--soft)}.pre b{color:var(--cream);font-weight:600}.pre .lnk{display:inline;background:none;border:0;padding:4px 2px;color:var(--gold-l);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .buy[hidden]{display:none!important}
 #tapgo{cursor:pointer}#tapgo p{margin:0;color:#e9dcc8;font:italic 400 18px/1.3 var(--disp)}
 ul.bul{list-style:none;margin:0;padding:0}
@@ -245,7 +248,7 @@ video::-webkit-media-controls-start-playback-button{display:none!important;-webk
 <div class="hd"><div class="who"><img src="luna-avatar.webp" alt="Luna Ross" width="54" height="54" decoding="async"><span><b>Luna Ross</b><small>Soul Mirror Reading</small></span></div><h1><span class="hk" data-c="h1k"></span><span class="hm" data-c="h1a"></span><em data-c="h1b"></em></h1><p class="sub" data-c="sub"></p></div>
 <div class="table"><p class="prompt" id="prompt" aria-live="polite"></p><div class="places" id="mir"></div><div class="fan stack hint" id="fan"></div></div></section>
 <footer class="lfoot g" id="lfoot"><p class="foot" style="display:block">Privacy &middot; Terms &middot; Contact &middot; Refunds</p></footer>
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><form class="det" id="det" novalidate><div class="pc" id="pc" aria-hidden="true"></div><h2 id="dh" tabindex="-1" data-c="dT"></h2><label>First name<input id="fn" autocomplete="given-name" maxlength="60"></label><label>Email<input id="em" type="email" autocomplete="email"></label><fieldset class="gd"><legend>Gender (optional)</legend><label><input type="radio" name="gd" value="Female">Female</label><label><input type="radio" name="gd" value="Male">Male</label></fieldset><p class="lerr" id="lerr" role="alert"></p><button class="cta" data-c="dBtn"></button><p class="under" data-c="dWhy"></p></form>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="dh" hidden><form class="det" id="det" novalidate><div class="pc" id="pc" aria-hidden="true"></div><h2 id="dh" tabindex="-1" data-c="dT"></h2><p class="pre" id="pre" hidden>Playing for <b id="preN"></b><span id="preE"></span>. <button type="button" class="lnk" id="preX">Not you? Change details</button></p><label id="lfn">First name<input id="fn" name="fname" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60"></label><label id="lem">Email<input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label><p class="lerr" id="lerr" role="alert"></p><button type="submit" class="cta" data-c="dBtn"></button><p class="under" data-c="dWhy"></p></form>
 </div>
 <section class="conn g" id="v-conn" hidden><div class="ring"></div><h2 data-c="conn"></h2></section>
 <section class="call g" id="v-call" hidden><div class="cols">
@@ -291,7 +294,28 @@ let popT=0;const TK={};function ctag(k,v){if(/[?&]review=1/.test(location.search
 try{window.clarity&&clarity('set','funnel','call');window.clarity&&clarity('set','vsl','v8')}catch(x){}try{window.clarity&&clarity('set','hl',HL)}catch(x){}track('hl_'+HL,1);
 {const T0=performance.now(),hu=e=>{if(!e.isTrusted||document.visibilityState!=='visible'||performance.now()-T0<2000)return;track('human',1);['pointerdown','touchstart','keydown'].forEach(e=>removeEventListener(e,hu,true))};['pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,hu,{capture:true,passive:true}))}
 ctag('layout',document.documentElement.classList.contains('lay-c')?'C':'A');
-function openPop(){if($('v-land').hidden||cards.length<3)return;try{const v=$('vo');if(v.preload!=='auto'){v.preload='auto';if(v.readyState===0&&v.paused)v.load()}}catch(x){}$('pc').replaceChildren(...cards.map(pic));$('dh').textContent=fill(C.dT);$('pop').hidden=false;$('v-land').inert=true;track('optin_open',1);$('dh').focus({preventScroll:true})}
+function openPop(){if($('v-land').hidden||cards.length<3)return;try{const v=$('vo');if(v.preload!=='auto'){v.preload='auto';if(v.readyState===0&&v.paused)v.load()}}catch(x){}$('pc').replaceChildren(...cards.map(pic));$('dh').textContent=fill(C.dT);applyPre();$('pop').hidden=false;$('v-land').inert=true;track('optin_open',1);$('dh').focus({preventScroll:true})}
+/* prefill from the Kit link (saved by the head script): hide fields we already know, keep one tap (the tap is also what unlocks video sound) */
+const EMRX=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,EMOK=/^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/,cleanName=v=>String(v||'').replace(/[^\p{L}\p{M}\s'.-]/gu,' ').replace(/\s+/g,' ').replace(/^[\s'.-]+|[\s'.-]+$/g,'').slice(0,40);let preOn=0;
+function applyPre(){if(submitted)return;let o={};try{o=JSON.parse(sessionStorage.getItem('smrPre')||'{}')||{}}catch(x){}const n=cleanName(o.fn),m=String(o.em||'').trim(),okM=EMOK.test(m)&&m.length<=254,okN=/\p{L}/u.test(n);
+ if(!okM){preOn=0;ctag('optin_src','blank');return}
+ $('em').value=m;if(okN)$('fn').value=n;preOn=okN?2:1;
+ $('lem').hidden=true;$('lfn').hidden=okN;const at=m.indexOf('@');$('preN').textContent=okN?n:'';$('preE').textContent=(okN?' (':'')+m.slice(0,1)+'\u2022\u2022\u2022'+m.slice(at)+(okN?')':'');$('pre').hidden=false;
+ if(okN)$('dh').textContent=n+', '+fill(C.dT);track('optin_prefill',1);ctag('optin_src','kit')}
+$('preX').onclick=()=>{preOn=0;try{sessionStorage.removeItem('smrPre')}catch(x){}$('pre').hidden=true;$('lfn').hidden=false;$('lem').hidden=false;$('dh').textContent=fill(C.dT);track('optin_edit',1);$('fn').focus()};
+$('fn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lem').hidden){e.preventDefault();$('em').focus()}});
+$('fn').addEventListener('pointerdown',()=>track('optin_focus_fn',1));$('em').addEventListener('pointerdown',()=>track('optin_focus_em',1));
+/* keep the button above the phone keyboard */
+$('det').addEventListener('focusin',e=>{if(e.target.tagName!=='INPUT')return;setTimeout(()=>{try{$('det').querySelector('.cta').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},320)});
+{const ab=()=>{if(!$('pop').hidden&&!submitted)track('optin_abandon',1)};addEventListener('pagehide',ab);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ab()})}
+/* lead save retry: a failed save (network / 5xx) is queued on this device and retried; the server upserts on email so a repeat is harmless */
+const LQ='smrLeadQ',lqGet=()=>{try{const e=JSON.parse(localStorage.getItem(LQ)||'null');if(e&&e.b&&Date.now()-e.ts<36e5&&e.n<4)return e;localStorage.removeItem(LQ)}catch(x){}return null},lqDrop=b=>{try{const e=JSON.parse(localStorage.getItem(LQ)||'null');if(e&&e.b===b)localStorage.removeItem(LQ)}catch(x){}};
+function retryLead(){const e=lqGet();if(!e||!LIVE)return;try{e.n++;localStorage.setItem(LQ,JSON.stringify(e))}catch(x){}postLead({method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:e.b}).then(r=>{if(r&&r.ok){lqDrop(e.b);track('lead_retry_ok',1)}else if(r&&r.status<500&&r.status!==429&&r.status!==408)lqDrop(e.b)}).catch(()=>{})}
+setTimeout(retryLead,4000);
+/* countdown: the spread really resets at midnight (same-day resume only, see the smrCall8 check: new Date(s.d).toDateString()!==today). The price does NOT change. */
+function smrMid(){var d=new Date();d.setHours(24,0,0,0);return d.getTime()}
+function midTick(){const m=document.querySelector('[data-c=micro]');if(!m)return;const l=Math.max(0,smrMid()-Date.now()),h=Math.floor(l/36e5),mi=Math.floor(l%36e5/6e4);m.textContent='Your spread resets at midnight ('+(h?h+'h ':'')+mi+'m left). One-time $19. 90-day full refund.'}
+midTick();setInterval(midTick,30000);
 function closePop(){clearTimeout(popT);$('pop').hidden=true;$('v-land').inert=false}
 /* card sounds: synthesized with Web Audio (no files), landing only, quiet, started by the visitor's own tap */
 let AX=null,AXo=null;function ax(){try{if(!AX){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AX=new C();AXo=AX.createGain();AXo.gain.value=.55;AXo.connect(AX.destination)}if(AX.state==='suspended')AX.resume();return AX}catch(e){return null}}
@@ -373,11 +397,11 @@ function overlay(a){const o=$('ov');o.hidden=false;o.replaceChildren();
 async function postLead(o){let r=null;for(let k=0;k<3;k++){if(k)await new Promise(z=>setTimeout(z,2500*k));const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{r=await fetch('../api/reading',{...o,signal:c.signal});clearTimeout(tm);if(r.ok||(r.status<500&&r.status!==429&&r.status!==408))return r}catch(x){clearTimeout(tm);r=null}}return r}
 function onlOff(){const o=$('onl');if(!o||o.hidden||o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.hidden=true,800)}
 function connect(){sample();show('conn');connT=setTimeout(()=>{const o=$('onl');o.classList.remove('out');o.hidden=false;opened=0;tray();jump(0);setTimeout(onlOff,6000)},4000)}
-$('det').onsubmit=async e=>{e.preventDefault();try{const v=$('vo');if(!unlocked&&v.paused){unlocked=true;unlocking=true;v.muted=true;const p=v.play();const done=()=>{unlocking=false;v.muted=false};if(p&&p.then)p.then(()=>{if($('v-call').hidden){ourPause=true;v.pause();ourPause=false;try{v.currentTime=0}catch(x){}}done()}).catch(done);else done()}}catch(x){};const n=$('fn').value.replace(/[^\p{L}\p{M}\s'.-]/gu,' ').replace(/\s+/g,' ').replace(/^[\s'.-]+|[\s'.-]+$/g,'').slice(0,40),m=$('em').value.trim(),g=($('det').querySelector('[name=gd]:checked')||{}).value||'',er=$('lerr'),btn=$('det').querySelector('.cta');er.textContent='';
- if(!/\p{L}/u.test(n)){er.textContent='Please type your first name.';track('optin_error_name');return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Please enter a valid email address.';track('optin_error_email');return}
- if(submitted)return;submitted=true;name=n;track('optin_submit',1);saveRS(0);
- if(LIVE){const ids=cards.map(c=>SLUG.indexOf(c)+1);postLead({method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,email:m,gender:g||'Female',funnel:'call/',card1:ids[0],card2:ids[1],card3:ids[2],card1Name:cards[0],card2Name:cards[1],card3Name:cards[2]})}).then(r=>{if(!r||!r.ok){console.warn('lead not saved',r&&r.status);track('lead_fail');track('lead_fail_'+(r?r.status:'net'))}else track('lead_ok',1)}).catch(x=>{console.warn('lead error',x);track('lead_fail')});try{sessionStorage.setItem('soulMirrorReadingPick',JSON.stringify({v:1,cards:cards.map(c=>({id:SLUG.indexOf(c)+1,name:c}))}))}catch(x){}}
+$('det').onsubmit=async e=>{e.preventDefault();try{const v=$('vo');if(!unlocked&&v.paused){unlocked=true;unlocking=true;v.muted=true;const p=v.play();const done=()=>{unlocking=false;v.muted=false};if(p&&p.then)p.then(()=>{if($('v-call').hidden){ourPause=true;v.pause();ourPause=false;try{v.currentTime=0}catch(x){}}done()}).catch(done);else done()}}catch(x){};const n=cleanName($('fn').value),m=$('em').value.trim(),er=$('lerr'),btn=$('det').querySelector('.cta');er.textContent='';
+ if(!/\p{L}/u.test(n)){$('lfn').hidden=false;er.textContent='Please type your first name.';track('optin_error_name');$('fn').focus();return}
+ if(!EMRX.test(m)){$('lem').hidden=false;er.textContent='Please enter a valid email address.';track('optin_error_email');return}
+ if(submitted)return;submitted=true;name=n;track('optin_submit',1);if(preOn===2&&$('lfn').hidden&&$('lem').hidden)track('optin_onetap',1);saveRS(0);
+ if(LIVE){const ids=cards.map(c=>SLUG.indexOf(c)+1),lb=JSON.stringify({name:n,email:m,gender:'Female',funnel:'call/',card1:ids[0],card2:ids[1],card3:ids[2],card1Name:cards[0],card2Name:cards[1],card3Name:cards[2]}),q=()=>{try{localStorage.setItem(LQ,JSON.stringify({ts:Date.now(),n:0,b:lb}))}catch(x){}setTimeout(retryLead,20000)};postLead({method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:lb}).then(r=>{if(!r||!r.ok){console.warn('lead not saved',r&&r.status);track('lead_fail');track('lead_fail_'+(r?r.status:'net'));if(!r||r.status>=500||r.status===429||r.status===408)q()}else{track('lead_ok',1);lqDrop(lb)}}).catch(x=>{console.warn('lead error',x);track('lead_fail');q()});try{sessionStorage.setItem('soulMirrorReadingPick',JSON.stringify({v:1,cards:cards.map(c=>({id:SLUG.indexOf(c)+1,name:c}))}))}catch(x){}}
  connect()};
 $('go-conn').onclick=connect;$('go-land').onclick=()=>{newPick();show('land')};
 $('go-call').onclick=()=>jump(0);
