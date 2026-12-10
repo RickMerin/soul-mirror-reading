@@ -45,4 +45,13 @@ final class ReadingProductSkusTest extends TestCase
             ['item' => 'SMR-CALL-1'],
         ]));
     }
+
+    /**
+     * Exit-offer front-ends sell the same reading at a discount; they must deliver too.
+     */
+    public function testPurchaseIncludesMainReadingMatchesExitOffers(): void
+    {
+        self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([['sku' => 'smr-1-exit']]));
+        self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([['item' => 'smr-1-exit-l']]));
+    }
 }
