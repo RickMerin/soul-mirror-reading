@@ -48,7 +48,7 @@ h3{text-align:center;font:600 14px/1.3 Cinzel,serif;letter-spacing:.06em;color:#
 function smrMid(){var d=new Date();d.setHours(24,0,0,0);return d.getTime()}
 function cdPaint(){var l=Math.max(0,smrMid()-Date.now()),z=function(n){return(n<10?'0':'')+n},t=z(Math.floor(l/36e5))+':'+z(Math.floor(l%36e5/6e4))+':'+z(Math.floor(l%6e4/1e3));document.querySelectorAll('.cdt').forEach(function(e){e.textContent=t})}
 cdPaint();setInterval(cdPaint,1000);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cta');if(!a)return;e.preventDefault();if(parent===window){location.href='https://rebornf.pay.clickbank.net/?cbitems=smr-call-1&template=order-new&cbfid=63520&vtid=call-offer';return}parent.postMessage({smr:'buy'},location.origin)});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cta');if(!a)return;e.preventDefault();if(parent===window){location.href='https://rebornf.pay.clickbank.net/?cbitems=smr-call-1&template=order-new&cbfid=63520&exitoffer=call-exit&vtid=call-offer';return}parent.postMessage({smr:'buy'},location.origin)});
 function h(){parent.postMessage({smr:'h',h:Math.ceil((function(m){return m.offsetTop+m.offsetHeight})(document.getElementById('main-content')))},location.origin)}
 new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);document.querySelectorAll('img').forEach(function(i){i.addEventListener('load',h)});h();
 </script>
