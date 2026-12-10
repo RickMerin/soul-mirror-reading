@@ -208,7 +208,8 @@ try {
         || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-1-w')
         || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-1-wtsl')
         || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-1-exit')
-        || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-call-1');
+        || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-call-1')
+        || $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'smr-call-exit');
     $funnel = ($boughtLove && !$boughtWealth) ? 'love' : (($boughtWealth && !$boughtLove) ? 'wealth' : 'all');
 
     $ritualLoveUnlocked = $purchases->leadHasApprovedPurchaseWithItemSku($leadId, 'srp-1-l')
