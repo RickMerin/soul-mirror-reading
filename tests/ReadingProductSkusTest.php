@@ -54,4 +54,12 @@ final class ReadingProductSkusTest extends TestCase
         self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([['sku' => 'smr-1-exit']]));
         self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([['item' => 'smr-1-exit-l']]));
     }
+
+    /**
+     * /call/ exit offer item sells the same reading at $9; it must deliver.
+     */
+    public function testPurchaseIncludesMainReadingMatchesCallExit(): void
+    {
+        self::assertTrue(ReadingProductSkus::purchaseIncludesMainReading([['item' => 'SMR-CALL-EXIT']]));
+    }
 }
