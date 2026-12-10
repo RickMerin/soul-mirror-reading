@@ -22,6 +22,9 @@ final class ReadingProductSkus
         'smr-1-l-lc',
         // /call/ (Luna message VSL funnel) front-end. Same $37 reading, own item for attribution.
         'smr-call-1',
+        // Exit-offer front-ends (discounted same reading). Missing until 2026-12-10, so exit buyers got no PDF.
+        'smr-1-exit',
+        'smr-1-exit-l',
     ];
 
     /**
