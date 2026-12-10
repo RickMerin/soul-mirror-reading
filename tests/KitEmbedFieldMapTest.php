@@ -53,4 +53,44 @@ final class KitEmbedFieldMapTest extends TestCase
         $this->assertSame('Aries', $fields['fields[sun_sign]']);
         $this->assertSame('Luck', $fields['fields[sun_luck]']);
     }
+
+    /**
+     * @return array<string, string>
+     */
+    private function baseSubscriber(): array
+    {
+        return [
+            'name' => 'Jane', 'email' => 'jane@example.com', 'dob' => '', 'gender' => 'Female',
+            'card1Name' => 'A', 'card2Name' => 'B', 'card3Name' => 'C',
+            'loveReading' => '', 'lifeReading' => '', 'wealthReading' => '',
+            'loveCardImage' => '', 'lifeCardImage' => '', 'wealthCardImage' => '',
+            'sunSign' => '', 'sunPersonalLife' => '', 'sunProfession' => '', 'sunHealth' => '',
+            'sunEmotions' => '', 'sunTravel' => '', 'sunLuck' => '',
+        ];
+    }
+
+    public function testFromSubscriberMapsSoulCardAndFocus(): void
+    {
+        $subscriber = $this->baseSubscriber() + [
+            'soulCard' => 'The Emperor',
+            'soulCardNumber' => '4',
+            'soulCardTheme' => 'Steady structure that keeps your money safe',
+            'focus' => 'money',
+        ];
+
+        $fields = KitEmbedFieldMap::fromSubscriber($subscriber);
+
+        $this->assertSame('The Emperor', $fields['fields[soul_card]']);
+        $this->assertSame('4', $fields['fields[soul_card_number]']);
+        $this->assertSame('Steady structure that keeps your money safe', $fields['fields[soul_card_theme]']);
+        $this->assertSame('money', $fields['fields[focus]']);
+    }
+
+    public function testEmptyFocusIsOmittedSoItNeverWipesAStoredFocus(): void
+    {
+        $fields = KitEmbedFieldMap::fromSubscriber($this->baseSubscriber() + ['focus' => '']);
+
+        $this->assertArrayNotHasKey('fields[focus]', $fields);
+        $this->assertSame('', $fields['fields[soul_card]']);
+    }
 }

@@ -43,6 +43,7 @@ final class ReadingOrchestratorPipelineTest extends TestCase
             'love_card_image', 'life_card_image', 'wealth_card_image',
             'sun_sign', 'sun_personal_life', 'sun_profession', 'sun_health',
             'sun_emotions', 'sun_travel', 'sun_luck', 'reading_member_url',
+            'soul_card', 'soul_card_number', 'soul_card_theme', 'focus',
         ];
 
         return array_map(static fn (string $k): array => ['key' => $k], $keys);
@@ -394,5 +395,132 @@ final class ReadingOrchestratorPipelineTest extends TestCase
         if (is_file($logPath)) {
             unlink($logPath);
         }
+    }
+
+    /**
+     * /call/ opt-in posts focus + cards: the Kit upsert carries the Soul Card and focus.
+     */
+    public function testCallFunnelSendsSoulCardAndFocusToKit(): void
+    {
+        $config = TestAppConfig::make(
+            tarotSource: 'api',
+            sunSource: 'api',
+            kitFormSubscribeVia: 'embed',
+            kitFormEmbedScript: 'https://example.kit.com/87bff9e0cc/index.js',
+            kitFormEmbedUid: '87bff9e0cc',
+        );
+        $kitTags = json_encode(['tags' => [
+            ['id' => 7, 'name' => 'soul-mirror-leads'],
+            ['id' => 9, 'name' => 'soul-mirror-call-leads'],
+        ]], JSON_THROW_ON_ERROR);
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['love' => 'L', 'career' => 'C', 'finance' => 'F'], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['prediction' => ['personal_life' => 'p']], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['custom_fields' => $this->allKitCustomFieldEntries()], JSON_THROW_ON_ERROR)),
+            new Response(200, [], '{"subscriber":{"id":1}}'),
+            new Response(200, [], $kitTags),
+            new Response(200, [], '{}'),
+            new Response(200, [], $kitTags),
+            new Response(200, [], '{}'),
+        ]));
+        $stack->push(Middleware::history($history));
+        $client = new Client(['handler' => $stack]);
+
+        $orchestrator = new ReadingOrchestrator(
+            $config,
+            ReadingServiceFactory::tarotProvider($config, $client),
+            ReadingServiceFactory::sunSignProvider($config, $client),
+            new KitService($config, $client),
+            new SunSignResolver(),
+            new CardImageUrlBuilder(),
+            new MirrorBlockResolver(),
+            new PipelineLogger($config),
+            null,
+        );
+        $body = $this->validReadingBody();
+        $body['funnel'] = 'call/';
+        $body['focus'] = 'Money';
+        // King of Wands (14) + King of Cups (14) + The World (21) = 49 -> 13 Death
+        $body['card1'] = 36;
+        $body['card2'] = 50;
+        $body['card3'] = 22;
+        $result = $orchestrator->run($body);
+
+        $this->assertSame(200, $result->httpStatus);
+        $upsert = null;
+        foreach ($history as $entry) {
+            $req = $entry['request'];
+            if ($req->getMethod() === 'POST' && str_ends_with($req->getUri()->getPath(), '/subscribers')
+                && !str_contains($req->getUri()->getPath(), 'tags/')) {
+                $upsert = json_decode((string) $req->getBody(), true, 512, JSON_THROW_ON_ERROR);
+            }
+        }
+        $this->assertIsArray($upsert);
+        $this->assertSame('Death', $upsert['fields']['soul_card']);
+        $this->assertSame('13', $upsert['fields']['soul_card_number']);
+        $this->assertSame('An ending that makes room for something new', $upsert['fields']['soul_card_theme']);
+        $this->assertSame('money', $upsert['fields']['focus']);
+
+        $embed = $result->json['kitEmbedFields'];
+        $this->assertSame('Death', $embed['fields[soul_card]']);
+        $this->assertSame('money', $embed['fields[focus]']);
+    }
+
+    /**
+     * A failing custom-field check must not block the upsert or the lead tag (free reading delivery).
+     */
+    public function testEnsureCustomFieldsFailureStillUpsertsAndTags(): void
+    {
+        $logPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'soul_mirror_pipeline_cf_' . uniqid('', true) . '.log';
+        $config = TestAppConfig::make(
+            tarotSource: 'api',
+            sunSource: 'api',
+            pipelineFileLog: true,
+            pipelineLogPath: $logPath,
+            kitFormSubscribeVia: 'embed',
+            kitFormEmbedScript: 'https://example.kit.com/87bff9e0cc/index.js',
+            kitFormEmbedUid: '87bff9e0cc',
+        );
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['love' => 'L', 'career' => 'C', 'finance' => 'F'], JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode(['prediction' => ['personal_life' => 'p']], JSON_THROW_ON_ERROR)),
+            new Response(500, [], '{"errors":["custom fields down"]}'),
+            new Response(200, [], '{"subscriber":{"id":1}}'),
+            new Response(200, [], json_encode(['tags' => [['id' => 7, 'name' => 'soul-mirror-leads']]], JSON_THROW_ON_ERROR)),
+            new Response(200, [], '{}'),
+        ]));
+        $stack->push(Middleware::history($history));
+        $client = new Client(['handler' => $stack]);
+
+        $orchestrator = new ReadingOrchestrator(
+            $config,
+            ReadingServiceFactory::tarotProvider($config, $client),
+            ReadingServiceFactory::sunSignProvider($config, $client),
+            new KitService($config, $client),
+            new SunSignResolver(),
+            new CardImageUrlBuilder(),
+            new MirrorBlockResolver(),
+            new PipelineLogger($config),
+            null,
+        );
+
+        $result = $orchestrator->run($this->validReadingBody());
+
+        $this->assertSame(200, $result->httpStatus);
+        $posts = [];
+        foreach ($history as $entry) {
+            if ($entry['request']->getMethod() === 'POST') {
+                $posts[] = preg_replace('#^.*/v4/#', '', $entry['request']->getUri()->getPath());
+            }
+        }
+        $this->assertContains('subscribers', $posts);
+        $this->assertContains('tags/7/subscribers', $posts);
+        $log = (string) file_get_contents($logPath);
+        $this->assertStringContainsString('kit: custom_fields fail (non-fatal, continuing)', $log);
+        $this->assertStringContainsString('kit: subscriber upsert ok', $log);
+        $this->assertStringContainsString('kit: tag applied tag=soul-mirror-leads', $log);
+        unlink($logPath);
     }
 }
